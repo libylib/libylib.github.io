@@ -1,52 +1,1398 @@
-<!doctype html><html lang=en data-code-theme=duotone-dark><head><meta charset=UTF-8><meta content="width=device-width,initial-scale=1" name=viewport><title>Stack | LLMLib</title><link rel=icon href=/llmlib/favicon.svg type=image/svg+xml><meta name=color-scheme content="light dark"><script>let storedTheme=null;try{storedTheme=localStorage.getItem("theme")}catch{}const prefersDark=window.matchMedia("(prefers-color-scheme: dark)").matches,theme=!storedTheme||storedTheme==="system"?prefersDark?"dark":"light":storedTheme;document.documentElement.classList.add(theme)</script><meta name=robots content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"><meta name=description content="A Stack is a data structure operating on the LIFO (Last In, First Out) principle, meaning the last element added to the stack is the first one to be removed. Imagine a stack of plates: you can only pick up the plate at the top.
+<!doctype html><html lang="en" data-code-theme="duotone-dark">
+  <head>
+    
+<meta charset="UTF-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport">
+
+<title>Stack | LibyLib</title>
+<link rel="icon" href='/favicon.svg' type="image/svg+xml"/>
+<meta name="color-scheme" content="light dark">
+<script>let storedTheme=null;try{storedTheme=localStorage.getItem("theme")}catch{}const prefersDark=window.matchMedia("(prefers-color-scheme: dark)").matches,theme=!storedTheme||storedTheme==="system"?prefersDark?"dark":"light":storedTheme;document.documentElement.classList.add(theme)</script>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"><meta name="description" content="A Stack is a data structure operating on the LIFO (Last In, First Out) principle, meaning the last element added to the stack is the first one to be removed. Imagine a stack of plates: you can only pick up the plate at the top.
 Core Stack Operations#push(x) — Adds element x to the top of the stack. pop() — Removes and returns the top element from the stack. peek() / top() — Views the top element without removing it. isEmpty() — Checks whether the stack is empty. size() — Returns the total number of elements in the stack. Use Cases#Stacks are widely used in algorithms and software engineering:
-"><meta property="og:title" content="Stack"><meta property="og:description" content="A Stack is a data structure operating on the LIFO (Last In, First Out) principle, meaning the last element added to the stack is the first one to be removed. Imagine a stack of plates: you can only pick up the plate at the top.
+">
+
+<meta property="og:title" content="Stack">
+<meta property="og:description" content="A Stack is a data structure operating on the LIFO (Last In, First Out) principle, meaning the last element added to the stack is the first one to be removed. Imagine a stack of plates: you can only pick up the plate at the top.
 Core Stack Operations#push(x) — Adds element x to the top of the stack. pop() — Removes and returns the top element from the stack. peek() / top() — Views the top element without removing it. isEmpty() — Checks whether the stack is empty. size() — Returns the total number of elements in the stack. Use Cases#Stacks are widely used in algorithms and software engineering:
-"><meta property="og:type" content="article"><meta property="og:site_name" content="LLMLib"><link rel=canonical href=https://rntnc.github.io/llmlib/docs/ads/3_stack/><meta property="og:url" content="https://rntnc.github.io/llmlib/docs/ads/3_stack/"><meta name=twitter:url content="https://rntnc.github.io/llmlib/docs/ads/3_stack/"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="Stack"><meta name=twitter:description content="A Stack is a data structure operating on the LIFO (Last In, First Out) principle, meaning the last element added to the stack is the first one to be removed. Imagine a stack of plates: you can only pick up the plate at the top.
+">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LibyLib">
+  <link rel="canonical" href="https://libylib.github.io/docs/ads/3_stack/">
+  <meta property="og:url" content="https://libylib.github.io/docs/ads/3_stack/">
+  <meta name="twitter:url" content="https://libylib.github.io/docs/ads/3_stack/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stack">
+<meta name="twitter:description" content="A Stack is a data structure operating on the LIFO (Last In, First Out) principle, meaning the last element added to the stack is the first one to be removed. Imagine a stack of plates: you can only pick up the plate at the top.
 Core Stack Operations#push(x) — Adds element x to the top of the stack. pop() — Removes and returns the top element from the stack. peek() / top() — Views the top element without removing it. isEmpty() — Checks whether the stack is empty. size() — Returns the total number of elements in the stack. Use Cases#Stacks are widely used in algorithms and software engineering:
-"><link rel=preload href=/llmlib/fonts/Inter-Regular.woff2 as=font type=font/woff2 crossorigin><link rel=preload href=/llmlib/fonts/Inter-Medium.woff2 as=font type=font/woff2 crossorigin><link rel=stylesheet href=/llmlib/scss/main.min.d45cf8aab924624416f358134027ed140814a0f9302eb8f9d0b4b11f0a219184.css integrity="sha256-1Fz4qrkkYkQW81gTQCftFAgUoPkwLrj50LSxHwohkYQ="><script src=/llmlib/js/bundle.min.19eca21aa59f26439777c7e76fd948f5b5f14aaafa4da067af3ce87087be8b8f.js integrity="sha256-GeyiGqWfJkOXd8fnb9lI9bXxSqr6TaBnrzzocIe+i48=" defer></script></head><body><a class=skip-link href=#main-content>Skip to content</a><div class=template><header class=header><div class=container><div class=header-wrapper><div class=header-left><button class=header-toggle data-outside=docs-sidebar aria-label='Toggle navigation' aria-expanded=false aria-controls=docs-sidebar>
-<svg class="i i-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H4m16 12H4m16-6H4"/></svg>
-</button><a class="header-logo has-icon i-md" href=/><svg class="i i-book-open header-logo-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 18H2V3h6a4 4 0 014 4 4 4 0 014-4h6zM12 7v14"/></svg>LLMLib</a></div><div class=header-right><button class="search-toggle has-icon" data-outside=search-box aria-label=Search aria-haspopup=dialog aria-expanded=false aria-controls=search-box>
-<svg class="i i-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m21 21-6.05-6.05"/></svg>
-<span class=search-info>Search in doc<kbd>Ctrl K</kbd></span></button><div class=dropdown-wrapper><button class="header-item toggle-theme tooltip" data-outside=docs-mode aria-label='Change theme' aria-haspopup=true aria-expanded=false aria-controls=docs-mode>
-<svg class="i i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="m6.34 17.66-1.41 1.41M19.07 4.93l-1.41 1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M12 2v2m0 16v2"/></svg>
-<svg class="i i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-9-9 1 1 0 009 9z"/></svg></button><div class=dropdown id=docs-mode role=region aria-label='Change theme'><div class="list theme-handle"><button class="list-link has-icon" data-theme=system type=button aria-pressed=false>
-<svg class="i i-laptop" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V6a2 2 0 012-2h12a2 2 0 012 2v7m3 4a3 3 0 01-3 3H4a3 3 0 01-3-3z"/></svg>
-Auto
-</button>
-<button class="list-link has-icon" data-theme=light type=button aria-pressed=false>
-<svg class="i i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="m6.34 17.66-1.41 1.41M19.07 4.93l-1.41 1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M12 2v2m0 16v2"/></svg>
-Light
-</button>
-<button class="list-link has-icon" data-theme=dark type=button aria-pressed=false>
-<svg class="i i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-9-9 1 1 0 009 9z"/></svg>
-Dark</button></div></div></div></div></div></div></header><div class="doc layout container"><aside class=aside id=docs-sidebar aria-label=Documentation><div class="aside-tree scrollable"><div class=aside-content><ul class="tree-list level-0"><li class="tree-item level-0-item is-current"><input class=tree-toggle type=checkbox id=tree-c9b2cbc0802f80fbe3951abc84147113 aria-label='Toggle section: Algorithms & Data Structures' checked><div class="tree-row tree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/ data-name="Algorithms & Data Structures" class="tree-link has-icon level-0-link"><svg class="i i-code" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 18-6-6 6-6m8 0 6 6-6 6"/></svg>Algorithms & Data Structures</a>
-<label for=tree-c9b2cbc0802f80fbe3951abc84147113 class=tree-arrow-trigger aria-hidden=true><svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label></div><ul class="tree-list subtree-list level-1"><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/1_complexity_and_memory/ data-name="Complexity and Memory" class="tree-link has-icon subtree-link level-1-link">Complexity and Memory</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/2_prime_factorization/ data-name="Prime Factorization" class="tree-link has-icon subtree-link level-1-link">Prime Factorization</a></div></li><li class="tree-item subtree-item level-1-item is-current"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/3_stack/ data-name=Stack class="tree-link has-icon subtree-link level-1-link is-active" aria-current=page>Stack</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/4_queue/ data-name=Queue class="tree-link has-icon subtree-link level-1-link">Queue</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/5_deque/ data-name=Deque class="tree-link has-icon subtree-link level-1-link">Deque</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/6_linked_lists/ data-name="Linked Lists" class="tree-link has-icon subtree-link level-1-link">Linked Lists</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/7_doubly_linked_lists/ data-name="Doubly-Linked Lists" class="tree-link has-icon subtree-link level-1-link">Doubly-Linked Lists</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/8_binary_search_algorithm/ data-name="Binary Search" class="tree-link has-icon subtree-link level-1-link">Binary Search</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/9_binary_search_tree/ data-name="Binary Search Tree" class="tree-link has-icon subtree-link level-1-link">Binary Search Tree</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/10_priority_queues/ data-name="Priority Queues" class="tree-link has-icon subtree-link level-1-link">Priority Queues</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/11_heap/ data-name=Heap class="tree-link has-icon subtree-link level-1-link">Heap</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/12_heap_sort/ data-name="Heap Sort" class="tree-link has-icon subtree-link level-1-link">Heap Sort</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/13_quick_sort/ data-name="Quick Sort" class="tree-link has-icon subtree-link level-1-link">Quick Sort</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/14_merge_sort/ data-name="Merge Sort" class="tree-link has-icon subtree-link level-1-link">Merge Sort</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/15_hash_tables/ data-name="Hash Tables" class="tree-link has-icon subtree-link level-1-link">Hash Tables</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/16_rabin_karp_algorithm/ data-name="Rabin-Karp Algorithm" class="tree-link has-icon subtree-link level-1-link">Rabin-Karp Algorithm</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/17_calculation/ data-name=Calculation class="tree-link has-icon subtree-link level-1-link">Calculation</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/18_knuth_morris_pratt_algorithm/ data-name="Knuth-Morris-Pratt Algorithm" class="tree-link has-icon subtree-link level-1-link">Knuth-Morris-Pratt Algorithm</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/19_adjacency_list_and_matrix/ data-name="Adjacency List and Matrix" class="tree-link has-icon subtree-link level-1-link">Adjacency List and Matrix</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/20_edge_list/ data-name="Edge List" class="tree-link has-icon subtree-link level-1-link">Edge List</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/21_breadth_first_search/ data-name="BFS (Breadth-First Search)" class="tree-link has-icon subtree-link level-1-link">BFS (Breadth-First Search)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/22_depth_first_search/ data-name="DFS (Depth-First Search)" class="tree-link has-icon subtree-link level-1-link">DFS (Depth-First Search)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/23_topological_sort/ data-name="Topological Sort" class="tree-link has-icon subtree-link level-1-link">Topological Sort</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/24_spanning_tree_algorithms/ data-name="Spanning Tree Algorithms (Kruskal, Prim)" class="tree-link has-icon subtree-link level-1-link">Spanning Tree Algorithms (Kruskal, Prim)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/25_dijkstra_s_algorithm/ data-name="Dijkstra's Algorithm" class="tree-link has-icon subtree-link level-1-link">Dijkstra's Algorithm</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/26_floyd_warshall_algorithm_guide/ data-name="Floyd-Warshall Algorithm" class="tree-link has-icon subtree-link level-1-link">Floyd-Warshall Algorithm</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/27_bellman_ford_algorithm_guide/ data-name="Bellman-Ford Algorithm" class="tree-link has-icon subtree-link level-1-link">Bellman-Ford Algorithm</a></div></li></ul></li><li class="tree-item level-0-item"><input class=tree-toggle type=checkbox id=tree-0b2eba9c6a3996955934aa83e463235f aria-label='Toggle section: Databases'><div class="tree-row tree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/ data-name=Databases class="tree-link has-icon level-0-link"><svg class="i i-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H4m16 12H4m16-6H4"/></svg>Databases</a>
-<label for=tree-0b2eba9c6a3996955934aa83e463235f class=tree-arrow-trigger aria-hidden=true><svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label></div><ul class="tree-list subtree-list level-1"><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/1_introduction_to_databases/ data-name="Introduction to Databases" class="tree-link has-icon subtree-link level-1-link">Introduction to Databases</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/2_normalization/ data-name=Normalization class="tree-link has-icon subtree-link level-1-link">Normalization</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/3_sql-ddl-dml/ data-name="Structured Query Language (DDL, DML)" class="tree-link has-icon subtree-link level-1-link">Structured Query Language (DDL, DML)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/4_data_query_language/ data-name="Data Query Language" class="tree-link has-icon subtree-link level-1-link">Data Query Language</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/5_functions_condexp/ data-name="Functions, Conditional Expressions and Operators" class="tree-link has-icon subtree-link level-1-link">Functions, Conditional Expressions and Operators</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/6_constraints/ data-name=Constraints class="tree-link has-icon subtree-link level-1-link">Constraints</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/7_joins/ data-name=Joins class="tree-link has-icon subtree-link level-1-link">Joins</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/8_aggregate_functions/ data-name="Aggregate Functions, Window Functions and Indexes" class="tree-link has-icon subtree-link level-1-link">Aggregate Functions, Window Functions and Indexes</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/9_views_roles/ data-name="Views and Roles" class="tree-link has-icon subtree-link level-1-link">Views and Roles</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/10_transactions/ data-name=Transactions class="tree-link has-icon subtree-link level-1-link">Transactions</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/11_stored_procedures/ data-name="Stored Procedures and Functions" class="tree-link has-icon subtree-link level-1-link">Stored Procedures and Functions</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/12_triggers/ data-name=Triggers class="tree-link has-icon subtree-link level-1-link">Triggers</a></div></li></ul></li><li class="tree-item level-0-item"><input class=tree-toggle type=checkbox id=tree-cb0f06f03fbbe6ed8543808f3cd29c6a aria-label='Toggle section: Differential Equations'><div class="tree-row tree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/ data-name="Differential Equations" class="tree-link has-icon level-0-link"><svg class="i i-square-xmark" viewBox="0 0 24 24" aria-hidden="true"><rect height="18" rx="2" width="18" x="3" y="3"/><path d="m15 9-6 6m0-6 6 6"/></svg>Differential Equations</a>
-<label for=tree-cb0f06f03fbbe6ed8543808f3cd29c6a class=tree-arrow-trigger aria-hidden=true><svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label></div><ul class="tree-list subtree-list level-1"><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/1_introduction/ data-name=Introduction class="tree-link has-icon subtree-link level-1-link">Introduction</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/2_firstorderequations/ data-name="First-Order Equations" class="tree-link has-icon subtree-link level-1-link">First-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/3_numerical_methods/ data-name="Numerical Methods" class="tree-link has-icon subtree-link level-1-link">Numerical Methods</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/4_applications_of_firstorder_equations/ data-name="Applications of First-Order Equations" class="tree-link has-icon subtree-link level-1-link">Applications of First-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/5_linear_secondorder_eq/ data-name="Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">Linear Second-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/6_applications_of_linear_secondorder_eq/ data-name="Applications of Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">Applications of Linear Second-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/7_series_solutions_for_linear_secondorder/ data-name="Series Solutions of Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">Series Solutions of Linear Second-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/8_laplace_transforms/ data-name="Laplace Transforms" class="tree-link has-icon subtree-link level-1-link">Laplace Transforms</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/9_linear_higherorder/ data-name="Linear Higher-Order Equations" class="tree-link has-icon subtree-link level-1-link">Linear Higher-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/10_linear_systems/ data-name="Linear Systems of Differential Equations" class="tree-link has-icon subtree-link level-1-link">Linear Systems of Differential Equations</a></div></li></ul></li><li class="tree-item level-0-item"><input class=tree-toggle type=checkbox id=tree-2fa62272cd6b1357d928e11c54df708d aria-label='Toggle section: Computer architecture'><div class="tree-row tree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/ data-name="Computer architecture" class="tree-link has-icon level-0-link"><svg class="i i-desktop" viewBox="0 0 24 24" aria-hidden="true"><rect height="15" rx="2" width="22" x="1" y="3"/><path d="M23 13H1m11 8v-3m5 3H7"/></svg>Computer architecture</a>
-<label for=tree-2fa62272cd6b1357d928e11c54df708d class=tree-arrow-trigger aria-hidden=true><svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label></div><ul class="tree-list subtree-list level-1"><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/1_fundamentals/ data-name="Fundamentals: Moore's Law, Quantitative Design and Performance" class="tree-link has-icon subtree-link level-1-link">Fundamentals: Moore's Law, Quantitative Design and Performance</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/2_instruction_set_architecture/ data-name="Instruction Set Architecture (ISA): CISC, RISC, RISC-V" class="tree-link has-icon subtree-link level-1-link">Instruction Set Architecture (ISA): CISC, RISC, RISC-V</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/3_types_of_parallelism/ data-name="Types of Parallelism (DLP, ILP, TLP) and Flynn's Taxonomy" class="tree-link has-icon subtree-link level-1-link">Types of Parallelism (DLP, ILP, TLP) and Flynn's Taxonomy</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/4_power_energy_datacenter_energy/ data-name="Power, Energy and Data-Center Energy" class="tree-link has-icon subtree-link level-1-link">Power, Energy and Data-Center Energy</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/5_memory_technologies/ data-name="Memory Technologies, Optimization and Dependability" class="tree-link has-icon subtree-link level-1-link">Memory Technologies, Optimization and Dependability</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/6_memory_hierarchy/ data-name="Memory Technologies, Optimization and Dependability" class="tree-link has-icon subtree-link level-1-link">Memory Technologies, Optimization and Dependability</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/7_ten_advanced_cache_optimizations/ data-name="Ten Advanced Cache Optimizations" class="tree-link has-icon subtree-link level-1-link">Ten Advanced Cache Optimizations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/8_virtual_memory/ data-name="Virtual Memory and Virtual Machines" class="tree-link has-icon subtree-link level-1-link">Virtual Memory and Virtual Machines</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/9_pipelining_and_hazards/ data-name="Pipelining and Hazards" class="tree-link has-icon subtree-link level-1-link">Pipelining and Hazards</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/10_dynamic_scheduling/ data-name="Dynamic Scheduling, Branch Prediction and Speculation" class="tree-link has-icon subtree-link level-1-link">Dynamic Scheduling, Branch Prediction and Speculation</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/11_advanced_ilp/ data-name="Advanced ILP: Superscalar, VLIW, Loop Unrolling, Multithreading" class="tree-link has-icon subtree-link level-1-link">Advanced ILP: Superscalar, VLIW, Loop Unrolling, Multithreading</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/12_data_level_parallelism/ data-name="Data-Level Parallelism: Vector, SIMD, GPUs and CUDA" class="tree-link has-icon subtree-link level-1-link">Data-Level Parallelism: Vector, SIMD, GPUs and CUDA</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/13_thread_level_parallelism/ data-name="Thread-Level Parallelism: Multicore, Synchronization, Coherence, Consistency" class="tree-link has-icon subtree-link level-1-link">Thread-Level Parallelism: Multicore, Synchronization, Coherence, Consistency</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/14_warehouse_scale_computers/ data-name="Warehouse-Scale Computers (WSC)" class="tree-link has-icon subtree-link level-1-link">Warehouse-Scale Computers (WSC)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/15_domain_specific_architectures/ data-name="Domain-Specific Architectures and AI Hardware" class="tree-link has-icon subtree-link level-1-link">Domain-Specific Architectures and AI Hardware</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/16_fallacies_and_pitfalls/ data-name="Fallacies and Pitfalls" class="tree-link has-icon subtree-link level-1-link">Fallacies and Pitfalls</a></div></li></ul></li></ul><nav class=aside-nav aria-label='Main menu'><ul class=menu-list><li class="menu-item is-current"><a class="menu-link has-icon is-active" aria-current=page href=/llmlib/docs/><span>LLMLib</span></a></li></ul></nav></div></div></aside><main class="main main-index has-toc" id=main-content tabindex=-1><article class=article data-i18n='{"copied":"Copied!","copy":"Copy","error":"Failed to copy!"}'><header class=article-header><div class=article-header-content><h1 class="article-title has-icon">Stack</h1></div><div class=article-actions><a class="article-action tooltip tooltip-start" href=https://github.com/rntnc/llmlib/tree/main/content/docs/ads/3_stack.md aria-label='Edit on GitHub' target=_blank rel="noreferrer noopener"><svg class="i i-pencil" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.95 2.81a1 1 0 014.24 4.24L7.76 20.49 2 22l1.51-5.76zM13 21h8"/></svg></a><div class=dropdown-wrapper><button class="article-action tooltip tooltip-start" data-outside=article-ai-dropdown aria-label='Ask AI' aria-haspopup=true aria-expanded=false aria-controls=article-ai-dropdown>
-<svg class="i i-sparkles" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12q7 1 8 8 1-7 8-8-7-1-8-8-1 7-8 8zM4 2v6M1 5h6M4 16v6m-3-3h6"/></svg></button><div class=dropdown id=article-ai-dropdown role=region aria-label='Ask AI'><div class=list><a class="list-link has-icon" href="https://chatgpt.com/?q=Read+the+following+link+and+answer+my+questions%3A+https%3A%2F%2Frntnc.github.io%2Fllmlib%2Fdocs%2Fads%2F3_stack%2F" target=_blank rel="noreferrer noopener"><svg class="i i-openai" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 9.5 6 3.5v5a4 4 240 01-7.56 1.83m3.725-9.08-.031 6.946-4.33 2.5a4 4 240 01-5.365-5.632m9.726-1.314-6.031 3.446-4.33-2.5a4 4 240 012.195-7.462M12 14.5 6 11V6a4 4 240 017.56-1.83m-3.725 9.08.031-6.946 4.33-2.5a4 4 240 015.365 5.632M9.835 10.75l6.031-3.446 4.33 2.5a4 4 240 01-2.195 7.462"/></svg>
-<span>Open in ChatGPT</span>
-<svg class="i i-arrow-up-right menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-</a><a class="list-link has-icon" href="https://claude.ai/new?q=Read+the+following+link+and+answer+my+questions%3A+https%3A%2F%2Frntnc.github.io%2Fllmlib%2Fdocs%2Fads%2F3_stack%2F" target=_blank rel="noreferrer noopener"><svg class="i i-claude" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 8 6M2 12h10m-8 6 8-6m-5 8 5-8m5 8-5-8m8 6-8-6m10 2-10-2m10-2-10 2m7-8-7 8M7 2l5 10m2-9-2 9m0 0-1 10"/></svg>
-<span>Open in Claude</span>
-<svg class="i i-arrow-up-right menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div></div></div></header><div class="article-body markdown"><p>A Stack is a data structure operating on the LIFO (Last In, First Out) principle, meaning the last element added to the stack is the first one to be removed. Imagine a stack of plates: you can only pick up the plate at the top.</p><h2 id=core-stack-operations>Core Stack Operations
-<a class=article-anchor aria-label='Anchor: Core Stack Operations' href=#core-stack-operations>#</a></h2><ol><li><strong>push(x)</strong> — Adds element <code>x</code> to the top of the stack.</li><li><strong>pop()</strong> — Removes and returns the top element from the stack.</li><li><strong>peek() / top()</strong> — Views the top element without removing it.</li><li><strong>isEmpty()</strong> — Checks whether the stack is empty.</li><li><strong>size()</strong> — Returns the total number of elements in the stack.</li></ol><h2 id=use-cases>Use Cases
-<a class=article-anchor aria-label='Anchor: Use Cases' href=#use-cases>#</a></h2><p>Stacks are widely used in algorithms and software engineering:</p><ol><li><strong>Reverse Order Evaluation:</strong> Performing computations in Reverse Polish Notation (RPN).</li><li><strong>Recursion:</strong> Managing function calls via the call stack.</li><li><strong>Undo Functionality:</strong> Implementing the &ldquo;Undo&rdquo; action in text editors and games.</li><li><strong>Parentheses Balancing:</strong> Checking the validity of bracket expressions.</li><li><strong>Graph Traversal:</strong> Implementing Depth-First Search (DFS).</li></ol><h2 id=advantages-of-a-stack>Advantages of a Stack
-<a class=article-anchor aria-label='Anchor: Advantages of a Stack' href=#advantages-of-a-stack>#</a></h2><ul><li><strong>Simplicity:</strong> Straightforward implementation.</li><li><strong>High Performance:</strong> All basic operations execute in O(1) time complexity.</li></ul><h2 id=disadvantages-of-a-stack>Disadvantages of a Stack
-<a class=article-anchor aria-label='Anchor: Disadvantages of a Stack' href=#disadvantages-of-a-stack>#</a></h2><ul><li><strong>Restricted Access:</strong> You can only access the topmost element.</li><li><strong>Size Limitations:</strong> Can be fixed in size if implemented using a static array.</li></ul></div><nav class=pagination aria-label=Pagination><ul class=pagination-list><li class="pagination-item pagination-prev"><a class="pagelink has-icon" href=/llmlib/docs/ads/2_prime_factorization/><span class="pagelink-icon i-md"><svg class="i i-arrow-left" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7m7 7H5"/></svg></span>
-<span class=pagelink-content><span class=pagelink-meta>Previous page</span>
-<span class=pagelink-title>Prime Factorization</span></span></a></li><li class="pagination-item pagination-next"><a class="pagelink has-icon" href=/llmlib/docs/ads/4_queue/><span class=pagelink-content><span class=pagelink-meta>Next page</span>
-<span class=pagelink-title>Queue</span>
-</span><span class="pagelink-icon i-md"><svg class="i i-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19 7-7-7-7m7 7H5"/></svg></span></a></li></ul></nav><footer class=footer><div class=footer-wrapper><div class=footer-item>Edited: 0001-01-01</div></div></footer></article><aside class=toc aria-label=Contents><div class="toc-content scrollable"><div class=toc-header><span class=toc-title><svg class="i i-align-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 18H7m14-6H11m10-6H3"/></svg>
-Contents
-</span><button class=toc-toggle data-outside=toc-navigation type=button aria-expanded=false aria-controls=toc-navigation aria-label=Contents>
-<span class=toc-current></span>
-<svg class="i i-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class=toc-navigation id=toc-navigation><nav id=TableOfContents><ul><li><a href=#core-stack-operations>Core Stack Operations</a></li><li><a href=#use-cases>Use Cases</a></li><li><a href=#advantages-of-a-stack>Advantages of a Stack</a></li><li><a href=#disadvantages-of-a-stack>Disadvantages of a Stack</a></li></ul></nav></div></div></aside></main></div></div><div class=search id=search-box role=dialog aria-modal=true aria-label=Search><div class="search-content scrollable" data-dialog><div class=search-form><label class=search-icon for=search-input><svg class="i i-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m21 21-6.05-6.05"/></svg></label>
-<input class=search-input id=search-input type=text autocomplete=off autocorrect=off autocapitalize=off spellcheck=false placeholder='Search in doc' maxlength=64 role=combobox aria-autocomplete=list aria-expanded=false aria-haspopup=listbox aria-controls=search-results>
-<button data-close aria-label=Close class=search-close>
-<svg class="i i-xmark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="search-results scrollable"><div class=search-list id=search-results role=listbox aria-label=Search aria-live=polite></div></div><div class=search-footer><div class=search-footer-item><kbd>↓</kbd>
-<kbd>↑</kbd>
-<span>Navigate</span></div><div class=search-footer-item><kbd>Enter</kbd>
-<span>Select</span></div><div class=search-footer-item><kbd>Esc</kbd>
-<span>Close</span></div></div></div></div><script id=search-config type=application/json>{"flexsearchUrl":"/llmlib/vendor/flexsearch.bundle.min.min.069fb003bd6aaec47d2b0d6f2a51418e579ffab868cfdc81c13568cb19e8a545.js","i18n":{"noResults":"No results","searchError":"Failed to load search index"},"indexUrl":"/llmlib/json/en.docs.index.min.a0d08f1d1b1a8c2843a71e4fac7a8a68b11e0b06e4cd72fa667d716cc22e945f.json","searchUrl":"/llmlib/js/search.min.ceb18002f1e6a601588ca118bb3f3f2bdd3311270fb23ab952fd2b4bf840beef.js"}</script></body></html>
+">
+    <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/scss/main.min.d45cf8aab924624416f358134027ed140814a0f9302eb8f9d0b4b11f0a219184.css" integrity="sha256-1Fz4qrkkYkQW81gTQCftFAgUoPkwLrj50LSxHwohkYQ=">
+
+    <script src="/js/bundle.min.19eca21aa59f26439777c7e76fd948f5b5f14aaafa4da067af3ce87087be8b8f.js" integrity="sha256-GeyiGqWfJkOXd8fnb9lI9bXxSqr6TaBnrzzocIe&#43;i48=" defer></script>
+
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="template"><header class="header">
+          <div class="container">
+  <div class="header-wrapper">
+    <div class="header-left"><button class="header-toggle" data-outside="docs-sidebar" aria-label='Toggle navigation' aria-expanded="false" aria-controls="docs-sidebar">
+          <svg class="i i-bars" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M20 6H4m16 12H4m16-6H4"/>
+</svg>
+        </button><a class="header-logo has-icon i-md" href='/'><svg class="i i-book-open header-logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M22 18H2V3h6a4 4 0 014 4 4 4 0 014-4h6ZM12 7v14"/>
+</svg>LibyLib</a>
+    </div>
+
+    <div class="header-right"><button class="search-toggle has-icon" data-outside="search-box" aria-label='Search' aria-haspopup="dialog" aria-expanded="false" aria-controls="search-box">
+          <svg class="i i-search" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+
+  <circle cx="10" cy="10" r="7"/>
+
+
+
+  
+
+
+  <path d="m21 21-6.05-6.05"/>
+</svg>
+          <span class="search-info">Search in doc<kbd>Ctrl K</kbd></span>
+        </button><div class="dropdown-wrapper">
+        <button class="header-item toggle-theme tooltip" data-outside="docs-mode" aria-label='Change theme' aria-haspopup="true" aria-expanded="false" aria-controls="docs-mode">
+          <svg class="i i-sun" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+
+  <circle cx="12" cy="12" r="4"/>
+
+
+
+  
+
+
+  <path d="m6.34 17.66-1.41 1.41M19.07 4.93l-1.41 1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M12 2v2m0 16v2"/>
+</svg>
+          <svg class="i i-moon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M21 12a9 9 0 11-9-9 1 1 0 009 9Z"/>
+</svg>
+        </button>
+        <div class="dropdown" id="docs-mode" role="region" aria-label='Change theme'>
+          <div class="list theme-handle">
+            <button class="list-link has-icon" data-theme="system" type="button" aria-pressed="false">
+              <svg class="i i-laptop" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M4 13V6a2 2 0 012-2h12a2 2 0 012 2v7m3 4a3 3 0 01-3 3H4a3 3 0 01-3-3Z"/>
+</svg>
+              Auto
+            </button>
+            <button class="list-link has-icon" data-theme="light" type="button" aria-pressed="false">
+              <svg class="i i-sun" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+
+  <circle cx="12" cy="12" r="4"/>
+
+
+
+  
+
+
+  <path d="m6.34 17.66-1.41 1.41M19.07 4.93l-1.41 1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M12 2v2m0 16v2"/>
+</svg>
+              Light
+            </button>
+            <button class="list-link has-icon" data-theme="dark" type="button" aria-pressed="false">
+              <svg class="i i-moon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M21 12a9 9 0 11-9-9 1 1 0 009 9Z"/>
+</svg>
+              Dark
+            </button>
+          </div>
+        </div>
+      </div></div>
+  </div>
+</div>
+        </header>
+  <div class="doc layout container">
+  <aside class="aside" id="docs-sidebar" aria-label='Documentation'>
+    <div class="aside-tree scrollable">
+  <div class="aside-content">
+  
+  
+  
+  
+  <ul class="tree-list level-0">
+    
+      <li class="tree-item level-0-item is-current">
+        <input class="tree-toggle" type="checkbox" id="tree-c9b2cbc0802f80fbe3951abc84147113" aria-label='Toggle section: Algorithms &amp; Data Structures' checked="">
+          <div class="tree-row tree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/" data-name="Algorithms &amp; Data Structures" class="tree-link has-icon level-0-link">
+    <svg class="i i-code" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m8 18-6-6 6-6m8 0 6 6-6 6"/>
+</svg>Algorithms &amp; Data Structures</a>
+
+            <label for="tree-c9b2cbc0802f80fbe3951abc84147113" class="tree-arrow-trigger" aria-hidden="true">
+              <svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+            </label>
+          </div>
+          
+  
+  
+  
+  
+  <ul class="tree-list subtree-list level-1">
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/1_complexity_and_memory/" data-name="Complexity and Memory" class="tree-link has-icon subtree-link level-1-link">
+    Complexity and Memory</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/2_prime_factorization/" data-name="Prime Factorization" class="tree-link has-icon subtree-link level-1-link">
+    Prime Factorization</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item is-current">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/3_stack/" data-name="Stack" class="tree-link has-icon subtree-link level-1-link is-active" aria-current="page">
+    Stack</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/4_queue/" data-name="Queue" class="tree-link has-icon subtree-link level-1-link">
+    Queue</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/5_deque/" data-name="Deque" class="tree-link has-icon subtree-link level-1-link">
+    Deque</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/6_linked_lists/" data-name="Linked Lists" class="tree-link has-icon subtree-link level-1-link">
+    Linked Lists</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/7_doubly_linked_lists/" data-name="Doubly-Linked Lists" class="tree-link has-icon subtree-link level-1-link">
+    Doubly-Linked Lists</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/8_binary_search_algorithm/" data-name="Binary Search" class="tree-link has-icon subtree-link level-1-link">
+    Binary Search</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/9_binary_search_tree/" data-name="Binary Search Tree" class="tree-link has-icon subtree-link level-1-link">
+    Binary Search Tree</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/10_priority_queues/" data-name="Priority Queues" class="tree-link has-icon subtree-link level-1-link">
+    Priority Queues</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/11_heap/" data-name="Heap" class="tree-link has-icon subtree-link level-1-link">
+    Heap</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/12_heap_sort/" data-name="Heap Sort" class="tree-link has-icon subtree-link level-1-link">
+    Heap Sort</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/13_quick_sort/" data-name="Quick Sort" class="tree-link has-icon subtree-link level-1-link">
+    Quick Sort</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/14_merge_sort/" data-name="Merge Sort" class="tree-link has-icon subtree-link level-1-link">
+    Merge Sort</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/15_hash_tables/" data-name="Hash Tables" class="tree-link has-icon subtree-link level-1-link">
+    Hash Tables</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/16_rabin_karp_algorithm/" data-name="Rabin-Karp Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Rabin-Karp Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/17_calculation/" data-name="Calculation" class="tree-link has-icon subtree-link level-1-link">
+    Calculation</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/18_knuth_morris_pratt_algorithm/" data-name="Knuth-Morris-Pratt Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Knuth-Morris-Pratt Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/19_adjacency_list_and_matrix/" data-name="Adjacency List and Matrix" class="tree-link has-icon subtree-link level-1-link">
+    Adjacency List and Matrix</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/20_edge_list/" data-name="Edge List" class="tree-link has-icon subtree-link level-1-link">
+    Edge List</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/21_breadth_first_search/" data-name="BFS (Breadth-First Search)" class="tree-link has-icon subtree-link level-1-link">
+    BFS (Breadth-First Search)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/22_depth_first_search/" data-name="DFS (Depth-First Search)" class="tree-link has-icon subtree-link level-1-link">
+    DFS (Depth-First Search)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/23_topological_sort/" data-name="Topological Sort" class="tree-link has-icon subtree-link level-1-link">
+    Topological Sort</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/24_spanning_tree_algorithms/" data-name="Spanning Tree Algorithms (Kruskal, Prim)" class="tree-link has-icon subtree-link level-1-link">
+    Spanning Tree Algorithms (Kruskal, Prim)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/25_dijkstra_s_algorithm/" data-name="Dijkstra&#39;s Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Dijkstra&#39;s Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/26_floyd_warshall_algorithm_guide/" data-name="Floyd-Warshall Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Floyd-Warshall Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/27_bellman_ford_algorithm_guide/" data-name="Bellman-Ford Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Bellman-Ford Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+  </ul>
+
+        
+      </li>
+    
+      <li class="tree-item level-0-item">
+        <input class="tree-toggle" type="checkbox" id="tree-0b2eba9c6a3996955934aa83e463235f" aria-label='Toggle section: Databases'>
+          <div class="tree-row tree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/" data-name="Databases" class="tree-link has-icon level-0-link">
+    <svg class="i i-bars" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M20 6H4m16 12H4m16-6H4"/>
+</svg>Databases</a>
+
+            <label for="tree-0b2eba9c6a3996955934aa83e463235f" class="tree-arrow-trigger" aria-hidden="true">
+              <svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+            </label>
+          </div>
+          
+  
+  
+  
+  
+  <ul class="tree-list subtree-list level-1">
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/1_introduction_to_databases/" data-name="Introduction to Databases" class="tree-link has-icon subtree-link level-1-link">
+    Introduction to Databases</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/2_normalization/" data-name="Normalization" class="tree-link has-icon subtree-link level-1-link">
+    Normalization</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/3_sql-ddl-dml/" data-name="Structured Query Language (DDL, DML)" class="tree-link has-icon subtree-link level-1-link">
+    Structured Query Language (DDL, DML)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/4_data_query_language/" data-name="Data Query Language" class="tree-link has-icon subtree-link level-1-link">
+    Data Query Language</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/5_functions_condexp/" data-name="Functions, Conditional Expressions and Operators" class="tree-link has-icon subtree-link level-1-link">
+    Functions, Conditional Expressions and Operators</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/6_constraints/" data-name="Constraints" class="tree-link has-icon subtree-link level-1-link">
+    Constraints</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/7_joins/" data-name="Joins" class="tree-link has-icon subtree-link level-1-link">
+    Joins</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/8_aggregate_functions/" data-name="Aggregate Functions, Window Functions and Indexes" class="tree-link has-icon subtree-link level-1-link">
+    Aggregate Functions, Window Functions and Indexes</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/9_views_roles/" data-name="Views and Roles" class="tree-link has-icon subtree-link level-1-link">
+    Views and Roles</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/10_transactions/" data-name="Transactions" class="tree-link has-icon subtree-link level-1-link">
+    Transactions</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/11_stored_procedures/" data-name="Stored Procedures and Functions" class="tree-link has-icon subtree-link level-1-link">
+    Stored Procedures and Functions</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/12_triggers/" data-name="Triggers" class="tree-link has-icon subtree-link level-1-link">
+    Triggers</a>
+
+          </div>
+        
+      </li>
+    
+  </ul>
+
+        
+      </li>
+    
+      <li class="tree-item level-0-item">
+        <input class="tree-toggle" type="checkbox" id="tree-cb0f06f03fbbe6ed8543808f3cd29c6a" aria-label='Toggle section: Differential Equations'>
+          <div class="tree-row tree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/" data-name="Differential Equations" class="tree-link has-icon level-0-link">
+    <svg class="i i-square-xmark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <rect height="18" rx="2" width="18" x="3" y="3"/>
+
+
+
+  
+
+
+  <path d="m15 9-6 6m0-6 6 6"/>
+</svg>Differential Equations</a>
+
+            <label for="tree-cb0f06f03fbbe6ed8543808f3cd29c6a" class="tree-arrow-trigger" aria-hidden="true">
+              <svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+            </label>
+          </div>
+          
+  
+  
+  
+  
+  <ul class="tree-list subtree-list level-1">
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/1_introduction/" data-name="Introduction" class="tree-link has-icon subtree-link level-1-link">
+    Introduction</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/2_firstorderequations/" data-name="First-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    First-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/3_numerical_methods/" data-name="Numerical Methods" class="tree-link has-icon subtree-link level-1-link">
+    Numerical Methods</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/4_applications_of_firstorder_equations/" data-name="Applications of First-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Applications of First-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/5_linear_secondorder_eq/" data-name="Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Linear Second-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/6_applications_of_linear_secondorder_eq/" data-name="Applications of Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Applications of Linear Second-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/7_series_solutions_for_linear_secondorder/" data-name="Series Solutions of Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Series Solutions of Linear Second-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/8_laplace_transforms/" data-name="Laplace Transforms" class="tree-link has-icon subtree-link level-1-link">
+    Laplace Transforms</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/9_linear_higherorder/" data-name="Linear Higher-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Linear Higher-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/10_linear_systems/" data-name="Linear Systems of Differential Equations" class="tree-link has-icon subtree-link level-1-link">
+    Linear Systems of Differential Equations</a>
+
+          </div>
+        
+      </li>
+    
+  </ul>
+
+        
+      </li>
+    
+      <li class="tree-item level-0-item">
+        <input class="tree-toggle" type="checkbox" id="tree-2fa62272cd6b1357d928e11c54df708d" aria-label='Toggle section: Computer architecture'>
+          <div class="tree-row tree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/" data-name="Computer architecture" class="tree-link has-icon level-0-link">
+    <svg class="i i-desktop" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <rect height="15" rx="2" width="22" x="1" y="3"/>
+
+
+
+  
+
+
+  <path d="M23 13H1m11 8v-3m5 3H7"/>
+</svg>Computer architecture</a>
+
+            <label for="tree-2fa62272cd6b1357d928e11c54df708d" class="tree-arrow-trigger" aria-hidden="true">
+              <svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+            </label>
+          </div>
+          
+  
+  
+  
+  
+  <ul class="tree-list subtree-list level-1">
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/1_fundamentals/" data-name="Fundamentals: Moore&#39;s Law, Quantitative Design and Performance" class="tree-link has-icon subtree-link level-1-link">
+    Fundamentals: Moore&#39;s Law, Quantitative Design and Performance</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/2_instruction_set_architecture/" data-name="Instruction Set Architecture (ISA): CISC, RISC, RISC-V" class="tree-link has-icon subtree-link level-1-link">
+    Instruction Set Architecture (ISA): CISC, RISC, RISC-V</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/3_types_of_parallelism/" data-name="Types of Parallelism (DLP, ILP, TLP) and Flynn&#39;s Taxonomy" class="tree-link has-icon subtree-link level-1-link">
+    Types of Parallelism (DLP, ILP, TLP) and Flynn&#39;s Taxonomy</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/4_power_energy_datacenter_energy/" data-name="Power, Energy and Data-Center Energy" class="tree-link has-icon subtree-link level-1-link">
+    Power, Energy and Data-Center Energy</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/5_memory_technologies/" data-name="Memory Technologies, Optimization and Dependability" class="tree-link has-icon subtree-link level-1-link">
+    Memory Technologies, Optimization and Dependability</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/6_memory_hierarchy/" data-name="Memory Technologies, Optimization and Dependability" class="tree-link has-icon subtree-link level-1-link">
+    Memory Technologies, Optimization and Dependability</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/7_ten_advanced_cache_optimizations/" data-name="Ten Advanced Cache Optimizations" class="tree-link has-icon subtree-link level-1-link">
+    Ten Advanced Cache Optimizations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/8_virtual_memory/" data-name="Virtual Memory and Virtual Machines" class="tree-link has-icon subtree-link level-1-link">
+    Virtual Memory and Virtual Machines</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/9_pipelining_and_hazards/" data-name="Pipelining and Hazards" class="tree-link has-icon subtree-link level-1-link">
+    Pipelining and Hazards</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/10_dynamic_scheduling/" data-name="Dynamic Scheduling, Branch Prediction and Speculation" class="tree-link has-icon subtree-link level-1-link">
+    Dynamic Scheduling, Branch Prediction and Speculation</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/11_advanced_ilp/" data-name="Advanced ILP: Superscalar, VLIW, Loop Unrolling, Multithreading" class="tree-link has-icon subtree-link level-1-link">
+    Advanced ILP: Superscalar, VLIW, Loop Unrolling, Multithreading</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/12_data_level_parallelism/" data-name="Data-Level Parallelism: Vector, SIMD, GPUs and CUDA" class="tree-link has-icon subtree-link level-1-link">
+    Data-Level Parallelism: Vector, SIMD, GPUs and CUDA</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/13_thread_level_parallelism/" data-name="Thread-Level Parallelism: Multicore, Synchronization, Coherence, Consistency" class="tree-link has-icon subtree-link level-1-link">
+    Thread-Level Parallelism: Multicore, Synchronization, Coherence, Consistency</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/14_warehouse_scale_computers/" data-name="Warehouse-Scale Computers (WSC)" class="tree-link has-icon subtree-link level-1-link">
+    Warehouse-Scale Computers (WSC)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/15_domain_specific_architectures/" data-name="Domain-Specific Architectures and AI Hardware" class="tree-link has-icon subtree-link level-1-link">
+    Domain-Specific Architectures and AI Hardware</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/16_fallacies_and_pitfalls/" data-name="Fallacies and Pitfalls" class="tree-link has-icon subtree-link level-1-link">
+    Fallacies and Pitfalls</a>
+
+          </div>
+        
+      </li>
+    
+  </ul>
+
+        
+      </li>
+    
+  </ul>
+
+    
+    <nav class="aside-nav" aria-label='Main menu'>
+    <ul class="menu-list"><li class="menu-item is-current">
+          <a class="menu-link has-icon is-active" aria-current="page" href="/docs/"><span>LibyLib</span></a>
+        </li></ul>
+  </nav>
+  </div>
+</div>
+
+
+
+
+  </aside><main class="main main-index has-toc" id="main-content" tabindex="-1"><article class="article" data-i18n='{&#34;copied&#34;:&#34;Copied!&#34;,&#34;copy&#34;:&#34;Copy&#34;,&#34;error&#34;:&#34;Failed to copy!&#34;}'>
+      <header class="article-header">
+  <div class="article-header-content">
+    <h1 class="article-title has-icon">Stack</h1>
+  </div><div class="article-actions">
+          <a class="article-action tooltip tooltip-start" href="https://github.com/libylib/libylib.github.io/tree/main/content/docs/ads/3_stack.md" aria-label='Edit on GitHub' target="_blank" rel="noreferrer noopener">
+            <svg class="i i-pencil" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M16.95 2.81a1 1 0 014.24 4.24L7.76 20.49 2 22l1.51-5.76ZM13 21h8"/>
+</svg>
+          </a><div class="dropdown-wrapper">
+          <button class="article-action tooltip tooltip-start" data-outside="article-ai-dropdown" aria-label='Ask AI' aria-haspopup="true" aria-expanded="false" aria-controls="article-ai-dropdown">
+            <svg class="i i-sparkles" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M7 12q7 1 8 8 1-7 8-8-7-1-8-8-1 7-8 8zM4 2v6M1 5h6M4 16v6m-3-3h6"/>
+</svg>
+          </button>
+          <div class="dropdown" id="article-ai-dropdown" role="region" aria-label='Ask AI'>
+            <div class="list"><a class="list-link has-icon" href="https://chatgpt.com/?q=Read&#43;the&#43;following&#43;link&#43;and&#43;answer&#43;my&#43;questions%3A&#43;https%3A%2F%2Flibylib.github.io%2Fdocs%2Fads%2F3_stack%2F" target="_blank" rel="noreferrer noopener">
+                  <svg class="i i-openai" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m12 9.5 6 3.5v5a4 4 240 01-7.56 1.83m3.725-9.08-.031 6.946-4.33 2.5a4 4 240 01-5.365-5.632m9.726-1.314-6.031 3.446-4.33-2.5a4 4 240 012.195-7.462M12 14.5 6 11V6a4 4 240 017.56-1.83m-3.725 9.08.031-6.946 4.33-2.5a4 4 240 015.365 5.632M9.835 10.75l6.031-3.446 4.33 2.5a4 4 240 01-2.195 7.462"/>
+</svg>
+                  <span>Open in ChatGPT</span>
+                  <svg class="i i-arrow-up-right menu-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M7 17 17 7M7 7h10v10"/>
+</svg>
+                </a><a class="list-link has-icon" href="https://claude.ai/new?q=Read&#43;the&#43;following&#43;link&#43;and&#43;answer&#43;my&#43;questions%3A&#43;https%3A%2F%2Flibylib.github.io%2Fdocs%2Fads%2F3_stack%2F" target="_blank" rel="noreferrer noopener">
+                  <svg class="i i-claude" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m4 6 8 6M2 12h10m-8 6 8-6m-5 8 5-8m5 8-5-8m8 6-8-6m10 2-10-2m10-2-10 2m7-8-7 8M7 2l5 10m2-9-2 9m0 0-1 10"/>
+</svg>
+                  <span>Open in Claude</span>
+                  <svg class="i i-arrow-up-right menu-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M7 17 17 7M7 7h10v10"/>
+</svg>
+                </a></div>
+          </div>
+        </div></div></header>
+<div class="article-body markdown"><p>A Stack is a data structure operating on the LIFO (Last In, First Out) principle, meaning the last element added to the stack is the first one to be removed. Imagine a stack of plates: you can only pick up the plate at the top.</p>
+<h2 id="core-stack-operations">
+  Core Stack Operations
+  <a class="article-anchor" aria-label='Anchor: Core Stack Operations' href="#core-stack-operations">#</a>
+</h2>
+<ol>
+<li><strong>push(x)</strong> — Adds element <code>x</code> to the top of the stack.</li>
+<li><strong>pop()</strong> — Removes and returns the top element from the stack.</li>
+<li><strong>peek() / top()</strong> — Views the top element without removing it.</li>
+<li><strong>isEmpty()</strong> — Checks whether the stack is empty.</li>
+<li><strong>size()</strong> — Returns the total number of elements in the stack.</li>
+</ol>
+<h2 id="use-cases">
+  Use Cases
+  <a class="article-anchor" aria-label='Anchor: Use Cases' href="#use-cases">#</a>
+</h2>
+<p>Stacks are widely used in algorithms and software engineering:</p>
+<ol>
+<li><strong>Reverse Order Evaluation:</strong> Performing computations in Reverse Polish Notation (RPN).</li>
+<li><strong>Recursion:</strong> Managing function calls via the call stack.</li>
+<li><strong>Undo Functionality:</strong> Implementing the &ldquo;Undo&rdquo; action in text editors and games.</li>
+<li><strong>Parentheses Balancing:</strong> Checking the validity of bracket expressions.</li>
+<li><strong>Graph Traversal:</strong> Implementing Depth-First Search (DFS).</li>
+</ol>
+<h2 id="advantages-of-a-stack">
+  Advantages of a Stack
+  <a class="article-anchor" aria-label='Anchor: Advantages of a Stack' href="#advantages-of-a-stack">#</a>
+</h2>
+<ul>
+<li><strong>Simplicity:</strong> Straightforward implementation.</li>
+<li><strong>High Performance:</strong> All basic operations execute in O(1) time complexity.</li>
+</ul>
+<h2 id="disadvantages-of-a-stack">
+  Disadvantages of a Stack
+  <a class="article-anchor" aria-label='Anchor: Disadvantages of a Stack' href="#disadvantages-of-a-stack">#</a>
+</h2>
+<ul>
+<li><strong>Restricted Access:</strong> You can only access the topmost element.</li>
+<li><strong>Size Limitations:</strong> Can be fixed in size if implemented using a static array.</li>
+</ul>
+</div><nav class="pagination" aria-label='Pagination'>
+  <ul class="pagination-list">
+    
+    <li class="pagination-item pagination-prev">
+      <a class="pagelink has-icon" href="/docs/ads/2_prime_factorization/">
+        <span class="pagelink-icon i-md"><svg class="i i-arrow-left" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m12 19-7-7 7-7m7 7H5"/>
+</svg></span>
+        <span class="pagelink-content">
+          <span class="pagelink-meta">Previous page</span>
+          <span class="pagelink-title">Prime Factorization</span>
+        </span>
+      </a>
+    </li>
+    
+    
+    <li class="pagination-item pagination-next">
+      <a class="pagelink has-icon" href="/docs/ads/4_queue/">
+        <span class="pagelink-content">
+          <span class="pagelink-meta">Next page</span>
+          <span class="pagelink-title">Queue</span>
+        </span>
+        <span class="pagelink-icon i-md"><svg class="i i-arrow-right" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m12 19 7-7-7-7m7 7H5"/>
+</svg></span>
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+      <footer class="footer">
+  <div class="footer-wrapper">
+    <div class="footer-item">Edited: 0001-01-01</div>
+  </div>
+</footer>
+
+    </article><aside class="toc" aria-label='Contents'>
+        <div class="toc-content scrollable">
+  <div class="toc-header">
+    <span class="toc-title">
+      <svg class="i i-align-right" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M21 18H7m14-6H11m10-6H3"/>
+</svg>
+      Contents
+    </span>
+    <button class="toc-toggle" data-outside="toc-navigation" type="button" aria-expanded="false" aria-controls="toc-navigation" aria-label='Contents'>
+      <span class="toc-current"></span>
+      <svg class="i i-chevron-down" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+    </button>
+  </div>
+  <div class="toc-navigation" id="toc-navigation">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#core-stack-operations">Core Stack Operations</a></li>
+    <li><a href="#use-cases">Use Cases</a></li>
+    <li><a href="#advantages-of-a-stack">Advantages of a Stack</a></li>
+    <li><a href="#disadvantages-of-a-stack">Disadvantages of a Stack</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+      </aside></main>
+</div>
+
+
+    </div><div class="search" id="search-box" role="dialog" aria-modal="true" aria-label='Search'>
+  <div class="search-content scrollable" data-dialog>
+    <div class="search-form">
+      <label class="search-icon" for="search-input"><svg class="i i-search" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+
+  <circle cx="10" cy="10" r="7"/>
+
+
+
+  
+
+
+  <path d="m21 21-6.05-6.05"/>
+</svg></label>
+      <input class="search-input" id="search-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder='Search in doc' maxlength="64" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-haspopup="listbox" aria-controls="search-results"/>
+      <button data-close="" aria-label='Close' class="search-close">
+        <svg class="i i-xmark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M18 6 6 18M6 6l12 12"/>
+</svg>
+      </button>
+    </div>
+    <div class="search-results scrollable">
+      <div class="search-list" id="search-results" role="listbox" aria-label='Search' aria-live="polite"></div>
+    </div>
+    <div class="search-footer">
+      <div class="search-footer-item">
+        <kbd>↓</kbd>
+        <kbd>↑</kbd>
+        <span>Navigate</span>
+      </div>
+      <div class="search-footer-item">
+        <kbd>Enter</kbd>
+        <span>Select</span>
+      </div>
+      <div class="search-footer-item">
+        <kbd>Esc</kbd>
+        <span>Close</span>
+      </div>
+    </div>
+  </div>
+</div><script id="search-config" type="application/json">{"flexsearchUrl":"/vendor/flexsearch.bundle.min.min.069fb003bd6aaec47d2b0d6f2a51418e579ffab868cfdc81c13568cb19e8a545.js","i18n":{"noResults":"No results","searchError":"Failed to load search index"},"indexUrl":"/json/en.docs.index.min.1cc0de36f8a0c26240fe00f1d5652a48e40e31cd67a87f96848f7052a2aba82a.json","searchUrl":"/js/search.min.ceb18002f1e6a601588ca118bb3f3f2bdd3311270fb23ab952fd2b4bf840beef.js"}</script>
+
+</body>
+</html>

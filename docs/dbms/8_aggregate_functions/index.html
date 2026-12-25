@@ -1,153 +1,1689 @@
-<!doctype html><html lang=en data-code-theme=duotone-dark><head><meta charset=UTF-8><meta content="width=device-width,initial-scale=1" name=viewport><title>Aggregate Functions, Window Functions and Indexes | LLMLib</title><link rel=icon href=/llmlib/favicon.svg type=image/svg+xml><meta name=color-scheme content="light dark"><script>let storedTheme=null;try{storedTheme=localStorage.getItem("theme")}catch{}const prefersDark=window.matchMedia("(prefers-color-scheme: dark)").matches,theme=!storedTheme||storedTheme==="system"?prefersDark?"dark":"light":storedTheme;document.documentElement.classList.add(theme)</script><meta name=robots content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"><meta name=description content="Aggregate functions perform a calculation on a set of rows and return a single row. They are often used with GROUP BY, which splits the result into groups so the calculation is done per group. Aggregates can be used as expressions only in the SELECT and HAVING clauses (a WHERE condition can use them only inside a subquery).
+<!doctype html><html lang="en" data-code-theme="duotone-dark">
+  <head>
+    
+<meta charset="UTF-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport">
+
+<title>Aggregate Functions, Window Functions and Indexes | LibyLib</title>
+<link rel="icon" href='/favicon.svg' type="image/svg+xml"/>
+<meta name="color-scheme" content="light dark">
+<script>let storedTheme=null;try{storedTheme=localStorage.getItem("theme")}catch{}const prefersDark=window.matchMedia("(prefers-color-scheme: dark)").matches,theme=!storedTheme||storedTheme==="system"?prefersDark?"dark":"light":storedTheme;document.documentElement.classList.add(theme)</script>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"><meta name="description" content="Aggregate functions perform a calculation on a set of rows and return a single row. They are often used with GROUP BY, which splits the result into groups so the calculation is done per group. Aggregates can be used as expressions only in the SELECT and HAVING clauses (a WHERE condition can use them only inside a subquery).
 FunctionReturnsAVG()Average valueCOUNT()Number of values/rowsMAX()Maximum valueMIN()Minimum valueSUM()Sum of all or distinct valuesAVG#SELECT AVG(amount) FROM payment; SELECT AVG(DISTINCT amount)::numeric(10,2) FROM payment; SELECT AVG(amount)::numeric(10,2), SUM(amount)::numeric(10,2) FROM payment; -- Per customer, with HAVING SELECT customer_id, first_name, last_name, AVG(amount)::NUMERIC(10,2) FROM payment INNER JOIN customer USING (customer_id) GROUP BY customer_id HAVING AVG(amount) &amp;amp;gt; 5 ORDER BY customer_id; NULL handling: AVG ignores NULLs. For values 10, NULL, 30 the average is 20, not 13.33.
-"><meta property="og:title" content="Aggregate Functions, Window Functions and Indexes"><meta property="og:description" content="Aggregate functions perform a calculation on a set of rows and return a single row. They are often used with GROUP BY, which splits the result into groups so the calculation is done per group. Aggregates can be used as expressions only in the SELECT and HAVING clauses (a WHERE condition can use them only inside a subquery).
+">
+
+<meta property="og:title" content="Aggregate Functions, Window Functions and Indexes">
+<meta property="og:description" content="Aggregate functions perform a calculation on a set of rows and return a single row. They are often used with GROUP BY, which splits the result into groups so the calculation is done per group. Aggregates can be used as expressions only in the SELECT and HAVING clauses (a WHERE condition can use them only inside a subquery).
 FunctionReturnsAVG()Average valueCOUNT()Number of values/rowsMAX()Maximum valueMIN()Minimum valueSUM()Sum of all or distinct valuesAVG#SELECT AVG(amount) FROM payment; SELECT AVG(DISTINCT amount)::numeric(10,2) FROM payment; SELECT AVG(amount)::numeric(10,2), SUM(amount)::numeric(10,2) FROM payment; -- Per customer, with HAVING SELECT customer_id, first_name, last_name, AVG(amount)::NUMERIC(10,2) FROM payment INNER JOIN customer USING (customer_id) GROUP BY customer_id HAVING AVG(amount) &amp;amp;gt; 5 ORDER BY customer_id; NULL handling: AVG ignores NULLs. For values 10, NULL, 30 the average is 20, not 13.33.
-"><meta property="og:type" content="article"><meta property="og:site_name" content="LLMLib"><link rel=canonical href=https://rntnc.github.io/llmlib/docs/dbms/8_aggregate_functions/><meta property="og:url" content="https://rntnc.github.io/llmlib/docs/dbms/8_aggregate_functions/"><meta name=twitter:url content="https://rntnc.github.io/llmlib/docs/dbms/8_aggregate_functions/"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="Aggregate Functions, Window Functions and Indexes"><meta name=twitter:description content="Aggregate functions perform a calculation on a set of rows and return a single row. They are often used with GROUP BY, which splits the result into groups so the calculation is done per group. Aggregates can be used as expressions only in the SELECT and HAVING clauses (a WHERE condition can use them only inside a subquery).
+">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LibyLib">
+  <link rel="canonical" href="https://libylib.github.io/docs/dbms/8_aggregate_functions/">
+  <meta property="og:url" content="https://libylib.github.io/docs/dbms/8_aggregate_functions/">
+  <meta name="twitter:url" content="https://libylib.github.io/docs/dbms/8_aggregate_functions/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aggregate Functions, Window Functions and Indexes">
+<meta name="twitter:description" content="Aggregate functions perform a calculation on a set of rows and return a single row. They are often used with GROUP BY, which splits the result into groups so the calculation is done per group. Aggregates can be used as expressions only in the SELECT and HAVING clauses (a WHERE condition can use them only inside a subquery).
 FunctionReturnsAVG()Average valueCOUNT()Number of values/rowsMAX()Maximum valueMIN()Minimum valueSUM()Sum of all or distinct valuesAVG#SELECT AVG(amount) FROM payment; SELECT AVG(DISTINCT amount)::numeric(10,2) FROM payment; SELECT AVG(amount)::numeric(10,2), SUM(amount)::numeric(10,2) FROM payment; -- Per customer, with HAVING SELECT customer_id, first_name, last_name, AVG(amount)::NUMERIC(10,2) FROM payment INNER JOIN customer USING (customer_id) GROUP BY customer_id HAVING AVG(amount) &amp;amp;gt; 5 ORDER BY customer_id; NULL handling: AVG ignores NULLs. For values 10, NULL, 30 the average is 20, not 13.33.
-"><link rel=preload href=/llmlib/fonts/Inter-Regular.woff2 as=font type=font/woff2 crossorigin><link rel=preload href=/llmlib/fonts/Inter-Medium.woff2 as=font type=font/woff2 crossorigin><link rel=stylesheet href=/llmlib/scss/main.min.d45cf8aab924624416f358134027ed140814a0f9302eb8f9d0b4b11f0a219184.css integrity="sha256-1Fz4qrkkYkQW81gTQCftFAgUoPkwLrj50LSxHwohkYQ="><script src=/llmlib/js/bundle.min.19eca21aa59f26439777c7e76fd948f5b5f14aaafa4da067af3ce87087be8b8f.js integrity="sha256-GeyiGqWfJkOXd8fnb9lI9bXxSqr6TaBnrzzocIe+i48=" defer></script></head><body><a class=skip-link href=#main-content>Skip to content</a><div class=template><header class=header><div class=container><div class=header-wrapper><div class=header-left><button class=header-toggle data-outside=docs-sidebar aria-label='Toggle navigation' aria-expanded=false aria-controls=docs-sidebar>
-<svg class="i i-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H4m16 12H4m16-6H4"/></svg>
-</button><a class="header-logo has-icon i-md" href=/><svg class="i i-book-open header-logo-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 18H2V3h6a4 4 0 014 4 4 4 0 014-4h6zM12 7v14"/></svg>LLMLib</a></div><div class=header-right><button class="search-toggle has-icon" data-outside=search-box aria-label=Search aria-haspopup=dialog aria-expanded=false aria-controls=search-box>
-<svg class="i i-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m21 21-6.05-6.05"/></svg>
-<span class=search-info>Search in doc<kbd>Ctrl K</kbd></span></button><div class=dropdown-wrapper><button class="header-item toggle-theme tooltip" data-outside=docs-mode aria-label='Change theme' aria-haspopup=true aria-expanded=false aria-controls=docs-mode>
-<svg class="i i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="m6.34 17.66-1.41 1.41M19.07 4.93l-1.41 1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M12 2v2m0 16v2"/></svg>
-<svg class="i i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-9-9 1 1 0 009 9z"/></svg></button><div class=dropdown id=docs-mode role=region aria-label='Change theme'><div class="list theme-handle"><button class="list-link has-icon" data-theme=system type=button aria-pressed=false>
-<svg class="i i-laptop" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V6a2 2 0 012-2h12a2 2 0 012 2v7m3 4a3 3 0 01-3 3H4a3 3 0 01-3-3z"/></svg>
-Auto
-</button>
-<button class="list-link has-icon" data-theme=light type=button aria-pressed=false>
-<svg class="i i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="m6.34 17.66-1.41 1.41M19.07 4.93l-1.41 1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M12 2v2m0 16v2"/></svg>
-Light
-</button>
-<button class="list-link has-icon" data-theme=dark type=button aria-pressed=false>
-<svg class="i i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-9-9 1 1 0 009 9z"/></svg>
-Dark</button></div></div></div></div></div></div></header><div class="doc layout container"><aside class=aside id=docs-sidebar aria-label=Documentation><div class="aside-tree scrollable"><div class=aside-content><ul class="tree-list level-0"><li class="tree-item level-0-item"><input class=tree-toggle type=checkbox id=tree-c9b2cbc0802f80fbe3951abc84147113 aria-label='Toggle section: Algorithms & Data Structures'><div class="tree-row tree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/ data-name="Algorithms & Data Structures" class="tree-link has-icon level-0-link"><svg class="i i-code" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 18-6-6 6-6m8 0 6 6-6 6"/></svg>Algorithms & Data Structures</a>
-<label for=tree-c9b2cbc0802f80fbe3951abc84147113 class=tree-arrow-trigger aria-hidden=true><svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label></div><ul class="tree-list subtree-list level-1"><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/1_complexity_and_memory/ data-name="Complexity and Memory" class="tree-link has-icon subtree-link level-1-link">Complexity and Memory</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/2_prime_factorization/ data-name="Prime Factorization" class="tree-link has-icon subtree-link level-1-link">Prime Factorization</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/3_stack/ data-name=Stack class="tree-link has-icon subtree-link level-1-link">Stack</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/4_queue/ data-name=Queue class="tree-link has-icon subtree-link level-1-link">Queue</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/5_deque/ data-name=Deque class="tree-link has-icon subtree-link level-1-link">Deque</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/6_linked_lists/ data-name="Linked Lists" class="tree-link has-icon subtree-link level-1-link">Linked Lists</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/7_doubly_linked_lists/ data-name="Doubly-Linked Lists" class="tree-link has-icon subtree-link level-1-link">Doubly-Linked Lists</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/8_binary_search_algorithm/ data-name="Binary Search" class="tree-link has-icon subtree-link level-1-link">Binary Search</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/9_binary_search_tree/ data-name="Binary Search Tree" class="tree-link has-icon subtree-link level-1-link">Binary Search Tree</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/10_priority_queues/ data-name="Priority Queues" class="tree-link has-icon subtree-link level-1-link">Priority Queues</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/11_heap/ data-name=Heap class="tree-link has-icon subtree-link level-1-link">Heap</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/12_heap_sort/ data-name="Heap Sort" class="tree-link has-icon subtree-link level-1-link">Heap Sort</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/13_quick_sort/ data-name="Quick Sort" class="tree-link has-icon subtree-link level-1-link">Quick Sort</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/14_merge_sort/ data-name="Merge Sort" class="tree-link has-icon subtree-link level-1-link">Merge Sort</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/15_hash_tables/ data-name="Hash Tables" class="tree-link has-icon subtree-link level-1-link">Hash Tables</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/16_rabin_karp_algorithm/ data-name="Rabin-Karp Algorithm" class="tree-link has-icon subtree-link level-1-link">Rabin-Karp Algorithm</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/17_calculation/ data-name=Calculation class="tree-link has-icon subtree-link level-1-link">Calculation</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/18_knuth_morris_pratt_algorithm/ data-name="Knuth-Morris-Pratt Algorithm" class="tree-link has-icon subtree-link level-1-link">Knuth-Morris-Pratt Algorithm</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/19_adjacency_list_and_matrix/ data-name="Adjacency List and Matrix" class="tree-link has-icon subtree-link level-1-link">Adjacency List and Matrix</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/20_edge_list/ data-name="Edge List" class="tree-link has-icon subtree-link level-1-link">Edge List</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/21_breadth_first_search/ data-name="BFS (Breadth-First Search)" class="tree-link has-icon subtree-link level-1-link">BFS (Breadth-First Search)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/22_depth_first_search/ data-name="DFS (Depth-First Search)" class="tree-link has-icon subtree-link level-1-link">DFS (Depth-First Search)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/23_topological_sort/ data-name="Topological Sort" class="tree-link has-icon subtree-link level-1-link">Topological Sort</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/24_spanning_tree_algorithms/ data-name="Spanning Tree Algorithms (Kruskal, Prim)" class="tree-link has-icon subtree-link level-1-link">Spanning Tree Algorithms (Kruskal, Prim)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/25_dijkstra_s_algorithm/ data-name="Dijkstra's Algorithm" class="tree-link has-icon subtree-link level-1-link">Dijkstra's Algorithm</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/26_floyd_warshall_algorithm_guide/ data-name="Floyd-Warshall Algorithm" class="tree-link has-icon subtree-link level-1-link">Floyd-Warshall Algorithm</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/27_bellman_ford_algorithm_guide/ data-name="Bellman-Ford Algorithm" class="tree-link has-icon subtree-link level-1-link">Bellman-Ford Algorithm</a></div></li></ul></li><li class="tree-item level-0-item is-current"><input class=tree-toggle type=checkbox id=tree-0b2eba9c6a3996955934aa83e463235f aria-label='Toggle section: Databases' checked><div class="tree-row tree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/ data-name=Databases class="tree-link has-icon level-0-link"><svg class="i i-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H4m16 12H4m16-6H4"/></svg>Databases</a>
-<label for=tree-0b2eba9c6a3996955934aa83e463235f class=tree-arrow-trigger aria-hidden=true><svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label></div><ul class="tree-list subtree-list level-1"><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/1_introduction_to_databases/ data-name="Introduction to Databases" class="tree-link has-icon subtree-link level-1-link">Introduction to Databases</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/2_normalization/ data-name=Normalization class="tree-link has-icon subtree-link level-1-link">Normalization</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/3_sql-ddl-dml/ data-name="Structured Query Language (DDL, DML)" class="tree-link has-icon subtree-link level-1-link">Structured Query Language (DDL, DML)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/4_data_query_language/ data-name="Data Query Language" class="tree-link has-icon subtree-link level-1-link">Data Query Language</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/5_functions_condexp/ data-name="Functions, Conditional Expressions and Operators" class="tree-link has-icon subtree-link level-1-link">Functions, Conditional Expressions and Operators</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/6_constraints/ data-name=Constraints class="tree-link has-icon subtree-link level-1-link">Constraints</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/7_joins/ data-name=Joins class="tree-link has-icon subtree-link level-1-link">Joins</a></div></li><li class="tree-item subtree-item level-1-item is-current"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/8_aggregate_functions/ data-name="Aggregate Functions, Window Functions and Indexes" class="tree-link has-icon subtree-link level-1-link is-active" aria-current=page>Aggregate Functions, Window Functions and Indexes</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/9_views_roles/ data-name="Views and Roles" class="tree-link has-icon subtree-link level-1-link">Views and Roles</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/10_transactions/ data-name=Transactions class="tree-link has-icon subtree-link level-1-link">Transactions</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/11_stored_procedures/ data-name="Stored Procedures and Functions" class="tree-link has-icon subtree-link level-1-link">Stored Procedures and Functions</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/12_triggers/ data-name=Triggers class="tree-link has-icon subtree-link level-1-link">Triggers</a></div></li></ul></li><li class="tree-item level-0-item"><input class=tree-toggle type=checkbox id=tree-cb0f06f03fbbe6ed8543808f3cd29c6a aria-label='Toggle section: Differential Equations'><div class="tree-row tree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/ data-name="Differential Equations" class="tree-link has-icon level-0-link"><svg class="i i-square-xmark" viewBox="0 0 24 24" aria-hidden="true"><rect height="18" rx="2" width="18" x="3" y="3"/><path d="m15 9-6 6m0-6 6 6"/></svg>Differential Equations</a>
-<label for=tree-cb0f06f03fbbe6ed8543808f3cd29c6a class=tree-arrow-trigger aria-hidden=true><svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label></div><ul class="tree-list subtree-list level-1"><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/1_introduction/ data-name=Introduction class="tree-link has-icon subtree-link level-1-link">Introduction</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/2_firstorderequations/ data-name="First-Order Equations" class="tree-link has-icon subtree-link level-1-link">First-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/3_numerical_methods/ data-name="Numerical Methods" class="tree-link has-icon subtree-link level-1-link">Numerical Methods</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/4_applications_of_firstorder_equations/ data-name="Applications of First-Order Equations" class="tree-link has-icon subtree-link level-1-link">Applications of First-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/5_linear_secondorder_eq/ data-name="Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">Linear Second-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/6_applications_of_linear_secondorder_eq/ data-name="Applications of Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">Applications of Linear Second-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/7_series_solutions_for_linear_secondorder/ data-name="Series Solutions of Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">Series Solutions of Linear Second-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/8_laplace_transforms/ data-name="Laplace Transforms" class="tree-link has-icon subtree-link level-1-link">Laplace Transforms</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/9_linear_higherorder/ data-name="Linear Higher-Order Equations" class="tree-link has-icon subtree-link level-1-link">Linear Higher-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/10_linear_systems/ data-name="Linear Systems of Differential Equations" class="tree-link has-icon subtree-link level-1-link">Linear Systems of Differential Equations</a></div></li></ul></li><li class="tree-item level-0-item"><input class=tree-toggle type=checkbox id=tree-2fa62272cd6b1357d928e11c54df708d aria-label='Toggle section: Computer architecture'><div class="tree-row tree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/ data-name="Computer architecture" class="tree-link has-icon level-0-link"><svg class="i i-desktop" viewBox="0 0 24 24" aria-hidden="true"><rect height="15" rx="2" width="22" x="1" y="3"/><path d="M23 13H1m11 8v-3m5 3H7"/></svg>Computer architecture</a>
-<label for=tree-2fa62272cd6b1357d928e11c54df708d class=tree-arrow-trigger aria-hidden=true><svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label></div><ul class="tree-list subtree-list level-1"><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/1_fundamentals/ data-name="Fundamentals: Moore's Law, Quantitative Design and Performance" class="tree-link has-icon subtree-link level-1-link">Fundamentals: Moore's Law, Quantitative Design and Performance</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/2_instruction_set_architecture/ data-name="Instruction Set Architecture (ISA): CISC, RISC, RISC-V" class="tree-link has-icon subtree-link level-1-link">Instruction Set Architecture (ISA): CISC, RISC, RISC-V</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/3_types_of_parallelism/ data-name="Types of Parallelism (DLP, ILP, TLP) and Flynn's Taxonomy" class="tree-link has-icon subtree-link level-1-link">Types of Parallelism (DLP, ILP, TLP) and Flynn's Taxonomy</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/4_power_energy_datacenter_energy/ data-name="Power, Energy and Data-Center Energy" class="tree-link has-icon subtree-link level-1-link">Power, Energy and Data-Center Energy</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/5_memory_technologies/ data-name="Memory Technologies, Optimization and Dependability" class="tree-link has-icon subtree-link level-1-link">Memory Technologies, Optimization and Dependability</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/6_memory_hierarchy/ data-name="Memory Technologies, Optimization and Dependability" class="tree-link has-icon subtree-link level-1-link">Memory Technologies, Optimization and Dependability</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/7_ten_advanced_cache_optimizations/ data-name="Ten Advanced Cache Optimizations" class="tree-link has-icon subtree-link level-1-link">Ten Advanced Cache Optimizations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/8_virtual_memory/ data-name="Virtual Memory and Virtual Machines" class="tree-link has-icon subtree-link level-1-link">Virtual Memory and Virtual Machines</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/9_pipelining_and_hazards/ data-name="Pipelining and Hazards" class="tree-link has-icon subtree-link level-1-link">Pipelining and Hazards</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/10_dynamic_scheduling/ data-name="Dynamic Scheduling, Branch Prediction and Speculation" class="tree-link has-icon subtree-link level-1-link">Dynamic Scheduling, Branch Prediction and Speculation</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/11_advanced_ilp/ data-name="Advanced ILP: Superscalar, VLIW, Loop Unrolling, Multithreading" class="tree-link has-icon subtree-link level-1-link">Advanced ILP: Superscalar, VLIW, Loop Unrolling, Multithreading</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/12_data_level_parallelism/ data-name="Data-Level Parallelism: Vector, SIMD, GPUs and CUDA" class="tree-link has-icon subtree-link level-1-link">Data-Level Parallelism: Vector, SIMD, GPUs and CUDA</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/13_thread_level_parallelism/ data-name="Thread-Level Parallelism: Multicore, Synchronization, Coherence, Consistency" class="tree-link has-icon subtree-link level-1-link">Thread-Level Parallelism: Multicore, Synchronization, Coherence, Consistency</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/14_warehouse_scale_computers/ data-name="Warehouse-Scale Computers (WSC)" class="tree-link has-icon subtree-link level-1-link">Warehouse-Scale Computers (WSC)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/15_domain_specific_architectures/ data-name="Domain-Specific Architectures and AI Hardware" class="tree-link has-icon subtree-link level-1-link">Domain-Specific Architectures and AI Hardware</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/16_fallacies_and_pitfalls/ data-name="Fallacies and Pitfalls" class="tree-link has-icon subtree-link level-1-link">Fallacies and Pitfalls</a></div></li></ul></li></ul><nav class=aside-nav aria-label='Main menu'><ul class=menu-list><li class="menu-item is-current"><a class="menu-link has-icon is-active" aria-current=page href=/llmlib/docs/><span>LLMLib</span></a></li></ul></nav></div></div></aside><main class="main main-index has-toc" id=main-content tabindex=-1><article class=article data-i18n='{"copied":"Copied!","copy":"Copy","error":"Failed to copy!"}'><header class=article-header><div class=article-header-content><h1 class="article-title has-icon">Aggregate Functions, Window Functions and Indexes</h1></div><div class=article-actions><a class="article-action tooltip tooltip-start" href=https://github.com/rntnc/llmlib/tree/main/content/docs/dbms/8_aggregate_functions.md aria-label='Edit on GitHub' target=_blank rel="noreferrer noopener"><svg class="i i-pencil" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.95 2.81a1 1 0 014.24 4.24L7.76 20.49 2 22l1.51-5.76zM13 21h8"/></svg></a><div class=dropdown-wrapper><button class="article-action tooltip tooltip-start" data-outside=article-ai-dropdown aria-label='Ask AI' aria-haspopup=true aria-expanded=false aria-controls=article-ai-dropdown>
-<svg class="i i-sparkles" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12q7 1 8 8 1-7 8-8-7-1-8-8-1 7-8 8zM4 2v6M1 5h6M4 16v6m-3-3h6"/></svg></button><div class=dropdown id=article-ai-dropdown role=region aria-label='Ask AI'><div class=list><a class="list-link has-icon" href="https://chatgpt.com/?q=Read+the+following+link+and+answer+my+questions%3A+https%3A%2F%2Frntnc.github.io%2Fllmlib%2Fdocs%2Fdbms%2F8_aggregate_functions%2F" target=_blank rel="noreferrer noopener"><svg class="i i-openai" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 9.5 6 3.5v5a4 4 240 01-7.56 1.83m3.725-9.08-.031 6.946-4.33 2.5a4 4 240 01-5.365-5.632m9.726-1.314-6.031 3.446-4.33-2.5a4 4 240 012.195-7.462M12 14.5 6 11V6a4 4 240 017.56-1.83m-3.725 9.08.031-6.946 4.33-2.5a4 4 240 015.365 5.632M9.835 10.75l6.031-3.446 4.33 2.5a4 4 240 01-2.195 7.462"/></svg>
-<span>Open in ChatGPT</span>
-<svg class="i i-arrow-up-right menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-</a><a class="list-link has-icon" href="https://claude.ai/new?q=Read+the+following+link+and+answer+my+questions%3A+https%3A%2F%2Frntnc.github.io%2Fllmlib%2Fdocs%2Fdbms%2F8_aggregate_functions%2F" target=_blank rel="noreferrer noopener"><svg class="i i-claude" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 8 6M2 12h10m-8 6 8-6m-5 8 5-8m5 8-5-8m8 6-8-6m10 2-10-2m10-2-10 2m7-8-7 8M7 2l5 10m2-9-2 9m0 0-1 10"/></svg>
-<span>Open in Claude</span>
-<svg class="i i-arrow-up-right menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div></div></div></header><div class="article-body markdown"><p>Aggregate functions perform a calculation on a <strong>set of rows and return a single row</strong>. They are often used with <code>GROUP BY</code>, which splits the result into groups so the calculation is done per group. Aggregates can be used as expressions <strong>only in the <code>SELECT</code> and <code>HAVING</code> clauses</strong> (a <code>WHERE</code> condition can use them only inside a subquery).</p><div class=article-table><table><thead><tr><th scope=col>Function</th><th scope=col>Returns</th></tr></thead><tbody><tr><td><code>AVG()</code></td><td>Average value</td></tr><tr><td><code>COUNT()</code></td><td>Number of values/rows</td></tr><tr><td><code>MAX()</code></td><td>Maximum value</td></tr><tr><td><code>MIN()</code></td><td>Minimum value</td></tr><tr><td><code>SUM()</code></td><td>Sum of all or distinct values</td></tr></tbody></table></div><h3 id=avg>AVG
-<a class=article-anchor aria-label='Anchor: AVG' href=#avg>#</a></h3><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> <span style=color:#66d9ef>AVG</span>(amount) <span style=color:#66d9ef>FROM</span> payment;
-</span></span><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> <span style=color:#66d9ef>AVG</span>(<span style=color:#66d9ef>DISTINCT</span> amount)::numeric(<span style=color:#ae81ff>10</span>,<span style=color:#ae81ff>2</span>) <span style=color:#66d9ef>FROM</span> payment;
-</span></span><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> <span style=color:#66d9ef>AVG</span>(amount)::numeric(<span style=color:#ae81ff>10</span>,<span style=color:#ae81ff>2</span>), <span style=color:#66d9ef>SUM</span>(amount)::numeric(<span style=color:#ae81ff>10</span>,<span style=color:#ae81ff>2</span>) <span style=color:#66d9ef>FROM</span> payment;
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#75715e>-- Per customer, with HAVING
-</span></span></span><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> customer_id, first_name, last_name, <span style=color:#66d9ef>AVG</span>(amount)::NUMERIC(<span style=color:#ae81ff>10</span>,<span style=color:#ae81ff>2</span>)
-</span></span><span style=display:flex><span><span style=color:#66d9ef>FROM</span> payment
-</span></span><span style=display:flex><span><span style=color:#66d9ef>INNER</span> <span style=color:#66d9ef>JOIN</span> customer <span style=color:#66d9ef>USING</span> (customer_id)
-</span></span><span style=display:flex><span><span style=color:#66d9ef>GROUP</span> <span style=color:#66d9ef>BY</span> customer_id
-</span></span><span style=display:flex><span><span style=color:#66d9ef>HAVING</span> <span style=color:#66d9ef>AVG</span>(amount) <span style=color:#f92672>&gt;</span> <span style=color:#ae81ff>5</span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>ORDER</span> <span style=color:#66d9ef>BY</span> customer_id;
-</span></span></code></pre></div><p><strong>NULL handling:</strong> <code>AVG</code> ignores NULLs. For values 10, NULL, 30 the average is 20, not 13.33.</p><h3 id=count>COUNT
-<a class=article-anchor aria-label='Anchor: COUNT' href=#count>#</a></h3><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> <span style=color:#66d9ef>COUNT</span>(<span style=color:#f92672>*</span>) <span style=color:#66d9ef>FROM</span> payment;                         <span style=color:#75715e>-- all rows
-</span></span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> customer_id, <span style=color:#66d9ef>COUNT</span>(customer_id)
-</span></span><span style=display:flex><span><span style=color:#66d9ef>FROM</span> payment
-</span></span><span style=display:flex><span><span style=color:#66d9ef>GROUP</span> <span style=color:#66d9ef>BY</span> customer_id
-</span></span><span style=display:flex><span><span style=color:#66d9ef>HAVING</span> <span style=color:#66d9ef>COUNT</span>(customer_id) <span style=color:#f92672>&gt;</span> <span style=color:#ae81ff>40</span>;
-</span></span></code></pre></div><p><code>COUNT(*)</code> counts rows; <code>COUNT(column)</code> counts non-NULL values.</p><h3 id=sum>SUM
-<a class=article-anchor aria-label='Anchor: SUM' href=#sum>#</a></h3><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> <span style=color:#66d9ef>SUM</span>(amount) <span style=color:#66d9ef>AS</span> total <span style=color:#66d9ef>FROM</span> payment <span style=color:#66d9ef>WHERE</span> customer_id <span style=color:#f92672>=</span> <span style=color:#ae81ff>2000</span>;
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> customer_id, <span style=color:#66d9ef>SUM</span>(amount) <span style=color:#66d9ef>AS</span> total
-</span></span><span style=display:flex><span><span style=color:#66d9ef>FROM</span> payment <span style=color:#66d9ef>GROUP</span> <span style=color:#66d9ef>BY</span> customer_id <span style=color:#66d9ef>ORDER</span> <span style=color:#66d9ef>BY</span> total;
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> <span style=color:#66d9ef>SUM</span>(return_date <span style=color:#f92672>-</span> rental_date) <span style=color:#66d9ef>FROM</span> rental;   <span style=color:#75715e>-- SUM over an expression
-</span></span></span></code></pre></div><h3 id=max-and-min>MAX and MIN
-<a class=article-anchor aria-label='Anchor: MAX and MIN' href=#max-and-min>#</a></h3><p><code>MAX</code> can be used in <code>SELECT</code>, <code>WHERE</code> (via subquery) and <code>HAVING</code>. <code>DISTINCT</code> has no effect on <code>MIN</code>/<code>MAX</code>.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> <span style=color:#66d9ef>MAX</span>(amount) <span style=color:#66d9ef>FROM</span> payment;
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#75715e>-- Rows with the highest amount
-</span></span></span><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> <span style=color:#f92672>*</span> <span style=color:#66d9ef>FROM</span> payment
-</span></span><span style=display:flex><span><span style=color:#66d9ef>WHERE</span> amount <span style=color:#f92672>=</span> (<span style=color:#66d9ef>SELECT</span> <span style=color:#66d9ef>MAX</span>(amount) <span style=color:#66d9ef>FROM</span> payment);
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#75715e>-- Minimum per category
-</span></span></span><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> name <span style=color:#66d9ef>AS</span> category, <span style=color:#66d9ef>MIN</span>(replacement_cost) <span style=color:#66d9ef>AS</span> replacement_cost
-</span></span><span style=display:flex><span><span style=color:#66d9ef>FROM</span> category
-</span></span><span style=display:flex><span><span style=color:#66d9ef>INNER</span> <span style=color:#66d9ef>JOIN</span> film_category <span style=color:#66d9ef>USING</span> (category_id)
-</span></span><span style=display:flex><span><span style=color:#66d9ef>INNER</span> <span style=color:#66d9ef>JOIN</span> film <span style=color:#66d9ef>USING</span> (film_id)
-</span></span><span style=display:flex><span><span style=color:#66d9ef>GROUP</span> <span style=color:#66d9ef>BY</span> name
-</span></span><span style=display:flex><span><span style=color:#66d9ef>ORDER</span> <span style=color:#66d9ef>BY</span> name;
-</span></span></code></pre></div><hr><h2 id=window-functions>Window Functions
-<a class=article-anchor aria-label='Anchor: Window Functions' href=#window-functions>#</a></h2><p>A <strong>window function</strong> performs a calculation across a set of rows related to the current row, <strong>without collapsing them into one row</strong> (unlike <code>GROUP BY</code>).</p><p>Sample tables used in the lecture:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>CREATE</span> <span style=color:#66d9ef>TABLE</span> product_groups (
-</span></span><span style=display:flex><span>    group_id   serial <span style=color:#66d9ef>PRIMARY</span> <span style=color:#66d9ef>KEY</span>,
-</span></span><span style=display:flex><span>    group_name VARCHAR(<span style=color:#ae81ff>255</span>) <span style=color:#66d9ef>NOT</span> <span style=color:#66d9ef>NULL</span>
-</span></span><span style=display:flex><span>);
-</span></span><span style=display:flex><span><span style=color:#66d9ef>CREATE</span> <span style=color:#66d9ef>TABLE</span> products (
-</span></span><span style=display:flex><span>    product_id   serial <span style=color:#66d9ef>PRIMARY</span> <span style=color:#66d9ef>KEY</span>,
-</span></span><span style=display:flex><span>    product_name VARCHAR(<span style=color:#ae81ff>255</span>) <span style=color:#66d9ef>NOT</span> <span style=color:#66d9ef>NULL</span>,
-</span></span><span style=display:flex><span>    price        DECIMAL(<span style=color:#ae81ff>11</span>, <span style=color:#ae81ff>2</span>),
-</span></span><span style=display:flex><span>    group_id     INT <span style=color:#66d9ef>NOT</span> <span style=color:#66d9ef>NULL</span> <span style=color:#66d9ef>REFERENCES</span> product_groups (group_id)
-</span></span><span style=display:flex><span>);
-</span></span></code></pre></div><p>Grouping gives one row per group:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> group_name, <span style=color:#66d9ef>AVG</span>(price)
-</span></span><span style=display:flex><span><span style=color:#66d9ef>FROM</span> products <span style=color:#66d9ef>INNER</span> <span style=color:#66d9ef>JOIN</span> product_groups <span style=color:#66d9ef>USING</span> (group_id)
-</span></span><span style=display:flex><span><span style=color:#66d9ef>GROUP</span> <span style=color:#66d9ef>BY</span> group_name;
-</span></span></code></pre></div><p>A window function keeps every product row <strong>and</strong> shows the group average beside it:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> product_name, price, group_name,
-</span></span><span style=display:flex><span>       <span style=color:#66d9ef>AVG</span>(price) OVER (PARTITION <span style=color:#66d9ef>BY</span> group_name) <span style=color:#66d9ef>AS</span> group_avg
-</span></span><span style=display:flex><span><span style=color:#66d9ef>FROM</span> products <span style=color:#66d9ef>INNER</span> <span style=color:#66d9ef>JOIN</span> product_groups <span style=color:#66d9ef>USING</span> (group_id);
-</span></span></code></pre></div><h3 id=syntax>Syntax
-<a class=article-anchor aria-label='Anchor: Syntax' href=#syntax>#</a></h3><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span>window_function(arg1, arg2, ...) OVER (
-</span></span><span style=display:flex><span>    [PARTITION <span style=color:#66d9ef>BY</span> partition_expression]
-</span></span><span style=display:flex><span>    [<span style=color:#66d9ef>ORDER</span> <span style=color:#66d9ef>BY</span> sort_expression [<span style=color:#66d9ef>ASC</span> <span style=color:#f92672>|</span> <span style=color:#66d9ef>DESC</span>] [NULLS <span style=color:#960050;background-color:#1e0010>{</span><span style=color:#66d9ef>FIRST</span> <span style=color:#f92672>|</span> <span style=color:#66d9ef>LAST</span><span style=color:#960050;background-color:#1e0010>}</span>]]
-</span></span><span style=display:flex><span>)
-</span></span></code></pre></div><h3 id=ranking-functions>Ranking Functions
-<a class=article-anchor aria-label='Anchor: Ranking Functions' href=#ranking-functions>#</a></h3><div class=article-table><table><thead><tr><th scope=col>Function</th><th scope=col>Behaviour</th></tr></thead><tbody><tr><td><code>ROW_NUMBER()</code></td><td>Sequential number for each row within the partition</td></tr><tr><td><code>RANK()</code></td><td>Same rank for equal values; the following ranks are <strong>skipped</strong> (1, 1, 3)</td></tr><tr><td><code>DENSE_RANK()</code></td><td>Same rank for equal values; <strong>no gaps</strong> (1, 1, 2)</td></tr></tbody></table></div><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> product_name, group_name, price,
-</span></span><span style=display:flex><span>       ROW_NUMBER() OVER (PARTITION <span style=color:#66d9ef>BY</span> group_name <span style=color:#66d9ef>ORDER</span> <span style=color:#66d9ef>BY</span> price) <span style=color:#66d9ef>AS</span> rn,
-</span></span><span style=display:flex><span>       RANK()       OVER (PARTITION <span style=color:#66d9ef>BY</span> group_name <span style=color:#66d9ef>ORDER</span> <span style=color:#66d9ef>BY</span> price) <span style=color:#66d9ef>AS</span> rnk,
-</span></span><span style=display:flex><span>       DENSE_RANK() OVER (PARTITION <span style=color:#66d9ef>BY</span> group_name <span style=color:#66d9ef>ORDER</span> <span style=color:#66d9ef>BY</span> price) <span style=color:#66d9ef>AS</span> drnk
-</span></span><span style=display:flex><span><span style=color:#66d9ef>FROM</span> products <span style=color:#66d9ef>INNER</span> <span style=color:#66d9ef>JOIN</span> product_groups <span style=color:#66d9ef>USING</span> (group_id);
-</span></span></code></pre></div><h3 id=value-functions>Value Functions
-<a class=article-anchor aria-label='Anchor: Value Functions' href=#value-functions>#</a></h3><ul><li><code>FIRST_VALUE(expr)</code>: value from the first row of the partition.</li><li><code>LAST_VALUE(expr)</code>: value from the last row of the partition.</li></ul><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> product_name, group_name, price,
-</span></span><span style=display:flex><span>       FIRST_VALUE(price) OVER (PARTITION <span style=color:#66d9ef>BY</span> group_name <span style=color:#66d9ef>ORDER</span> <span style=color:#66d9ef>BY</span> price) <span style=color:#66d9ef>AS</span> lowest_price_per_group,
-</span></span><span style=display:flex><span>       LAST_VALUE(price)  OVER (PARTITION <span style=color:#66d9ef>BY</span> group_name <span style=color:#66d9ef>ORDER</span> <span style=color:#66d9ef>BY</span> price
-</span></span><span style=display:flex><span>            RANGE <span style=color:#66d9ef>BETWEEN</span> UNBOUNDED PRECEDING <span style=color:#66d9ef>AND</span> UNBOUNDED FOLLOWING) <span style=color:#66d9ef>AS</span> highest_price_per_group
-</span></span><span style=display:flex><span><span style=color:#66d9ef>FROM</span> products <span style=color:#66d9ef>INNER</span> <span style=color:#66d9ef>JOIN</span> product_groups <span style=color:#66d9ef>USING</span> (group_id);
-</span></span></code></pre></div><blockquote><p><strong>Note:</strong> with <code>ORDER BY</code>, the default window frame ends at the current row, so <code>LAST_VALUE</code> needs the explicit frame shown above to return the true last value of the partition.</p></blockquote><h3 id=lag-and-lead>LAG and LEAD
-<a class=article-anchor aria-label='Anchor: LAG and LEAD' href=#lag-and-lead>#</a></h3><p><code>LAG</code> reads the <strong>previous</strong> row; <code>LEAD</code> reads the <strong>next</strong> row.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span>LAG  (expression [, <span style=color:#66d9ef>offset</span>] [, <span style=color:#66d9ef>default</span>]) OVER (...)
-</span></span><span style=display:flex><span>LEAD (expression [, <span style=color:#66d9ef>offset</span>] [, <span style=color:#66d9ef>default</span>]) OVER (...)
-</span></span></code></pre></div><ul><li><code>offset</code>: how many rows back/forward (default 1).</li><li><code>default</code>: value returned when the offset goes beyond the window (default NULL).</li></ul><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> product_name, group_name, price,
-</span></span><span style=display:flex><span>       LAG(price, <span style=color:#ae81ff>1</span>)  OVER (PARTITION <span style=color:#66d9ef>BY</span> group_name <span style=color:#66d9ef>ORDER</span> <span style=color:#66d9ef>BY</span> price) <span style=color:#66d9ef>AS</span> prev_price,
-</span></span><span style=display:flex><span>       price <span style=color:#f92672>-</span> LAG(price, <span style=color:#ae81ff>1</span>)  OVER (PARTITION <span style=color:#66d9ef>BY</span> group_name <span style=color:#66d9ef>ORDER</span> <span style=color:#66d9ef>BY</span> price) <span style=color:#66d9ef>AS</span> cur_prev_diff,
-</span></span><span style=display:flex><span>       LEAD(price, <span style=color:#ae81ff>1</span>) OVER (PARTITION <span style=color:#66d9ef>BY</span> group_name <span style=color:#66d9ef>ORDER</span> <span style=color:#66d9ef>BY</span> price) <span style=color:#66d9ef>AS</span> next_price,
-</span></span><span style=display:flex><span>       price <span style=color:#f92672>-</span> LEAD(price, <span style=color:#ae81ff>1</span>) OVER (PARTITION <span style=color:#66d9ef>BY</span> group_name <span style=color:#66d9ef>ORDER</span> <span style=color:#66d9ef>BY</span> price) <span style=color:#66d9ef>AS</span> cur_next_diff
-</span></span><span style=display:flex><span><span style=color:#66d9ef>FROM</span> products <span style=color:#66d9ef>INNER</span> <span style=color:#66d9ef>JOIN</span> product_groups <span style=color:#66d9ef>USING</span> (group_id);
-</span></span></code></pre></div><hr><h2 id=indexes>Indexes
-<a class=article-anchor aria-label='Anchor: Indexes' href=#indexes>#</a></h2><h3 id=description>Description
-<a class=article-anchor aria-label='Anchor: Description' href=#description>#</a></h3><p>An <strong>index</strong> is a common way to enhance performance. It lets the database find and retrieve specific rows much faster than scanning the whole table. Indexes also add overhead, so use them sensibly.</p><p><strong>Analogy:</strong> the alphabetical index at the end of a non-fiction book. Readers scan the index and jump to the right pages instead of reading the whole book. The database designer must foresee which indexes will be useful.</p><h3 id=why-they-help>Why They Help
-<a class=article-anchor aria-label='Anchor: Why They Help' href=#why-they-help>#</a></h3><p>Without an index, a query such as <code>SELECT content FROM test1 WHERE id = constant;</code> forces a <strong>sequential scan</strong> of every row. With an index on <code>id</code>, the system uses a more efficient lookup.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>CREATE</span> <span style=color:#66d9ef>INDEX</span> test1_id_index <span style=color:#66d9ef>ON</span> test1 (id);
-</span></span><span style=display:flex><span><span style=color:#66d9ef>DROP</span> <span style=color:#66d9ef>INDEX</span> test1_id_index;
-</span></span></code></pre></div><ul><li>Name the index so you remember what it is for.</li><li>Indexes can be added and removed at any time.</li><li>Once created, the system maintains the index automatically and uses it when it thinks that is faster than a sequential scan. Run <code>ANALYZE</code> regularly so the query planner has up-to-date statistics.</li><li>Indexes also help <code>UPDATE</code>/<code>DELETE</code> with search conditions and <strong>join</strong> conditions.</li><li><strong>Cost:</strong> the index must be kept in sync after every data change, so indexes that are seldom or never used should be removed.</li></ul><h3 id=index-types>Index Types
-<a class=article-anchor aria-label='Anchor: Index Types' href=#index-types>#</a></h3><div class=article-table><table><thead><tr><th scope=col>Type</th><th scope=col>Best for</th></tr></thead><tbody><tr><td><strong>B-tree</strong> (default)</td><td>Equality and range queries (<code>&lt;</code>, <code>&lt;=</code>, <code>=</code>, <code>>=</code>, <code>></code>) on sortable data; can return rows in sorted order</td></tr><tr><td><strong>Hash</strong></td><td>Simple equality comparisons (<code>=</code>) only</td></tr><tr><td><strong>GiST</strong></td><td>Infrastructure for many strategies (geometric data, full-text search); operators depend on the operator class (<code>&lt;&lt;</code>, <code>&&lt;</code>, <code>@></code>, <code>&lt;@</code>, <code>&&</code>, &mldr;)</td></tr><tr><td><strong>SP-GiST</strong></td><td>Space-partitioned structures (non-balanced trees)</td></tr><tr><td><strong>GIN</strong></td><td>Composite values such as arrays, JSONB and full-text search</td></tr><tr><td><strong>BRIN</strong></td><td>Very large tables where values correlate with physical row order</td></tr></tbody></table></div><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>CREATE</span> <span style=color:#66d9ef>INDEX</span> idx_hash <span style=color:#66d9ef>ON</span> <span style=color:#66d9ef>table_name</span> <span style=color:#66d9ef>USING</span> HASH (<span style=color:#66d9ef>column_name</span>);
-</span></span><span style=display:flex><span><span style=color:#66d9ef>CREATE</span> <span style=color:#66d9ef>INDEX</span> idx_gin  <span style=color:#66d9ef>ON</span> <span style=color:#66d9ef>table_name</span> <span style=color:#66d9ef>USING</span> GIN  (<span style=color:#66d9ef>column_name</span>);
-</span></span></code></pre></div><h3 id=multicolumn-indexes>Multicolumn Indexes
-<a class=article-anchor aria-label='Anchor: Multicolumn Indexes' href=#multicolumn-indexes>#</a></h3><p>An index can cover more than one column (up to 32 by default).</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>CREATE</span> <span style=color:#66d9ef>TABLE</span> test2 (major int, minor int, name varchar);
-</span></span><span style=display:flex><span><span style=color:#66d9ef>CREATE</span> <span style=color:#66d9ef>INDEX</span> test2_mm_idx <span style=color:#66d9ef>ON</span> test2 (major, minor);
-</span></span></code></pre></div><p>Useful for queries that filter on <code>major</code> and <code>minor</code> together.</p><h3 id=indexes-and-order-by>Indexes and ORDER BY
-<a class=article-anchor aria-label='Anchor: Indexes and ORDER BY' href=#indexes-and-order-by>#</a></h3><ul><li>Only <strong>B-tree</strong> indexes can produce sorted output.</li><li>By default, entries are stored ascending with NULLs last.</li><li>Adjust with <code>ASC</code>, <code>DESC</code>, <code>NULLS FIRST</code>, <code>NULLS LAST</code>:</li></ul><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>CREATE</span> <span style=color:#66d9ef>INDEX</span> test2_info_nulls_low <span style=color:#66d9ef>ON</span> test2 (info NULLS <span style=color:#66d9ef>FIRST</span>);
-</span></span><span style=display:flex><span><span style=color:#66d9ef>CREATE</span> <span style=color:#66d9ef>INDEX</span> test3_desc_index <span style=color:#66d9ef>ON</span> test3 (id <span style=color:#66d9ef>DESC</span> NULLS <span style=color:#66d9ef>LAST</span>);
-</span></span></code></pre></div><h3 id=unique-indexes>Unique Indexes
-<a class=article-anchor aria-label='Anchor: Unique Indexes' href=#unique-indexes>#</a></h3><ul><li>Enforce uniqueness of a column or combination of columns. Currently only <strong>B-tree</strong> indexes can be unique.</li><li>NULLs are not considered equal; a multicolumn unique index rejects only rows where <strong>all</strong> indexed columns are equal.</li><li>PostgreSQL <strong>automatically creates a unique index</strong> for each <code>UNIQUE</code> constraint and <code>PRIMARY KEY</code>.</li></ul><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#66d9ef>CREATE</span> <span style=color:#66d9ef>UNIQUE</span> <span style=color:#66d9ef>INDEX</span> name <span style=color:#66d9ef>ON</span> <span style=color:#66d9ef>table</span> (<span style=color:#66d9ef>column</span> [, ...]);
-</span></span></code></pre></div><h3 id=indexes-on-expressions>Indexes on Expressions
-<a class=article-anchor aria-label='Anchor: Indexes on Expressions' href=#indexes-on-expressions>#</a></h3><p>An index column can be a function or scalar expression computed from columns, giving fast access based on computed results.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sql data-lang=sql><span style=display:flex><span><span style=color:#75715e>-- Case-insensitive search
-</span></span></span><span style=display:flex><span><span style=color:#66d9ef>SELECT</span> <span style=color:#f92672>*</span> <span style=color:#66d9ef>FROM</span> test1 <span style=color:#66d9ef>WHERE</span> <span style=color:#66d9ef>lower</span>(col1) <span style=color:#f92672>=</span> <span style=color:#e6db74>&#39;value&#39;</span>;
-</span></span><span style=display:flex><span><span style=color:#66d9ef>CREATE</span> <span style=color:#66d9ef>INDEX</span> test1_lower_col1_idx <span style=color:#66d9ef>ON</span> test1 (<span style=color:#66d9ef>lower</span>(col1));
-</span></span></code></pre></div><h3 id=practical-examples>Practical Examples
-<a class=article-anchor aria-label='Anchor: Practical Examples' href=#practical-examples>#</a></h3><ul><li><strong>B-tree for flight search:</strong> index columns used in <code>WHERE</code> (e.g., departure airport, date) so queries avoid a full table scan.</li><li><strong>Show all indexes of a database:</strong> <code>SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = 'public';</code></li><li><strong>Show indexes of one table:</strong> add <code>AND tablename = 'table_name'</code> (or <code>\d table_name</code> in <code>psql</code>).</li><li><strong>Monitor index usage:</strong> query <code>pg_stat_user_indexes</code> (columns such as <code>idx_scan</code>) to find indexes that are never scanned.</li></ul><h2 id=conclusion>Conclusion
-<a class=article-anchor aria-label='Anchor: Conclusion' href=#conclusion>#</a></h2><p>Aggregates summarize groups, window functions add per-row analytics without collapsing rows, and indexes speed up access at the cost of extra storage and write overhead.</p></div><nav class=pagination aria-label=Pagination><ul class=pagination-list><li class="pagination-item pagination-prev"><a class="pagelink has-icon" href=/llmlib/docs/dbms/7_joins/><span class="pagelink-icon i-md"><svg class="i i-arrow-left" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7m7 7H5"/></svg></span>
-<span class=pagelink-content><span class=pagelink-meta>Previous page</span>
-<span class=pagelink-title>Joins</span></span></a></li><li class="pagination-item pagination-next"><a class="pagelink has-icon" href=/llmlib/docs/dbms/9_views_roles/><span class=pagelink-content><span class=pagelink-meta>Next page</span>
-<span class=pagelink-title>Views and Roles</span>
-</span><span class="pagelink-icon i-md"><svg class="i i-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19 7-7-7-7m7 7H5"/></svg></span></a></li></ul></nav><footer class=footer><div class=footer-wrapper><div class=footer-item>Edited: 0001-01-01</div></div></footer></article><aside class=toc aria-label=Contents><div class="toc-content scrollable"><div class=toc-header><span class=toc-title><svg class="i i-align-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 18H7m14-6H11m10-6H3"/></svg>
-Contents
-</span><button class=toc-toggle data-outside=toc-navigation type=button aria-expanded=false aria-controls=toc-navigation aria-label=Contents>
-<span class=toc-current></span>
-<svg class="i i-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class=toc-navigation id=toc-navigation><nav id=TableOfContents><ul><li><ul><li><a href=#avg>AVG</a></li><li><a href=#count>COUNT</a></li><li><a href=#sum>SUM</a></li><li><a href=#max-and-min>MAX and MIN</a></li></ul></li><li><a href=#window-functions>Window Functions</a><ul><li><a href=#syntax>Syntax</a></li><li><a href=#ranking-functions>Ranking Functions</a></li><li><a href=#value-functions>Value Functions</a></li><li><a href=#lag-and-lead>LAG and LEAD</a></li></ul></li><li><a href=#indexes>Indexes</a><ul><li><a href=#description>Description</a></li><li><a href=#why-they-help>Why They Help</a></li><li><a href=#index-types>Index Types</a></li><li><a href=#multicolumn-indexes>Multicolumn Indexes</a></li><li><a href=#indexes-and-order-by>Indexes and ORDER BY</a></li><li><a href=#unique-indexes>Unique Indexes</a></li><li><a href=#indexes-on-expressions>Indexes on Expressions</a></li><li><a href=#practical-examples>Practical Examples</a></li></ul></li><li><a href=#conclusion>Conclusion</a></li></ul></nav></div></div></aside></main></div></div><div class=search id=search-box role=dialog aria-modal=true aria-label=Search><div class="search-content scrollable" data-dialog><div class=search-form><label class=search-icon for=search-input><svg class="i i-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m21 21-6.05-6.05"/></svg></label>
-<input class=search-input id=search-input type=text autocomplete=off autocorrect=off autocapitalize=off spellcheck=false placeholder='Search in doc' maxlength=64 role=combobox aria-autocomplete=list aria-expanded=false aria-haspopup=listbox aria-controls=search-results>
-<button data-close aria-label=Close class=search-close>
-<svg class="i i-xmark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="search-results scrollable"><div class=search-list id=search-results role=listbox aria-label=Search aria-live=polite></div></div><div class=search-footer><div class=search-footer-item><kbd>↓</kbd>
-<kbd>↑</kbd>
-<span>Navigate</span></div><div class=search-footer-item><kbd>Enter</kbd>
-<span>Select</span></div><div class=search-footer-item><kbd>Esc</kbd>
-<span>Close</span></div></div></div></div><script id=search-config type=application/json>{"flexsearchUrl":"/llmlib/vendor/flexsearch.bundle.min.min.069fb003bd6aaec47d2b0d6f2a51418e579ffab868cfdc81c13568cb19e8a545.js","i18n":{"noResults":"No results","searchError":"Failed to load search index"},"indexUrl":"/llmlib/json/en.docs.index.min.a0d08f1d1b1a8c2843a71e4fac7a8a68b11e0b06e4cd72fa667d716cc22e945f.json","searchUrl":"/llmlib/js/search.min.ceb18002f1e6a601588ca118bb3f3f2bdd3311270fb23ab952fd2b4bf840beef.js"}</script></body></html>
+">
+    <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/scss/main.min.d45cf8aab924624416f358134027ed140814a0f9302eb8f9d0b4b11f0a219184.css" integrity="sha256-1Fz4qrkkYkQW81gTQCftFAgUoPkwLrj50LSxHwohkYQ=">
+
+    <script src="/js/bundle.min.19eca21aa59f26439777c7e76fd948f5b5f14aaafa4da067af3ce87087be8b8f.js" integrity="sha256-GeyiGqWfJkOXd8fnb9lI9bXxSqr6TaBnrzzocIe&#43;i48=" defer></script>
+
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="template"><header class="header">
+          <div class="container">
+  <div class="header-wrapper">
+    <div class="header-left"><button class="header-toggle" data-outside="docs-sidebar" aria-label='Toggle navigation' aria-expanded="false" aria-controls="docs-sidebar">
+          <svg class="i i-bars" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M20 6H4m16 12H4m16-6H4"/>
+</svg>
+        </button><a class="header-logo has-icon i-md" href='/'><svg class="i i-book-open header-logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M22 18H2V3h6a4 4 0 014 4 4 4 0 014-4h6ZM12 7v14"/>
+</svg>LibyLib</a>
+    </div>
+
+    <div class="header-right"><button class="search-toggle has-icon" data-outside="search-box" aria-label='Search' aria-haspopup="dialog" aria-expanded="false" aria-controls="search-box">
+          <svg class="i i-search" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+
+  <circle cx="10" cy="10" r="7"/>
+
+
+
+  
+
+
+  <path d="m21 21-6.05-6.05"/>
+</svg>
+          <span class="search-info">Search in doc<kbd>Ctrl K</kbd></span>
+        </button><div class="dropdown-wrapper">
+        <button class="header-item toggle-theme tooltip" data-outside="docs-mode" aria-label='Change theme' aria-haspopup="true" aria-expanded="false" aria-controls="docs-mode">
+          <svg class="i i-sun" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+
+  <circle cx="12" cy="12" r="4"/>
+
+
+
+  
+
+
+  <path d="m6.34 17.66-1.41 1.41M19.07 4.93l-1.41 1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M12 2v2m0 16v2"/>
+</svg>
+          <svg class="i i-moon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M21 12a9 9 0 11-9-9 1 1 0 009 9Z"/>
+</svg>
+        </button>
+        <div class="dropdown" id="docs-mode" role="region" aria-label='Change theme'>
+          <div class="list theme-handle">
+            <button class="list-link has-icon" data-theme="system" type="button" aria-pressed="false">
+              <svg class="i i-laptop" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M4 13V6a2 2 0 012-2h12a2 2 0 012 2v7m3 4a3 3 0 01-3 3H4a3 3 0 01-3-3Z"/>
+</svg>
+              Auto
+            </button>
+            <button class="list-link has-icon" data-theme="light" type="button" aria-pressed="false">
+              <svg class="i i-sun" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+
+  <circle cx="12" cy="12" r="4"/>
+
+
+
+  
+
+
+  <path d="m6.34 17.66-1.41 1.41M19.07 4.93l-1.41 1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M12 2v2m0 16v2"/>
+</svg>
+              Light
+            </button>
+            <button class="list-link has-icon" data-theme="dark" type="button" aria-pressed="false">
+              <svg class="i i-moon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M21 12a9 9 0 11-9-9 1 1 0 009 9Z"/>
+</svg>
+              Dark
+            </button>
+          </div>
+        </div>
+      </div></div>
+  </div>
+</div>
+        </header>
+  <div class="doc layout container">
+  <aside class="aside" id="docs-sidebar" aria-label='Documentation'>
+    <div class="aside-tree scrollable">
+  <div class="aside-content">
+  
+  
+  
+  
+  <ul class="tree-list level-0">
+    
+      <li class="tree-item level-0-item">
+        <input class="tree-toggle" type="checkbox" id="tree-c9b2cbc0802f80fbe3951abc84147113" aria-label='Toggle section: Algorithms &amp; Data Structures'>
+          <div class="tree-row tree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/" data-name="Algorithms &amp; Data Structures" class="tree-link has-icon level-0-link">
+    <svg class="i i-code" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m8 18-6-6 6-6m8 0 6 6-6 6"/>
+</svg>Algorithms &amp; Data Structures</a>
+
+            <label for="tree-c9b2cbc0802f80fbe3951abc84147113" class="tree-arrow-trigger" aria-hidden="true">
+              <svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+            </label>
+          </div>
+          
+  
+  
+  
+  
+  <ul class="tree-list subtree-list level-1">
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/1_complexity_and_memory/" data-name="Complexity and Memory" class="tree-link has-icon subtree-link level-1-link">
+    Complexity and Memory</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/2_prime_factorization/" data-name="Prime Factorization" class="tree-link has-icon subtree-link level-1-link">
+    Prime Factorization</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/3_stack/" data-name="Stack" class="tree-link has-icon subtree-link level-1-link">
+    Stack</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/4_queue/" data-name="Queue" class="tree-link has-icon subtree-link level-1-link">
+    Queue</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/5_deque/" data-name="Deque" class="tree-link has-icon subtree-link level-1-link">
+    Deque</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/6_linked_lists/" data-name="Linked Lists" class="tree-link has-icon subtree-link level-1-link">
+    Linked Lists</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/7_doubly_linked_lists/" data-name="Doubly-Linked Lists" class="tree-link has-icon subtree-link level-1-link">
+    Doubly-Linked Lists</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/8_binary_search_algorithm/" data-name="Binary Search" class="tree-link has-icon subtree-link level-1-link">
+    Binary Search</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/9_binary_search_tree/" data-name="Binary Search Tree" class="tree-link has-icon subtree-link level-1-link">
+    Binary Search Tree</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/10_priority_queues/" data-name="Priority Queues" class="tree-link has-icon subtree-link level-1-link">
+    Priority Queues</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/11_heap/" data-name="Heap" class="tree-link has-icon subtree-link level-1-link">
+    Heap</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/12_heap_sort/" data-name="Heap Sort" class="tree-link has-icon subtree-link level-1-link">
+    Heap Sort</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/13_quick_sort/" data-name="Quick Sort" class="tree-link has-icon subtree-link level-1-link">
+    Quick Sort</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/14_merge_sort/" data-name="Merge Sort" class="tree-link has-icon subtree-link level-1-link">
+    Merge Sort</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/15_hash_tables/" data-name="Hash Tables" class="tree-link has-icon subtree-link level-1-link">
+    Hash Tables</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/16_rabin_karp_algorithm/" data-name="Rabin-Karp Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Rabin-Karp Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/17_calculation/" data-name="Calculation" class="tree-link has-icon subtree-link level-1-link">
+    Calculation</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/18_knuth_morris_pratt_algorithm/" data-name="Knuth-Morris-Pratt Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Knuth-Morris-Pratt Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/19_adjacency_list_and_matrix/" data-name="Adjacency List and Matrix" class="tree-link has-icon subtree-link level-1-link">
+    Adjacency List and Matrix</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/20_edge_list/" data-name="Edge List" class="tree-link has-icon subtree-link level-1-link">
+    Edge List</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/21_breadth_first_search/" data-name="BFS (Breadth-First Search)" class="tree-link has-icon subtree-link level-1-link">
+    BFS (Breadth-First Search)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/22_depth_first_search/" data-name="DFS (Depth-First Search)" class="tree-link has-icon subtree-link level-1-link">
+    DFS (Depth-First Search)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/23_topological_sort/" data-name="Topological Sort" class="tree-link has-icon subtree-link level-1-link">
+    Topological Sort</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/24_spanning_tree_algorithms/" data-name="Spanning Tree Algorithms (Kruskal, Prim)" class="tree-link has-icon subtree-link level-1-link">
+    Spanning Tree Algorithms (Kruskal, Prim)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/25_dijkstra_s_algorithm/" data-name="Dijkstra&#39;s Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Dijkstra&#39;s Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/26_floyd_warshall_algorithm_guide/" data-name="Floyd-Warshall Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Floyd-Warshall Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/27_bellman_ford_algorithm_guide/" data-name="Bellman-Ford Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Bellman-Ford Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+  </ul>
+
+        
+      </li>
+    
+      <li class="tree-item level-0-item is-current">
+        <input class="tree-toggle" type="checkbox" id="tree-0b2eba9c6a3996955934aa83e463235f" aria-label='Toggle section: Databases' checked="">
+          <div class="tree-row tree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/" data-name="Databases" class="tree-link has-icon level-0-link">
+    <svg class="i i-bars" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M20 6H4m16 12H4m16-6H4"/>
+</svg>Databases</a>
+
+            <label for="tree-0b2eba9c6a3996955934aa83e463235f" class="tree-arrow-trigger" aria-hidden="true">
+              <svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+            </label>
+          </div>
+          
+  
+  
+  
+  
+  <ul class="tree-list subtree-list level-1">
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/1_introduction_to_databases/" data-name="Introduction to Databases" class="tree-link has-icon subtree-link level-1-link">
+    Introduction to Databases</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/2_normalization/" data-name="Normalization" class="tree-link has-icon subtree-link level-1-link">
+    Normalization</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/3_sql-ddl-dml/" data-name="Structured Query Language (DDL, DML)" class="tree-link has-icon subtree-link level-1-link">
+    Structured Query Language (DDL, DML)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/4_data_query_language/" data-name="Data Query Language" class="tree-link has-icon subtree-link level-1-link">
+    Data Query Language</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/5_functions_condexp/" data-name="Functions, Conditional Expressions and Operators" class="tree-link has-icon subtree-link level-1-link">
+    Functions, Conditional Expressions and Operators</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/6_constraints/" data-name="Constraints" class="tree-link has-icon subtree-link level-1-link">
+    Constraints</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/7_joins/" data-name="Joins" class="tree-link has-icon subtree-link level-1-link">
+    Joins</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item is-current">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/8_aggregate_functions/" data-name="Aggregate Functions, Window Functions and Indexes" class="tree-link has-icon subtree-link level-1-link is-active" aria-current="page">
+    Aggregate Functions, Window Functions and Indexes</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/9_views_roles/" data-name="Views and Roles" class="tree-link has-icon subtree-link level-1-link">
+    Views and Roles</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/10_transactions/" data-name="Transactions" class="tree-link has-icon subtree-link level-1-link">
+    Transactions</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/11_stored_procedures/" data-name="Stored Procedures and Functions" class="tree-link has-icon subtree-link level-1-link">
+    Stored Procedures and Functions</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/12_triggers/" data-name="Triggers" class="tree-link has-icon subtree-link level-1-link">
+    Triggers</a>
+
+          </div>
+        
+      </li>
+    
+  </ul>
+
+        
+      </li>
+    
+      <li class="tree-item level-0-item">
+        <input class="tree-toggle" type="checkbox" id="tree-cb0f06f03fbbe6ed8543808f3cd29c6a" aria-label='Toggle section: Differential Equations'>
+          <div class="tree-row tree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/" data-name="Differential Equations" class="tree-link has-icon level-0-link">
+    <svg class="i i-square-xmark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <rect height="18" rx="2" width="18" x="3" y="3"/>
+
+
+
+  
+
+
+  <path d="m15 9-6 6m0-6 6 6"/>
+</svg>Differential Equations</a>
+
+            <label for="tree-cb0f06f03fbbe6ed8543808f3cd29c6a" class="tree-arrow-trigger" aria-hidden="true">
+              <svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+            </label>
+          </div>
+          
+  
+  
+  
+  
+  <ul class="tree-list subtree-list level-1">
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/1_introduction/" data-name="Introduction" class="tree-link has-icon subtree-link level-1-link">
+    Introduction</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/2_firstorderequations/" data-name="First-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    First-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/3_numerical_methods/" data-name="Numerical Methods" class="tree-link has-icon subtree-link level-1-link">
+    Numerical Methods</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/4_applications_of_firstorder_equations/" data-name="Applications of First-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Applications of First-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/5_linear_secondorder_eq/" data-name="Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Linear Second-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/6_applications_of_linear_secondorder_eq/" data-name="Applications of Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Applications of Linear Second-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/7_series_solutions_for_linear_secondorder/" data-name="Series Solutions of Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Series Solutions of Linear Second-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/8_laplace_transforms/" data-name="Laplace Transforms" class="tree-link has-icon subtree-link level-1-link">
+    Laplace Transforms</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/9_linear_higherorder/" data-name="Linear Higher-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Linear Higher-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/10_linear_systems/" data-name="Linear Systems of Differential Equations" class="tree-link has-icon subtree-link level-1-link">
+    Linear Systems of Differential Equations</a>
+
+          </div>
+        
+      </li>
+    
+  </ul>
+
+        
+      </li>
+    
+      <li class="tree-item level-0-item">
+        <input class="tree-toggle" type="checkbox" id="tree-2fa62272cd6b1357d928e11c54df708d" aria-label='Toggle section: Computer architecture'>
+          <div class="tree-row tree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/" data-name="Computer architecture" class="tree-link has-icon level-0-link">
+    <svg class="i i-desktop" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <rect height="15" rx="2" width="22" x="1" y="3"/>
+
+
+
+  
+
+
+  <path d="M23 13H1m11 8v-3m5 3H7"/>
+</svg>Computer architecture</a>
+
+            <label for="tree-2fa62272cd6b1357d928e11c54df708d" class="tree-arrow-trigger" aria-hidden="true">
+              <svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+            </label>
+          </div>
+          
+  
+  
+  
+  
+  <ul class="tree-list subtree-list level-1">
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/1_fundamentals/" data-name="Fundamentals: Moore&#39;s Law, Quantitative Design and Performance" class="tree-link has-icon subtree-link level-1-link">
+    Fundamentals: Moore&#39;s Law, Quantitative Design and Performance</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/2_instruction_set_architecture/" data-name="Instruction Set Architecture (ISA): CISC, RISC, RISC-V" class="tree-link has-icon subtree-link level-1-link">
+    Instruction Set Architecture (ISA): CISC, RISC, RISC-V</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/3_types_of_parallelism/" data-name="Types of Parallelism (DLP, ILP, TLP) and Flynn&#39;s Taxonomy" class="tree-link has-icon subtree-link level-1-link">
+    Types of Parallelism (DLP, ILP, TLP) and Flynn&#39;s Taxonomy</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/4_power_energy_datacenter_energy/" data-name="Power, Energy and Data-Center Energy" class="tree-link has-icon subtree-link level-1-link">
+    Power, Energy and Data-Center Energy</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/5_memory_technologies/" data-name="Memory Technologies, Optimization and Dependability" class="tree-link has-icon subtree-link level-1-link">
+    Memory Technologies, Optimization and Dependability</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/6_memory_hierarchy/" data-name="Memory Technologies, Optimization and Dependability" class="tree-link has-icon subtree-link level-1-link">
+    Memory Technologies, Optimization and Dependability</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/7_ten_advanced_cache_optimizations/" data-name="Ten Advanced Cache Optimizations" class="tree-link has-icon subtree-link level-1-link">
+    Ten Advanced Cache Optimizations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/8_virtual_memory/" data-name="Virtual Memory and Virtual Machines" class="tree-link has-icon subtree-link level-1-link">
+    Virtual Memory and Virtual Machines</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/9_pipelining_and_hazards/" data-name="Pipelining and Hazards" class="tree-link has-icon subtree-link level-1-link">
+    Pipelining and Hazards</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/10_dynamic_scheduling/" data-name="Dynamic Scheduling, Branch Prediction and Speculation" class="tree-link has-icon subtree-link level-1-link">
+    Dynamic Scheduling, Branch Prediction and Speculation</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/11_advanced_ilp/" data-name="Advanced ILP: Superscalar, VLIW, Loop Unrolling, Multithreading" class="tree-link has-icon subtree-link level-1-link">
+    Advanced ILP: Superscalar, VLIW, Loop Unrolling, Multithreading</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/12_data_level_parallelism/" data-name="Data-Level Parallelism: Vector, SIMD, GPUs and CUDA" class="tree-link has-icon subtree-link level-1-link">
+    Data-Level Parallelism: Vector, SIMD, GPUs and CUDA</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/13_thread_level_parallelism/" data-name="Thread-Level Parallelism: Multicore, Synchronization, Coherence, Consistency" class="tree-link has-icon subtree-link level-1-link">
+    Thread-Level Parallelism: Multicore, Synchronization, Coherence, Consistency</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/14_warehouse_scale_computers/" data-name="Warehouse-Scale Computers (WSC)" class="tree-link has-icon subtree-link level-1-link">
+    Warehouse-Scale Computers (WSC)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/15_domain_specific_architectures/" data-name="Domain-Specific Architectures and AI Hardware" class="tree-link has-icon subtree-link level-1-link">
+    Domain-Specific Architectures and AI Hardware</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/16_fallacies_and_pitfalls/" data-name="Fallacies and Pitfalls" class="tree-link has-icon subtree-link level-1-link">
+    Fallacies and Pitfalls</a>
+
+          </div>
+        
+      </li>
+    
+  </ul>
+
+        
+      </li>
+    
+  </ul>
+
+    
+    <nav class="aside-nav" aria-label='Main menu'>
+    <ul class="menu-list"><li class="menu-item is-current">
+          <a class="menu-link has-icon is-active" aria-current="page" href="/docs/"><span>LibyLib</span></a>
+        </li></ul>
+  </nav>
+  </div>
+</div>
+
+
+
+
+  </aside><main class="main main-index has-toc" id="main-content" tabindex="-1"><article class="article" data-i18n='{&#34;copied&#34;:&#34;Copied!&#34;,&#34;copy&#34;:&#34;Copy&#34;,&#34;error&#34;:&#34;Failed to copy!&#34;}'>
+      <header class="article-header">
+  <div class="article-header-content">
+    <h1 class="article-title has-icon">Aggregate Functions, Window Functions and Indexes</h1>
+  </div><div class="article-actions">
+          <a class="article-action tooltip tooltip-start" href="https://github.com/libylib/libylib.github.io/tree/main/content/docs/dbms/8_aggregate_functions.md" aria-label='Edit on GitHub' target="_blank" rel="noreferrer noopener">
+            <svg class="i i-pencil" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M16.95 2.81a1 1 0 014.24 4.24L7.76 20.49 2 22l1.51-5.76ZM13 21h8"/>
+</svg>
+          </a><div class="dropdown-wrapper">
+          <button class="article-action tooltip tooltip-start" data-outside="article-ai-dropdown" aria-label='Ask AI' aria-haspopup="true" aria-expanded="false" aria-controls="article-ai-dropdown">
+            <svg class="i i-sparkles" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M7 12q7 1 8 8 1-7 8-8-7-1-8-8-1 7-8 8zM4 2v6M1 5h6M4 16v6m-3-3h6"/>
+</svg>
+          </button>
+          <div class="dropdown" id="article-ai-dropdown" role="region" aria-label='Ask AI'>
+            <div class="list"><a class="list-link has-icon" href="https://chatgpt.com/?q=Read&#43;the&#43;following&#43;link&#43;and&#43;answer&#43;my&#43;questions%3A&#43;https%3A%2F%2Flibylib.github.io%2Fdocs%2Fdbms%2F8_aggregate_functions%2F" target="_blank" rel="noreferrer noopener">
+                  <svg class="i i-openai" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m12 9.5 6 3.5v5a4 4 240 01-7.56 1.83m3.725-9.08-.031 6.946-4.33 2.5a4 4 240 01-5.365-5.632m9.726-1.314-6.031 3.446-4.33-2.5a4 4 240 012.195-7.462M12 14.5 6 11V6a4 4 240 017.56-1.83m-3.725 9.08.031-6.946 4.33-2.5a4 4 240 015.365 5.632M9.835 10.75l6.031-3.446 4.33 2.5a4 4 240 01-2.195 7.462"/>
+</svg>
+                  <span>Open in ChatGPT</span>
+                  <svg class="i i-arrow-up-right menu-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M7 17 17 7M7 7h10v10"/>
+</svg>
+                </a><a class="list-link has-icon" href="https://claude.ai/new?q=Read&#43;the&#43;following&#43;link&#43;and&#43;answer&#43;my&#43;questions%3A&#43;https%3A%2F%2Flibylib.github.io%2Fdocs%2Fdbms%2F8_aggregate_functions%2F" target="_blank" rel="noreferrer noopener">
+                  <svg class="i i-claude" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m4 6 8 6M2 12h10m-8 6 8-6m-5 8 5-8m5 8-5-8m8 6-8-6m10 2-10-2m10-2-10 2m7-8-7 8M7 2l5 10m2-9-2 9m0 0-1 10"/>
+</svg>
+                  <span>Open in Claude</span>
+                  <svg class="i i-arrow-up-right menu-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M7 17 17 7M7 7h10v10"/>
+</svg>
+                </a></div>
+          </div>
+        </div></div></header>
+<div class="article-body markdown"><p>Aggregate functions perform a calculation on a <strong>set of rows and return a single row</strong>. They are often used with <code>GROUP BY</code>, which splits the result into groups so the calculation is done per group. Aggregates can be used as expressions <strong>only in the <code>SELECT</code> and <code>HAVING</code> clauses</strong> (a <code>WHERE</code> condition can use them only inside a subquery).</p>
+<div class="article-table">
+  <table>
+    <thead>
+        <tr>
+            <th scope="col">Function</th>
+            <th scope="col">Returns</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>AVG()</code></td>
+            <td>Average value</td>
+        </tr>
+        <tr>
+            <td><code>COUNT()</code></td>
+            <td>Number of values/rows</td>
+        </tr>
+        <tr>
+            <td><code>MAX()</code></td>
+            <td>Maximum value</td>
+        </tr>
+        <tr>
+            <td><code>MIN()</code></td>
+            <td>Minimum value</td>
+        </tr>
+        <tr>
+            <td><code>SUM()</code></td>
+            <td>Sum of all or distinct values</td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+<h3 id="avg">
+  AVG
+  <a class="article-anchor" aria-label='Anchor: AVG' href="#avg">#</a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#66d9ef">AVG</span>(amount) <span style="color:#66d9ef">FROM</span> payment;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#66d9ef">AVG</span>(<span style="color:#66d9ef">DISTINCT</span> amount)::numeric(<span style="color:#ae81ff">10</span>,<span style="color:#ae81ff">2</span>) <span style="color:#66d9ef">FROM</span> payment;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#66d9ef">AVG</span>(amount)::numeric(<span style="color:#ae81ff">10</span>,<span style="color:#ae81ff">2</span>), <span style="color:#66d9ef">SUM</span>(amount)::numeric(<span style="color:#ae81ff">10</span>,<span style="color:#ae81ff">2</span>) <span style="color:#66d9ef">FROM</span> payment;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- Per customer, with HAVING
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> customer_id, first_name, last_name, <span style="color:#66d9ef">AVG</span>(amount)::NUMERIC(<span style="color:#ae81ff">10</span>,<span style="color:#ae81ff">2</span>)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> payment
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">INNER</span> <span style="color:#66d9ef">JOIN</span> customer <span style="color:#66d9ef">USING</span> (customer_id)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">GROUP</span> <span style="color:#66d9ef">BY</span> customer_id
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">HAVING</span> <span style="color:#66d9ef">AVG</span>(amount) <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">5</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> customer_id;
+</span></span></code></pre></div><p><strong>NULL handling:</strong> <code>AVG</code> ignores NULLs. For values 10, NULL, 30 the average is 20, not 13.33.</p>
+<h3 id="count">
+  COUNT
+  <a class="article-anchor" aria-label='Anchor: COUNT' href="#count">#</a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#66d9ef">COUNT</span>(<span style="color:#f92672">*</span>) <span style="color:#66d9ef">FROM</span> payment;                         <span style="color:#75715e">-- all rows
+</span></span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> customer_id, <span style="color:#66d9ef">COUNT</span>(customer_id)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> payment
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">GROUP</span> <span style="color:#66d9ef">BY</span> customer_id
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">HAVING</span> <span style="color:#66d9ef">COUNT</span>(customer_id) <span style="color:#f92672">&gt;</span> <span style="color:#ae81ff">40</span>;
+</span></span></code></pre></div><p><code>COUNT(*)</code> counts rows; <code>COUNT(column)</code> counts non-NULL values.</p>
+<h3 id="sum">
+  SUM
+  <a class="article-anchor" aria-label='Anchor: SUM' href="#sum">#</a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#66d9ef">SUM</span>(amount) <span style="color:#66d9ef">AS</span> total <span style="color:#66d9ef">FROM</span> payment <span style="color:#66d9ef">WHERE</span> customer_id <span style="color:#f92672">=</span> <span style="color:#ae81ff">2000</span>;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> customer_id, <span style="color:#66d9ef">SUM</span>(amount) <span style="color:#66d9ef">AS</span> total
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> payment <span style="color:#66d9ef">GROUP</span> <span style="color:#66d9ef">BY</span> customer_id <span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> total;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#66d9ef">SUM</span>(return_date <span style="color:#f92672">-</span> rental_date) <span style="color:#66d9ef">FROM</span> rental;   <span style="color:#75715e">-- SUM over an expression
+</span></span></span></code></pre></div><h3 id="max-and-min">
+  MAX and MIN
+  <a class="article-anchor" aria-label='Anchor: MAX and MIN' href="#max-and-min">#</a>
+</h3>
+<p><code>MAX</code> can be used in <code>SELECT</code>, <code>WHERE</code> (via subquery) and <code>HAVING</code>. <code>DISTINCT</code> has no effect on <code>MIN</code>/<code>MAX</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#66d9ef">MAX</span>(amount) <span style="color:#66d9ef">FROM</span> payment;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- Rows with the highest amount
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> payment
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">WHERE</span> amount <span style="color:#f92672">=</span> (<span style="color:#66d9ef">SELECT</span> <span style="color:#66d9ef">MAX</span>(amount) <span style="color:#66d9ef">FROM</span> payment);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e">-- Minimum per category
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> name <span style="color:#66d9ef">AS</span> category, <span style="color:#66d9ef">MIN</span>(replacement_cost) <span style="color:#66d9ef">AS</span> replacement_cost
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> category
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">INNER</span> <span style="color:#66d9ef">JOIN</span> film_category <span style="color:#66d9ef">USING</span> (category_id)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">INNER</span> <span style="color:#66d9ef">JOIN</span> film <span style="color:#66d9ef">USING</span> (film_id)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">GROUP</span> <span style="color:#66d9ef">BY</span> name
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> name;
+</span></span></code></pre></div><hr>
+<h2 id="window-functions">
+  Window Functions
+  <a class="article-anchor" aria-label='Anchor: Window Functions' href="#window-functions">#</a>
+</h2>
+<p>A <strong>window function</strong> performs a calculation across a set of rows related to the current row, <strong>without collapsing them into one row</strong> (unlike <code>GROUP BY</code>).</p>
+<p>Sample tables used in the lecture:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">TABLE</span> product_groups (
+</span></span><span style="display:flex;"><span>    group_id   serial <span style="color:#66d9ef">PRIMARY</span> <span style="color:#66d9ef">KEY</span>,
+</span></span><span style="display:flex;"><span>    group_name VARCHAR(<span style="color:#ae81ff">255</span>) <span style="color:#66d9ef">NOT</span> <span style="color:#66d9ef">NULL</span>
+</span></span><span style="display:flex;"><span>);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">TABLE</span> products (
+</span></span><span style="display:flex;"><span>    product_id   serial <span style="color:#66d9ef">PRIMARY</span> <span style="color:#66d9ef">KEY</span>,
+</span></span><span style="display:flex;"><span>    product_name VARCHAR(<span style="color:#ae81ff">255</span>) <span style="color:#66d9ef">NOT</span> <span style="color:#66d9ef">NULL</span>,
+</span></span><span style="display:flex;"><span>    price        DECIMAL(<span style="color:#ae81ff">11</span>, <span style="color:#ae81ff">2</span>),
+</span></span><span style="display:flex;"><span>    group_id     INT <span style="color:#66d9ef">NOT</span> <span style="color:#66d9ef">NULL</span> <span style="color:#66d9ef">REFERENCES</span> product_groups (group_id)
+</span></span><span style="display:flex;"><span>);
+</span></span></code></pre></div><p>Grouping gives one row per group:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> group_name, <span style="color:#66d9ef">AVG</span>(price)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> products <span style="color:#66d9ef">INNER</span> <span style="color:#66d9ef">JOIN</span> product_groups <span style="color:#66d9ef">USING</span> (group_id)
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">GROUP</span> <span style="color:#66d9ef">BY</span> group_name;
+</span></span></code></pre></div><p>A window function keeps every product row <strong>and</strong> shows the group average beside it:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> product_name, price, group_name,
+</span></span><span style="display:flex;"><span>       <span style="color:#66d9ef">AVG</span>(price) OVER (PARTITION <span style="color:#66d9ef">BY</span> group_name) <span style="color:#66d9ef">AS</span> group_avg
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> products <span style="color:#66d9ef">INNER</span> <span style="color:#66d9ef">JOIN</span> product_groups <span style="color:#66d9ef">USING</span> (group_id);
+</span></span></code></pre></div><h3 id="syntax">
+  Syntax
+  <a class="article-anchor" aria-label='Anchor: Syntax' href="#syntax">#</a>
+</h3>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>window_function(arg1, arg2, ...) OVER (
+</span></span><span style="display:flex;"><span>    [PARTITION <span style="color:#66d9ef">BY</span> partition_expression]
+</span></span><span style="display:flex;"><span>    [<span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> sort_expression [<span style="color:#66d9ef">ASC</span> <span style="color:#f92672">|</span> <span style="color:#66d9ef">DESC</span>] [NULLS <span style="color:#960050;background-color:#1e0010">{</span><span style="color:#66d9ef">FIRST</span> <span style="color:#f92672">|</span> <span style="color:#66d9ef">LAST</span><span style="color:#960050;background-color:#1e0010">}</span>]]
+</span></span><span style="display:flex;"><span>)
+</span></span></code></pre></div><h3 id="ranking-functions">
+  Ranking Functions
+  <a class="article-anchor" aria-label='Anchor: Ranking Functions' href="#ranking-functions">#</a>
+</h3>
+<div class="article-table">
+  <table>
+    <thead>
+        <tr>
+            <th scope="col">Function</th>
+            <th scope="col">Behaviour</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>ROW_NUMBER()</code></td>
+            <td>Sequential number for each row within the partition</td>
+        </tr>
+        <tr>
+            <td><code>RANK()</code></td>
+            <td>Same rank for equal values; the following ranks are <strong>skipped</strong> (1, 1, 3)</td>
+        </tr>
+        <tr>
+            <td><code>DENSE_RANK()</code></td>
+            <td>Same rank for equal values; <strong>no gaps</strong> (1, 1, 2)</td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> product_name, group_name, price,
+</span></span><span style="display:flex;"><span>       ROW_NUMBER() OVER (PARTITION <span style="color:#66d9ef">BY</span> group_name <span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> price) <span style="color:#66d9ef">AS</span> rn,
+</span></span><span style="display:flex;"><span>       RANK()       OVER (PARTITION <span style="color:#66d9ef">BY</span> group_name <span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> price) <span style="color:#66d9ef">AS</span> rnk,
+</span></span><span style="display:flex;"><span>       DENSE_RANK() OVER (PARTITION <span style="color:#66d9ef">BY</span> group_name <span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> price) <span style="color:#66d9ef">AS</span> drnk
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> products <span style="color:#66d9ef">INNER</span> <span style="color:#66d9ef">JOIN</span> product_groups <span style="color:#66d9ef">USING</span> (group_id);
+</span></span></code></pre></div><h3 id="value-functions">
+  Value Functions
+  <a class="article-anchor" aria-label='Anchor: Value Functions' href="#value-functions">#</a>
+</h3>
+<ul>
+<li><code>FIRST_VALUE(expr)</code>: value from the first row of the partition.</li>
+<li><code>LAST_VALUE(expr)</code>: value from the last row of the partition.</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> product_name, group_name, price,
+</span></span><span style="display:flex;"><span>       FIRST_VALUE(price) OVER (PARTITION <span style="color:#66d9ef">BY</span> group_name <span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> price) <span style="color:#66d9ef">AS</span> lowest_price_per_group,
+</span></span><span style="display:flex;"><span>       LAST_VALUE(price)  OVER (PARTITION <span style="color:#66d9ef">BY</span> group_name <span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> price
+</span></span><span style="display:flex;"><span>            RANGE <span style="color:#66d9ef">BETWEEN</span> UNBOUNDED PRECEDING <span style="color:#66d9ef">AND</span> UNBOUNDED FOLLOWING) <span style="color:#66d9ef">AS</span> highest_price_per_group
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> products <span style="color:#66d9ef">INNER</span> <span style="color:#66d9ef">JOIN</span> product_groups <span style="color:#66d9ef">USING</span> (group_id);
+</span></span></code></pre></div><blockquote>
+<p><strong>Note:</strong> with <code>ORDER BY</code>, the default window frame ends at the current row, so <code>LAST_VALUE</code> needs the explicit frame shown above to return the true last value of the partition.</p>
+</blockquote>
+<h3 id="lag-and-lead">
+  LAG and LEAD
+  <a class="article-anchor" aria-label='Anchor: LAG and LEAD' href="#lag-and-lead">#</a>
+</h3>
+<p><code>LAG</code> reads the <strong>previous</strong> row; <code>LEAD</code> reads the <strong>next</strong> row.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span>LAG  (expression [, <span style="color:#66d9ef">offset</span>] [, <span style="color:#66d9ef">default</span>]) OVER (...)
+</span></span><span style="display:flex;"><span>LEAD (expression [, <span style="color:#66d9ef">offset</span>] [, <span style="color:#66d9ef">default</span>]) OVER (...)
+</span></span></code></pre></div><ul>
+<li><code>offset</code>: how many rows back/forward (default 1).</li>
+<li><code>default</code>: value returned when the offset goes beyond the window (default NULL).</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> product_name, group_name, price,
+</span></span><span style="display:flex;"><span>       LAG(price, <span style="color:#ae81ff">1</span>)  OVER (PARTITION <span style="color:#66d9ef">BY</span> group_name <span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> price) <span style="color:#66d9ef">AS</span> prev_price,
+</span></span><span style="display:flex;"><span>       price <span style="color:#f92672">-</span> LAG(price, <span style="color:#ae81ff">1</span>)  OVER (PARTITION <span style="color:#66d9ef">BY</span> group_name <span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> price) <span style="color:#66d9ef">AS</span> cur_prev_diff,
+</span></span><span style="display:flex;"><span>       LEAD(price, <span style="color:#ae81ff">1</span>) OVER (PARTITION <span style="color:#66d9ef">BY</span> group_name <span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> price) <span style="color:#66d9ef">AS</span> next_price,
+</span></span><span style="display:flex;"><span>       price <span style="color:#f92672">-</span> LEAD(price, <span style="color:#ae81ff">1</span>) OVER (PARTITION <span style="color:#66d9ef">BY</span> group_name <span style="color:#66d9ef">ORDER</span> <span style="color:#66d9ef">BY</span> price) <span style="color:#66d9ef">AS</span> cur_next_diff
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> products <span style="color:#66d9ef">INNER</span> <span style="color:#66d9ef">JOIN</span> product_groups <span style="color:#66d9ef">USING</span> (group_id);
+</span></span></code></pre></div><hr>
+<h2 id="indexes">
+  Indexes
+  <a class="article-anchor" aria-label='Anchor: Indexes' href="#indexes">#</a>
+</h2>
+<h3 id="description">
+  Description
+  <a class="article-anchor" aria-label='Anchor: Description' href="#description">#</a>
+</h3>
+<p>An <strong>index</strong> is a common way to enhance performance. It lets the database find and retrieve specific rows much faster than scanning the whole table. Indexes also add overhead, so use them sensibly.</p>
+<p><strong>Analogy:</strong> the alphabetical index at the end of a non-fiction book. Readers scan the index and jump to the right pages instead of reading the whole book. The database designer must foresee which indexes will be useful.</p>
+<h3 id="why-they-help">
+  Why They Help
+  <a class="article-anchor" aria-label='Anchor: Why They Help' href="#why-they-help">#</a>
+</h3>
+<p>Without an index, a query such as <code>SELECT content FROM test1 WHERE id = constant;</code> forces a <strong>sequential scan</strong> of every row. With an index on <code>id</code>, the system uses a more efficient lookup.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">INDEX</span> test1_id_index <span style="color:#66d9ef">ON</span> test1 (id);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">DROP</span> <span style="color:#66d9ef">INDEX</span> test1_id_index;
+</span></span></code></pre></div><ul>
+<li>Name the index so you remember what it is for.</li>
+<li>Indexes can be added and removed at any time.</li>
+<li>Once created, the system maintains the index automatically and uses it when it thinks that is faster than a sequential scan. Run <code>ANALYZE</code> regularly so the query planner has up-to-date statistics.</li>
+<li>Indexes also help <code>UPDATE</code>/<code>DELETE</code> with search conditions and <strong>join</strong> conditions.</li>
+<li><strong>Cost:</strong> the index must be kept in sync after every data change, so indexes that are seldom or never used should be removed.</li>
+</ul>
+<h3 id="index-types">
+  Index Types
+  <a class="article-anchor" aria-label='Anchor: Index Types' href="#index-types">#</a>
+</h3>
+<div class="article-table">
+  <table>
+    <thead>
+        <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Best for</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>B-tree</strong> (default)</td>
+            <td>Equality and range queries (<code>&lt;</code>, <code>&lt;=</code>, <code>=</code>, <code>&gt;=</code>, <code>&gt;</code>) on sortable data; can return rows in sorted order</td>
+        </tr>
+        <tr>
+            <td><strong>Hash</strong></td>
+            <td>Simple equality comparisons (<code>=</code>) only</td>
+        </tr>
+        <tr>
+            <td><strong>GiST</strong></td>
+            <td>Infrastructure for many strategies (geometric data, full-text search); operators depend on the operator class (<code>&lt;&lt;</code>, <code>&amp;&lt;</code>, <code>@&gt;</code>, <code>&lt;@</code>, <code>&amp;&amp;</code>, &hellip;)</td>
+        </tr>
+        <tr>
+            <td><strong>SP-GiST</strong></td>
+            <td>Space-partitioned structures (non-balanced trees)</td>
+        </tr>
+        <tr>
+            <td><strong>GIN</strong></td>
+            <td>Composite values such as arrays, JSONB and full-text search</td>
+        </tr>
+        <tr>
+            <td><strong>BRIN</strong></td>
+            <td>Very large tables where values correlate with physical row order</td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">INDEX</span> idx_hash <span style="color:#66d9ef">ON</span> <span style="color:#66d9ef">table_name</span> <span style="color:#66d9ef">USING</span> HASH (<span style="color:#66d9ef">column_name</span>);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">INDEX</span> idx_gin  <span style="color:#66d9ef">ON</span> <span style="color:#66d9ef">table_name</span> <span style="color:#66d9ef">USING</span> GIN  (<span style="color:#66d9ef">column_name</span>);
+</span></span></code></pre></div><h3 id="multicolumn-indexes">
+  Multicolumn Indexes
+  <a class="article-anchor" aria-label='Anchor: Multicolumn Indexes' href="#multicolumn-indexes">#</a>
+</h3>
+<p>An index can cover more than one column (up to 32 by default).</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">TABLE</span> test2 (major int, minor int, name varchar);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">INDEX</span> test2_mm_idx <span style="color:#66d9ef">ON</span> test2 (major, minor);
+</span></span></code></pre></div><p>Useful for queries that filter on <code>major</code> and <code>minor</code> together.</p>
+<h3 id="indexes-and-order-by">
+  Indexes and ORDER BY
+  <a class="article-anchor" aria-label='Anchor: Indexes and ORDER BY' href="#indexes-and-order-by">#</a>
+</h3>
+<ul>
+<li>Only <strong>B-tree</strong> indexes can produce sorted output.</li>
+<li>By default, entries are stored ascending with NULLs last.</li>
+<li>Adjust with <code>ASC</code>, <code>DESC</code>, <code>NULLS FIRST</code>, <code>NULLS LAST</code>:</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">INDEX</span> test2_info_nulls_low <span style="color:#66d9ef">ON</span> test2 (info NULLS <span style="color:#66d9ef">FIRST</span>);
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">INDEX</span> test3_desc_index <span style="color:#66d9ef">ON</span> test3 (id <span style="color:#66d9ef">DESC</span> NULLS <span style="color:#66d9ef">LAST</span>);
+</span></span></code></pre></div><h3 id="unique-indexes">
+  Unique Indexes
+  <a class="article-anchor" aria-label='Anchor: Unique Indexes' href="#unique-indexes">#</a>
+</h3>
+<ul>
+<li>Enforce uniqueness of a column or combination of columns. Currently only <strong>B-tree</strong> indexes can be unique.</li>
+<li>NULLs are not considered equal; a multicolumn unique index rejects only rows where <strong>all</strong> indexed columns are equal.</li>
+<li>PostgreSQL <strong>automatically creates a unique index</strong> for each <code>UNIQUE</code> constraint and <code>PRIMARY KEY</code>.</li>
+</ul>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">UNIQUE</span> <span style="color:#66d9ef">INDEX</span> name <span style="color:#66d9ef">ON</span> <span style="color:#66d9ef">table</span> (<span style="color:#66d9ef">column</span> [, ...]);
+</span></span></code></pre></div><h3 id="indexes-on-expressions">
+  Indexes on Expressions
+  <a class="article-anchor" aria-label='Anchor: Indexes on Expressions' href="#indexes-on-expressions">#</a>
+</h3>
+<p>An index column can be a function or scalar expression computed from columns, giving fast access based on computed results.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- Case-insensitive search
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> test1 <span style="color:#66d9ef">WHERE</span> <span style="color:#66d9ef">lower</span>(col1) <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;value&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">CREATE</span> <span style="color:#66d9ef">INDEX</span> test1_lower_col1_idx <span style="color:#66d9ef">ON</span> test1 (<span style="color:#66d9ef">lower</span>(col1));
+</span></span></code></pre></div><h3 id="practical-examples">
+  Practical Examples
+  <a class="article-anchor" aria-label='Anchor: Practical Examples' href="#practical-examples">#</a>
+</h3>
+<ul>
+<li><strong>B-tree for flight search:</strong> index columns used in <code>WHERE</code> (e.g., departure airport, date) so queries avoid a full table scan.</li>
+<li><strong>Show all indexes of a database:</strong> <code>SELECT indexname, indexdef FROM pg_indexes WHERE schemaname = 'public';</code></li>
+<li><strong>Show indexes of one table:</strong> add <code>AND tablename = 'table_name'</code> (or <code>\d table_name</code> in <code>psql</code>).</li>
+<li><strong>Monitor index usage:</strong> query <code>pg_stat_user_indexes</code> (columns such as <code>idx_scan</code>) to find indexes that are never scanned.</li>
+</ul>
+<h2 id="conclusion">
+  Conclusion
+  <a class="article-anchor" aria-label='Anchor: Conclusion' href="#conclusion">#</a>
+</h2>
+<p>Aggregates summarize groups, window functions add per-row analytics without collapsing rows, and indexes speed up access at the cost of extra storage and write overhead.</p>
+</div><nav class="pagination" aria-label='Pagination'>
+  <ul class="pagination-list">
+    
+    <li class="pagination-item pagination-prev">
+      <a class="pagelink has-icon" href="/docs/dbms/7_joins/">
+        <span class="pagelink-icon i-md"><svg class="i i-arrow-left" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m12 19-7-7 7-7m7 7H5"/>
+</svg></span>
+        <span class="pagelink-content">
+          <span class="pagelink-meta">Previous page</span>
+          <span class="pagelink-title">Joins</span>
+        </span>
+      </a>
+    </li>
+    
+    
+    <li class="pagination-item pagination-next">
+      <a class="pagelink has-icon" href="/docs/dbms/9_views_roles/">
+        <span class="pagelink-content">
+          <span class="pagelink-meta">Next page</span>
+          <span class="pagelink-title">Views and Roles</span>
+        </span>
+        <span class="pagelink-icon i-md"><svg class="i i-arrow-right" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m12 19 7-7-7-7m7 7H5"/>
+</svg></span>
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+      <footer class="footer">
+  <div class="footer-wrapper">
+    <div class="footer-item">Edited: 0001-01-01</div>
+  </div>
+</footer>
+
+    </article><aside class="toc" aria-label='Contents'>
+        <div class="toc-content scrollable">
+  <div class="toc-header">
+    <span class="toc-title">
+      <svg class="i i-align-right" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M21 18H7m14-6H11m10-6H3"/>
+</svg>
+      Contents
+    </span>
+    <button class="toc-toggle" data-outside="toc-navigation" type="button" aria-expanded="false" aria-controls="toc-navigation" aria-label='Contents'>
+      <span class="toc-current"></span>
+      <svg class="i i-chevron-down" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+    </button>
+  </div>
+  <div class="toc-navigation" id="toc-navigation">
+    <nav id="TableOfContents">
+  <ul>
+    <li>
+      <ul>
+        <li><a href="#avg">AVG</a></li>
+        <li><a href="#count">COUNT</a></li>
+        <li><a href="#sum">SUM</a></li>
+        <li><a href="#max-and-min">MAX and MIN</a></li>
+      </ul>
+    </li>
+    <li><a href="#window-functions">Window Functions</a>
+      <ul>
+        <li><a href="#syntax">Syntax</a></li>
+        <li><a href="#ranking-functions">Ranking Functions</a></li>
+        <li><a href="#value-functions">Value Functions</a></li>
+        <li><a href="#lag-and-lead">LAG and LEAD</a></li>
+      </ul>
+    </li>
+    <li><a href="#indexes">Indexes</a>
+      <ul>
+        <li><a href="#description">Description</a></li>
+        <li><a href="#why-they-help">Why They Help</a></li>
+        <li><a href="#index-types">Index Types</a></li>
+        <li><a href="#multicolumn-indexes">Multicolumn Indexes</a></li>
+        <li><a href="#indexes-and-order-by">Indexes and ORDER BY</a></li>
+        <li><a href="#unique-indexes">Unique Indexes</a></li>
+        <li><a href="#indexes-on-expressions">Indexes on Expressions</a></li>
+        <li><a href="#practical-examples">Practical Examples</a></li>
+      </ul>
+    </li>
+    <li><a href="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+      </aside></main>
+</div>
+
+
+    </div><div class="search" id="search-box" role="dialog" aria-modal="true" aria-label='Search'>
+  <div class="search-content scrollable" data-dialog>
+    <div class="search-form">
+      <label class="search-icon" for="search-input"><svg class="i i-search" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+
+  <circle cx="10" cy="10" r="7"/>
+
+
+
+  
+
+
+  <path d="m21 21-6.05-6.05"/>
+</svg></label>
+      <input class="search-input" id="search-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder='Search in doc' maxlength="64" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-haspopup="listbox" aria-controls="search-results"/>
+      <button data-close="" aria-label='Close' class="search-close">
+        <svg class="i i-xmark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M18 6 6 18M6 6l12 12"/>
+</svg>
+      </button>
+    </div>
+    <div class="search-results scrollable">
+      <div class="search-list" id="search-results" role="listbox" aria-label='Search' aria-live="polite"></div>
+    </div>
+    <div class="search-footer">
+      <div class="search-footer-item">
+        <kbd>↓</kbd>
+        <kbd>↑</kbd>
+        <span>Navigate</span>
+      </div>
+      <div class="search-footer-item">
+        <kbd>Enter</kbd>
+        <span>Select</span>
+      </div>
+      <div class="search-footer-item">
+        <kbd>Esc</kbd>
+        <span>Close</span>
+      </div>
+    </div>
+  </div>
+</div><script id="search-config" type="application/json">{"flexsearchUrl":"/vendor/flexsearch.bundle.min.min.069fb003bd6aaec47d2b0d6f2a51418e579ffab868cfdc81c13568cb19e8a545.js","i18n":{"noResults":"No results","searchError":"Failed to load search index"},"indexUrl":"/json/en.docs.index.min.1cc0de36f8a0c26240fe00f1d5652a48e40e31cd67a87f96848f7052a2aba82a.json","searchUrl":"/js/search.min.ceb18002f1e6a601588ca118bb3f3f2bdd3311270fb23ab952fd2b4bf840beef.js"}</script>
+
+</body>
+</html>

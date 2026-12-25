@@ -1,40 +1,1287 @@
-<!doctype html><html lang=en data-code-theme=duotone-dark><head><meta charset=UTF-8><meta content="width=device-width,initial-scale=1" name=viewport><title>Domain-Specific Architectures and AI Hardware | LLMLib</title><link rel=icon href=/llmlib/favicon.svg type=image/svg+xml><meta name=color-scheme content="light dark"><script>let storedTheme=null;try{storedTheme=localStorage.getItem("theme")}catch{}const prefersDark=window.matchMedia("(prefers-color-scheme: dark)").matches,theme=!storedTheme||storedTheme==="system"?prefersDark?"dark":"light":storedTheme;document.documentElement.classList.add(theme)</script><meta name=robots content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"><meta name=description content="With Moore&amp;amp;rsquo;s Law slowing and Dennard scaling over, general-purpose cores improve slowly. Domain-Specific Architectures (DSAs) tailor hardware to one class of problems and win large factors in performance and energy efficiency (for example Google&amp;amp;rsquo;s TPU for machine learning).
+<!doctype html><html lang="en" data-code-theme="duotone-dark">
+  <head>
+    
+<meta charset="UTF-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport">
+
+<title>Domain-Specific Architectures and AI Hardware | LibyLib</title>
+<link rel="icon" href='/favicon.svg' type="image/svg+xml"/>
+<meta name="color-scheme" content="light dark">
+<script>let storedTheme=null;try{storedTheme=localStorage.getItem("theme")}catch{}const prefersDark=window.matchMedia("(prefers-color-scheme: dark)").matches,theme=!storedTheme||storedTheme==="system"?prefersDark?"dark":"light":storedTheme;document.documentElement.classList.add(theme)</script>
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"><meta name="description" content="With Moore&amp;amp;rsquo;s Law slowing and Dennard scaling over, general-purpose cores improve slowly. Domain-Specific Architectures (DSAs) tailor hardware to one class of problems and win large factors in performance and energy efficiency (for example Google&amp;amp;rsquo;s TPU for machine learning).
 Five design guidelines (Hennessy &amp;amp;amp; Patterson):
 Use dedicated memories to minimize data movement (software-managed scratchpads instead of big caches). Spend resources on more arithmetic units or bigger memories rather than on advanced microarchitecture (no big out-of-order machinery). Use the easiest form of parallelism that matches the domain (e.g. SIMD or systolic arrays). Use smaller data types (8-bit integers instead of 32-bit floats when accuracy allows). Use a domain-specific programming language (TensorFlow, Halide) so compilers can map software to the hardware. AI background:
-"><meta property="og:title" content="Domain-Specific Architectures and AI Hardware"><meta property="og:description" content="With Moore&amp;amp;rsquo;s Law slowing and Dennard scaling over, general-purpose cores improve slowly. Domain-Specific Architectures (DSAs) tailor hardware to one class of problems and win large factors in performance and energy efficiency (for example Google&amp;amp;rsquo;s TPU for machine learning).
+">
+
+<meta property="og:title" content="Domain-Specific Architectures and AI Hardware">
+<meta property="og:description" content="With Moore&amp;amp;rsquo;s Law slowing and Dennard scaling over, general-purpose cores improve slowly. Domain-Specific Architectures (DSAs) tailor hardware to one class of problems and win large factors in performance and energy efficiency (for example Google&amp;amp;rsquo;s TPU for machine learning).
 Five design guidelines (Hennessy &amp;amp;amp; Patterson):
 Use dedicated memories to minimize data movement (software-managed scratchpads instead of big caches). Spend resources on more arithmetic units or bigger memories rather than on advanced microarchitecture (no big out-of-order machinery). Use the easiest form of parallelism that matches the domain (e.g. SIMD or systolic arrays). Use smaller data types (8-bit integers instead of 32-bit floats when accuracy allows). Use a domain-specific programming language (TensorFlow, Halide) so compilers can map software to the hardware. AI background:
-"><meta property="og:type" content="article"><meta property="og:site_name" content="LLMLib"><link rel=canonical href=https://rntnc.github.io/llmlib/docs/comparch/15_domain_specific_architectures/><meta property="og:url" content="https://rntnc.github.io/llmlib/docs/comparch/15_domain_specific_architectures/"><meta name=twitter:url content="https://rntnc.github.io/llmlib/docs/comparch/15_domain_specific_architectures/"><meta name=twitter:card content="summary_large_image"><meta name=twitter:title content="Domain-Specific Architectures and AI Hardware"><meta name=twitter:description content="With Moore&amp;amp;rsquo;s Law slowing and Dennard scaling over, general-purpose cores improve slowly. Domain-Specific Architectures (DSAs) tailor hardware to one class of problems and win large factors in performance and energy efficiency (for example Google&amp;amp;rsquo;s TPU for machine learning).
+">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="LibyLib">
+  <link rel="canonical" href="https://libylib.github.io/docs/comparch/15_domain_specific_architectures/">
+  <meta property="og:url" content="https://libylib.github.io/docs/comparch/15_domain_specific_architectures/">
+  <meta name="twitter:url" content="https://libylib.github.io/docs/comparch/15_domain_specific_architectures/">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Domain-Specific Architectures and AI Hardware">
+<meta name="twitter:description" content="With Moore&amp;amp;rsquo;s Law slowing and Dennard scaling over, general-purpose cores improve slowly. Domain-Specific Architectures (DSAs) tailor hardware to one class of problems and win large factors in performance and energy efficiency (for example Google&amp;amp;rsquo;s TPU for machine learning).
 Five design guidelines (Hennessy &amp;amp;amp; Patterson):
 Use dedicated memories to minimize data movement (software-managed scratchpads instead of big caches). Spend resources on more arithmetic units or bigger memories rather than on advanced microarchitecture (no big out-of-order machinery). Use the easiest form of parallelism that matches the domain (e.g. SIMD or systolic arrays). Use smaller data types (8-bit integers instead of 32-bit floats when accuracy allows). Use a domain-specific programming language (TensorFlow, Halide) so compilers can map software to the hardware. AI background:
-"><link rel=preload href=/llmlib/fonts/Inter-Regular.woff2 as=font type=font/woff2 crossorigin><link rel=preload href=/llmlib/fonts/Inter-Medium.woff2 as=font type=font/woff2 crossorigin><link rel=stylesheet href=/llmlib/scss/main.min.d45cf8aab924624416f358134027ed140814a0f9302eb8f9d0b4b11f0a219184.css integrity="sha256-1Fz4qrkkYkQW81gTQCftFAgUoPkwLrj50LSxHwohkYQ="><script src=/llmlib/js/bundle.min.19eca21aa59f26439777c7e76fd948f5b5f14aaafa4da067af3ce87087be8b8f.js integrity="sha256-GeyiGqWfJkOXd8fnb9lI9bXxSqr6TaBnrzzocIe+i48=" defer></script></head><body><a class=skip-link href=#main-content>Skip to content</a><div class=template><header class=header><div class=container><div class=header-wrapper><div class=header-left><button class=header-toggle data-outside=docs-sidebar aria-label='Toggle navigation' aria-expanded=false aria-controls=docs-sidebar>
-<svg class="i i-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H4m16 12H4m16-6H4"/></svg>
-</button><a class="header-logo has-icon i-md" href=/><svg class="i i-book-open header-logo-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 18H2V3h6a4 4 0 014 4 4 4 0 014-4h6zM12 7v14"/></svg>LLMLib</a></div><div class=header-right><button class="search-toggle has-icon" data-outside=search-box aria-label=Search aria-haspopup=dialog aria-expanded=false aria-controls=search-box>
-<svg class="i i-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m21 21-6.05-6.05"/></svg>
-<span class=search-info>Search in doc<kbd>Ctrl K</kbd></span></button><div class=dropdown-wrapper><button class="header-item toggle-theme tooltip" data-outside=docs-mode aria-label='Change theme' aria-haspopup=true aria-expanded=false aria-controls=docs-mode>
-<svg class="i i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="m6.34 17.66-1.41 1.41M19.07 4.93l-1.41 1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M12 2v2m0 16v2"/></svg>
-<svg class="i i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-9-9 1 1 0 009 9z"/></svg></button><div class=dropdown id=docs-mode role=region aria-label='Change theme'><div class="list theme-handle"><button class="list-link has-icon" data-theme=system type=button aria-pressed=false>
-<svg class="i i-laptop" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13V6a2 2 0 012-2h12a2 2 0 012 2v7m3 4a3 3 0 01-3 3H4a3 3 0 01-3-3z"/></svg>
-Auto
-</button>
-<button class="list-link has-icon" data-theme=light type=button aria-pressed=false>
-<svg class="i i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="m6.34 17.66-1.41 1.41M19.07 4.93l-1.41 1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M12 2v2m0 16v2"/></svg>
-Light
-</button>
-<button class="list-link has-icon" data-theme=dark type=button aria-pressed=false>
-<svg class="i i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 11-9-9 1 1 0 009 9z"/></svg>
-Dark</button></div></div></div></div></div></div></header><div class="doc layout container"><aside class=aside id=docs-sidebar aria-label=Documentation><div class="aside-tree scrollable"><div class=aside-content><ul class="tree-list level-0"><li class="tree-item level-0-item"><input class=tree-toggle type=checkbox id=tree-c9b2cbc0802f80fbe3951abc84147113 aria-label='Toggle section: Algorithms & Data Structures'><div class="tree-row tree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/ data-name="Algorithms & Data Structures" class="tree-link has-icon level-0-link"><svg class="i i-code" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 18-6-6 6-6m8 0 6 6-6 6"/></svg>Algorithms & Data Structures</a>
-<label for=tree-c9b2cbc0802f80fbe3951abc84147113 class=tree-arrow-trigger aria-hidden=true><svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label></div><ul class="tree-list subtree-list level-1"><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/1_complexity_and_memory/ data-name="Complexity and Memory" class="tree-link has-icon subtree-link level-1-link">Complexity and Memory</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/2_prime_factorization/ data-name="Prime Factorization" class="tree-link has-icon subtree-link level-1-link">Prime Factorization</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/3_stack/ data-name=Stack class="tree-link has-icon subtree-link level-1-link">Stack</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/4_queue/ data-name=Queue class="tree-link has-icon subtree-link level-1-link">Queue</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/5_deque/ data-name=Deque class="tree-link has-icon subtree-link level-1-link">Deque</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/6_linked_lists/ data-name="Linked Lists" class="tree-link has-icon subtree-link level-1-link">Linked Lists</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/7_doubly_linked_lists/ data-name="Doubly-Linked Lists" class="tree-link has-icon subtree-link level-1-link">Doubly-Linked Lists</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/8_binary_search_algorithm/ data-name="Binary Search" class="tree-link has-icon subtree-link level-1-link">Binary Search</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/9_binary_search_tree/ data-name="Binary Search Tree" class="tree-link has-icon subtree-link level-1-link">Binary Search Tree</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/10_priority_queues/ data-name="Priority Queues" class="tree-link has-icon subtree-link level-1-link">Priority Queues</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/11_heap/ data-name=Heap class="tree-link has-icon subtree-link level-1-link">Heap</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/12_heap_sort/ data-name="Heap Sort" class="tree-link has-icon subtree-link level-1-link">Heap Sort</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/13_quick_sort/ data-name="Quick Sort" class="tree-link has-icon subtree-link level-1-link">Quick Sort</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/14_merge_sort/ data-name="Merge Sort" class="tree-link has-icon subtree-link level-1-link">Merge Sort</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/15_hash_tables/ data-name="Hash Tables" class="tree-link has-icon subtree-link level-1-link">Hash Tables</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/16_rabin_karp_algorithm/ data-name="Rabin-Karp Algorithm" class="tree-link has-icon subtree-link level-1-link">Rabin-Karp Algorithm</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/17_calculation/ data-name=Calculation class="tree-link has-icon subtree-link level-1-link">Calculation</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/18_knuth_morris_pratt_algorithm/ data-name="Knuth-Morris-Pratt Algorithm" class="tree-link has-icon subtree-link level-1-link">Knuth-Morris-Pratt Algorithm</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/19_adjacency_list_and_matrix/ data-name="Adjacency List and Matrix" class="tree-link has-icon subtree-link level-1-link">Adjacency List and Matrix</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/20_edge_list/ data-name="Edge List" class="tree-link has-icon subtree-link level-1-link">Edge List</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/21_breadth_first_search/ data-name="BFS (Breadth-First Search)" class="tree-link has-icon subtree-link level-1-link">BFS (Breadth-First Search)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/22_depth_first_search/ data-name="DFS (Depth-First Search)" class="tree-link has-icon subtree-link level-1-link">DFS (Depth-First Search)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/23_topological_sort/ data-name="Topological Sort" class="tree-link has-icon subtree-link level-1-link">Topological Sort</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/24_spanning_tree_algorithms/ data-name="Spanning Tree Algorithms (Kruskal, Prim)" class="tree-link has-icon subtree-link level-1-link">Spanning Tree Algorithms (Kruskal, Prim)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/25_dijkstra_s_algorithm/ data-name="Dijkstra's Algorithm" class="tree-link has-icon subtree-link level-1-link">Dijkstra's Algorithm</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/26_floyd_warshall_algorithm_guide/ data-name="Floyd-Warshall Algorithm" class="tree-link has-icon subtree-link level-1-link">Floyd-Warshall Algorithm</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/ads/27_bellman_ford_algorithm_guide/ data-name="Bellman-Ford Algorithm" class="tree-link has-icon subtree-link level-1-link">Bellman-Ford Algorithm</a></div></li></ul></li><li class="tree-item level-0-item"><input class=tree-toggle type=checkbox id=tree-0b2eba9c6a3996955934aa83e463235f aria-label='Toggle section: Databases'><div class="tree-row tree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/ data-name=Databases class="tree-link has-icon level-0-link"><svg class="i i-bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6H4m16 12H4m16-6H4"/></svg>Databases</a>
-<label for=tree-0b2eba9c6a3996955934aa83e463235f class=tree-arrow-trigger aria-hidden=true><svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label></div><ul class="tree-list subtree-list level-1"><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/1_introduction_to_databases/ data-name="Introduction to Databases" class="tree-link has-icon subtree-link level-1-link">Introduction to Databases</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/2_normalization/ data-name=Normalization class="tree-link has-icon subtree-link level-1-link">Normalization</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/3_sql-ddl-dml/ data-name="Structured Query Language (DDL, DML)" class="tree-link has-icon subtree-link level-1-link">Structured Query Language (DDL, DML)</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/4_data_query_language/ data-name="Data Query Language" class="tree-link has-icon subtree-link level-1-link">Data Query Language</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/5_functions_condexp/ data-name="Functions, Conditional Expressions and Operators" class="tree-link has-icon subtree-link level-1-link">Functions, Conditional Expressions and Operators</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/6_constraints/ data-name=Constraints class="tree-link has-icon subtree-link level-1-link">Constraints</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/7_joins/ data-name=Joins class="tree-link has-icon subtree-link level-1-link">Joins</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/8_aggregate_functions/ data-name="Aggregate Functions, Window Functions and Indexes" class="tree-link has-icon subtree-link level-1-link">Aggregate Functions, Window Functions and Indexes</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/9_views_roles/ data-name="Views and Roles" class="tree-link has-icon subtree-link level-1-link">Views and Roles</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/10_transactions/ data-name=Transactions class="tree-link has-icon subtree-link level-1-link">Transactions</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/11_stored_procedures/ data-name="Stored Procedures and Functions" class="tree-link has-icon subtree-link level-1-link">Stored Procedures and Functions</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/dbms/12_triggers/ data-name=Triggers class="tree-link has-icon subtree-link level-1-link">Triggers</a></div></li></ul></li><li class="tree-item level-0-item"><input class=tree-toggle type=checkbox id=tree-cb0f06f03fbbe6ed8543808f3cd29c6a aria-label='Toggle section: Differential Equations'><div class="tree-row tree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/ data-name="Differential Equations" class="tree-link has-icon level-0-link"><svg class="i i-square-xmark" viewBox="0 0 24 24" aria-hidden="true"><rect height="18" rx="2" width="18" x="3" y="3"/><path d="m15 9-6 6m0-6 6 6"/></svg>Differential Equations</a>
-<label for=tree-cb0f06f03fbbe6ed8543808f3cd29c6a class=tree-arrow-trigger aria-hidden=true><svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label></div><ul class="tree-list subtree-list level-1"><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/1_introduction/ data-name=Introduction class="tree-link has-icon subtree-link level-1-link">Introduction</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/2_firstorderequations/ data-name="First-Order Equations" class="tree-link has-icon subtree-link level-1-link">First-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/3_numerical_methods/ data-name="Numerical Methods" class="tree-link has-icon subtree-link level-1-link">Numerical Methods</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/4_applications_of_firstorder_equations/ data-name="Applications of First-Order Equations" class="tree-link has-icon subtree-link level-1-link">Applications of First-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/5_linear_secondorder_eq/ data-name="Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">Linear Second-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/6_applications_of_linear_secondorder_eq/ data-name="Applications of Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">Applications of Linear Second-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/7_series_solutions_for_linear_secondorder/ data-name="Series Solutions of Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">Series Solutions of Linear Second-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/8_laplace_transforms/ data-name="Laplace Transforms" class="tree-link has-icon subtree-link level-1-link">Laplace Transforms</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/9_linear_higherorder/ data-name="Linear Higher-Order Equations" class="tree-link has-icon subtree-link level-1-link">Linear Higher-Order Equations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/diffeq/10_linear_systems/ data-name="Linear Systems of Differential Equations" class="tree-link has-icon subtree-link level-1-link">Linear Systems of Differential Equations</a></div></li></ul></li><li class="tree-item level-0-item is-current"><input class=tree-toggle type=checkbox id=tree-2fa62272cd6b1357d928e11c54df708d aria-label='Toggle section: Computer architecture' checked><div class="tree-row tree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/ data-name="Computer architecture" class="tree-link has-icon level-0-link"><svg class="i i-desktop" viewBox="0 0 24 24" aria-hidden="true"><rect height="15" rx="2" width="22" x="1" y="3"/><path d="M23 13H1m11 8v-3m5 3H7"/></svg>Computer architecture</a>
-<label for=tree-2fa62272cd6b1357d928e11c54df708d class=tree-arrow-trigger aria-hidden=true><svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label></div><ul class="tree-list subtree-list level-1"><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/1_fundamentals/ data-name="Fundamentals: Moore's Law, Quantitative Design and Performance" class="tree-link has-icon subtree-link level-1-link">Fundamentals: Moore's Law, Quantitative Design and Performance</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/2_instruction_set_architecture/ data-name="Instruction Set Architecture (ISA): CISC, RISC, RISC-V" class="tree-link has-icon subtree-link level-1-link">Instruction Set Architecture (ISA): CISC, RISC, RISC-V</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/3_types_of_parallelism/ data-name="Types of Parallelism (DLP, ILP, TLP) and Flynn's Taxonomy" class="tree-link has-icon subtree-link level-1-link">Types of Parallelism (DLP, ILP, TLP) and Flynn's Taxonomy</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/4_power_energy_datacenter_energy/ data-name="Power, Energy and Data-Center Energy" class="tree-link has-icon subtree-link level-1-link">Power, Energy and Data-Center Energy</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/5_memory_technologies/ data-name="Memory Technologies, Optimization and Dependability" class="tree-link has-icon subtree-link level-1-link">Memory Technologies, Optimization and Dependability</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/6_memory_hierarchy/ data-name="Memory Technologies, Optimization and Dependability" class="tree-link has-icon subtree-link level-1-link">Memory Technologies, Optimization and Dependability</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/7_ten_advanced_cache_optimizations/ data-name="Ten Advanced Cache Optimizations" class="tree-link has-icon subtree-link level-1-link">Ten Advanced Cache Optimizations</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/8_virtual_memory/ data-name="Virtual Memory and Virtual Machines" class="tree-link has-icon subtree-link level-1-link">Virtual Memory and Virtual Machines</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/9_pipelining_and_hazards/ data-name="Pipelining and Hazards" class="tree-link has-icon subtree-link level-1-link">Pipelining and Hazards</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/10_dynamic_scheduling/ data-name="Dynamic Scheduling, Branch Prediction and Speculation" class="tree-link has-icon subtree-link level-1-link">Dynamic Scheduling, Branch Prediction and Speculation</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/11_advanced_ilp/ data-name="Advanced ILP: Superscalar, VLIW, Loop Unrolling, Multithreading" class="tree-link has-icon subtree-link level-1-link">Advanced ILP: Superscalar, VLIW, Loop Unrolling, Multithreading</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/12_data_level_parallelism/ data-name="Data-Level Parallelism: Vector, SIMD, GPUs and CUDA" class="tree-link has-icon subtree-link level-1-link">Data-Level Parallelism: Vector, SIMD, GPUs and CUDA</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/13_thread_level_parallelism/ data-name="Thread-Level Parallelism: Multicore, Synchronization, Coherence, Consistency" class="tree-link has-icon subtree-link level-1-link">Thread-Level Parallelism: Multicore, Synchronization, Coherence, Consistency</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/14_warehouse_scale_computers/ data-name="Warehouse-Scale Computers (WSC)" class="tree-link has-icon subtree-link level-1-link">Warehouse-Scale Computers (WSC)</a></div></li><li class="tree-item subtree-item level-1-item is-current"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/15_domain_specific_architectures/ data-name="Domain-Specific Architectures and AI Hardware" class="tree-link has-icon subtree-link level-1-link is-active" aria-current=page>Domain-Specific Architectures and AI Hardware</a></div></li><li class="tree-item subtree-item level-1-item"><div class="tree-row tree-label subtree-label"><a href=https://rntnc.github.io/llmlib/docs/comparch/16_fallacies_and_pitfalls/ data-name="Fallacies and Pitfalls" class="tree-link has-icon subtree-link level-1-link">Fallacies and Pitfalls</a></div></li></ul></li></ul><nav class=aside-nav aria-label='Main menu'><ul class=menu-list><li class="menu-item is-current"><a class="menu-link has-icon is-active" aria-current=page href=/llmlib/docs/><span>LLMLib</span></a></li></ul></nav></div></div></aside><main class="main main-index has-toc" id=main-content tabindex=-1><article class=article data-i18n='{"copied":"Copied!","copy":"Copy","error":"Failed to copy!"}'><header class=article-header><div class=article-header-content><h1 class="article-title has-icon">Domain-Specific Architectures and AI Hardware</h1></div><div class=article-actions><a class="article-action tooltip tooltip-start" href=https://github.com/rntnc/llmlib/tree/main/content/docs/comparch/15_domain_specific_architectures.md aria-label='Edit on GitHub' target=_blank rel="noreferrer noopener"><svg class="i i-pencil" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.95 2.81a1 1 0 014.24 4.24L7.76 20.49 2 22l1.51-5.76zM13 21h8"/></svg></a><div class=dropdown-wrapper><button class="article-action tooltip tooltip-start" data-outside=article-ai-dropdown aria-label='Ask AI' aria-haspopup=true aria-expanded=false aria-controls=article-ai-dropdown>
-<svg class="i i-sparkles" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12q7 1 8 8 1-7 8-8-7-1-8-8-1 7-8 8zM4 2v6M1 5h6M4 16v6m-3-3h6"/></svg></button><div class=dropdown id=article-ai-dropdown role=region aria-label='Ask AI'><div class=list><a class="list-link has-icon" href="https://chatgpt.com/?q=Read+the+following+link+and+answer+my+questions%3A+https%3A%2F%2Frntnc.github.io%2Fllmlib%2Fdocs%2Fcomparch%2F15_domain_specific_architectures%2F" target=_blank rel="noreferrer noopener"><svg class="i i-openai" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 9.5 6 3.5v5a4 4 240 01-7.56 1.83m3.725-9.08-.031 6.946-4.33 2.5a4 4 240 01-5.365-5.632m9.726-1.314-6.031 3.446-4.33-2.5a4 4 240 012.195-7.462M12 14.5 6 11V6a4 4 240 017.56-1.83m-3.725 9.08.031-6.946 4.33-2.5a4 4 240 015.365 5.632M9.835 10.75l6.031-3.446 4.33 2.5a4 4 240 01-2.195 7.462"/></svg>
-<span>Open in ChatGPT</span>
-<svg class="i i-arrow-up-right menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
-</a><a class="list-link has-icon" href="https://claude.ai/new?q=Read+the+following+link+and+answer+my+questions%3A+https%3A%2F%2Frntnc.github.io%2Fllmlib%2Fdocs%2Fcomparch%2F15_domain_specific_architectures%2F" target=_blank rel="noreferrer noopener"><svg class="i i-claude" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 8 6M2 12h10m-8 6 8-6m-5 8 5-8m5 8-5-8m8 6-8-6m10 2-10-2m10-2-10 2m7-8-7 8M7 2l5 10m2-9-2 9m0 0-1 10"/></svg>
-<span>Open in Claude</span>
-<svg class="i i-arrow-up-right menu-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div></div></div></div></header><div class="article-body markdown"><p>With Moore&rsquo;s Law slowing and Dennard scaling over, general-purpose cores improve slowly. <strong>Domain-Specific Architectures (DSAs)</strong> tailor hardware to one class of problems and win large factors in performance and energy efficiency (for example Google&rsquo;s TPU for machine learning).</p><p><strong>Five design guidelines</strong> (Hennessy & Patterson):</p><ol><li>Use <strong>dedicated memories</strong> to minimize data movement (software-managed scratchpads instead of big caches).</li><li>Spend resources on <strong>more arithmetic units or bigger memories</strong> rather than on advanced microarchitecture (no big out-of-order machinery).</li><li>Use the <strong>easiest form of parallelism</strong> that matches the domain (e.g. SIMD or systolic arrays).</li><li>Use <strong>smaller data types</strong> (8-bit integers instead of 32-bit floats when accuracy allows).</li><li>Use a <strong>domain-specific programming language</strong> (TensorFlow, Halide) so compilers can map software to the hardware.</li></ol><p><strong>AI background:</strong></p><ul><li><strong>Neural network:</strong> layers of neurons; each computes <code>y = f(Σ wᵢxᵢ + b)</code> with an activation f (ReLU, sigmoid). Training adjusts weights (forward pass, backpropagation, gradient descent); <strong>inference</strong> just runs the forward pass with fixed weights.</li><li><strong>Convolutional neural networks (CNNs):</strong> small filters slide over images, sharing weights; used for image classification (e.g. photo search and classification in Google Photos).</li><li><strong>Recurrent neural networks (RNNs, LSTMs):</strong> keep a hidden state across a sequence; used for text, speech and translation (e.g. next-word prediction). Transformers have largely replaced them in many language tasks.</li><li>The core operation everywhere is <strong>matrix multiply / multiply-accumulate (MAC)</strong>, which is why DSAs focus on it.</li></ul><p><strong>Hardware examples:</strong></p><div class=article-table><table><thead><tr><th scope=col>System</th><th scope=col>What it is</th><th scope=col>Key ideas</th></tr></thead><tbody><tr><td><strong>TPU v1</strong> (Google)</td><td>Inference accelerator in data centers</td><td>256 × 256 <strong>systolic array</strong> of 8-bit MACs (65,536 MACs, 700 MHz, ≈92 TOPS), large software-managed on-chip buffer, runs TensorFlow models</td></tr><tr><td><strong>TPU v2/v3 and later</strong></td><td>Training and inference; pods of many chips</td><td>Floating-point (bfloat16) support, HBM, fast chip-to-chip network</td></tr><tr><td><strong>Project Brainwave</strong> (Microsoft Azure)</td><td>FPGA-based real-time DNN serving</td><td>Very low latency at batch size 1; hardware microservices; serves requests in real time</td></tr><tr><td><strong>Catapult</strong> (Microsoft)</td><td>FPGAs attached to data-center servers</td><td>Accelerates tasks such as <strong>Bing search ranking</strong> with reconfigurable hardware</td></tr><tr><td><strong>Pixel Visual Core</strong> (Google Pixel phones)</td><td>Image-processing co-processor</td><td>Low-power image pipeline for <strong>HDR+</strong> photos, programmed with Halide/TensorFlow</td></tr><tr><td><strong>GPUs / tensor cores</strong></td><td>General massively parallel accelerators</td><td>High memory bandwidth plus dedicated matrix units</td></tr></tbody></table></div><p><strong>Systolic array idea:</strong> data flow rhythmically through a grid of simple MAC units; each operand is reused many times as it moves, so very little memory traffic per operation.</p><p><strong>FPGA vs ASIC:</strong> FPGAs are reconfigurable (flexible, slower, less efficient); ASICs (like TPU) are fixed-function (fastest and most efficient, but costly and inflexible).</p><h2 id=key-formulas>Key Formulas
-<a class=article-anchor aria-label='Anchor: Key Formulas' href=#key-formulas>#</a></h2><pre tabindex=0><code>Dense layer MACs          = inputs × outputs           (FLOPs = 2 × MACs)
+">
+    <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/scss/main.min.d45cf8aab924624416f358134027ed140814a0f9302eb8f9d0b4b11f0a219184.css" integrity="sha256-1Fz4qrkkYkQW81gTQCftFAgUoPkwLrj50LSxHwohkYQ=">
+
+    <script src="/js/bundle.min.19eca21aa59f26439777c7e76fd948f5b5f14aaafa4da067af3ce87087be8b8f.js" integrity="sha256-GeyiGqWfJkOXd8fnb9lI9bXxSqr6TaBnrzzocIe&#43;i48=" defer></script>
+
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="template"><header class="header">
+          <div class="container">
+  <div class="header-wrapper">
+    <div class="header-left"><button class="header-toggle" data-outside="docs-sidebar" aria-label='Toggle navigation' aria-expanded="false" aria-controls="docs-sidebar">
+          <svg class="i i-bars" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M20 6H4m16 12H4m16-6H4"/>
+</svg>
+        </button><a class="header-logo has-icon i-md" href='/'><svg class="i i-book-open header-logo-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M22 18H2V3h6a4 4 0 014 4 4 4 0 014-4h6ZM12 7v14"/>
+</svg>LibyLib</a>
+    </div>
+
+    <div class="header-right"><button class="search-toggle has-icon" data-outside="search-box" aria-label='Search' aria-haspopup="dialog" aria-expanded="false" aria-controls="search-box">
+          <svg class="i i-search" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+
+  <circle cx="10" cy="10" r="7"/>
+
+
+
+  
+
+
+  <path d="m21 21-6.05-6.05"/>
+</svg>
+          <span class="search-info">Search in doc<kbd>Ctrl K</kbd></span>
+        </button><div class="dropdown-wrapper">
+        <button class="header-item toggle-theme tooltip" data-outside="docs-mode" aria-label='Change theme' aria-haspopup="true" aria-expanded="false" aria-controls="docs-mode">
+          <svg class="i i-sun" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+
+  <circle cx="12" cy="12" r="4"/>
+
+
+
+  
+
+
+  <path d="m6.34 17.66-1.41 1.41M19.07 4.93l-1.41 1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M12 2v2m0 16v2"/>
+</svg>
+          <svg class="i i-moon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M21 12a9 9 0 11-9-9 1 1 0 009 9Z"/>
+</svg>
+        </button>
+        <div class="dropdown" id="docs-mode" role="region" aria-label='Change theme'>
+          <div class="list theme-handle">
+            <button class="list-link has-icon" data-theme="system" type="button" aria-pressed="false">
+              <svg class="i i-laptop" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M4 13V6a2 2 0 012-2h12a2 2 0 012 2v7m3 4a3 3 0 01-3 3H4a3 3 0 01-3-3Z"/>
+</svg>
+              Auto
+            </button>
+            <button class="list-link has-icon" data-theme="light" type="button" aria-pressed="false">
+              <svg class="i i-sun" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+
+  <circle cx="12" cy="12" r="4"/>
+
+
+
+  
+
+
+  <path d="m6.34 17.66-1.41 1.41M19.07 4.93l-1.41 1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M12 2v2m0 16v2"/>
+</svg>
+              Light
+            </button>
+            <button class="list-link has-icon" data-theme="dark" type="button" aria-pressed="false">
+              <svg class="i i-moon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M21 12a9 9 0 11-9-9 1 1 0 009 9Z"/>
+</svg>
+              Dark
+            </button>
+          </div>
+        </div>
+      </div></div>
+  </div>
+</div>
+        </header>
+  <div class="doc layout container">
+  <aside class="aside" id="docs-sidebar" aria-label='Documentation'>
+    <div class="aside-tree scrollable">
+  <div class="aside-content">
+  
+  
+  
+  
+  <ul class="tree-list level-0">
+    
+      <li class="tree-item level-0-item">
+        <input class="tree-toggle" type="checkbox" id="tree-c9b2cbc0802f80fbe3951abc84147113" aria-label='Toggle section: Algorithms &amp; Data Structures'>
+          <div class="tree-row tree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/" data-name="Algorithms &amp; Data Structures" class="tree-link has-icon level-0-link">
+    <svg class="i i-code" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m8 18-6-6 6-6m8 0 6 6-6 6"/>
+</svg>Algorithms &amp; Data Structures</a>
+
+            <label for="tree-c9b2cbc0802f80fbe3951abc84147113" class="tree-arrow-trigger" aria-hidden="true">
+              <svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+            </label>
+          </div>
+          
+  
+  
+  
+  
+  <ul class="tree-list subtree-list level-1">
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/1_complexity_and_memory/" data-name="Complexity and Memory" class="tree-link has-icon subtree-link level-1-link">
+    Complexity and Memory</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/2_prime_factorization/" data-name="Prime Factorization" class="tree-link has-icon subtree-link level-1-link">
+    Prime Factorization</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/3_stack/" data-name="Stack" class="tree-link has-icon subtree-link level-1-link">
+    Stack</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/4_queue/" data-name="Queue" class="tree-link has-icon subtree-link level-1-link">
+    Queue</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/5_deque/" data-name="Deque" class="tree-link has-icon subtree-link level-1-link">
+    Deque</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/6_linked_lists/" data-name="Linked Lists" class="tree-link has-icon subtree-link level-1-link">
+    Linked Lists</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/7_doubly_linked_lists/" data-name="Doubly-Linked Lists" class="tree-link has-icon subtree-link level-1-link">
+    Doubly-Linked Lists</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/8_binary_search_algorithm/" data-name="Binary Search" class="tree-link has-icon subtree-link level-1-link">
+    Binary Search</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/9_binary_search_tree/" data-name="Binary Search Tree" class="tree-link has-icon subtree-link level-1-link">
+    Binary Search Tree</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/10_priority_queues/" data-name="Priority Queues" class="tree-link has-icon subtree-link level-1-link">
+    Priority Queues</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/11_heap/" data-name="Heap" class="tree-link has-icon subtree-link level-1-link">
+    Heap</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/12_heap_sort/" data-name="Heap Sort" class="tree-link has-icon subtree-link level-1-link">
+    Heap Sort</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/13_quick_sort/" data-name="Quick Sort" class="tree-link has-icon subtree-link level-1-link">
+    Quick Sort</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/14_merge_sort/" data-name="Merge Sort" class="tree-link has-icon subtree-link level-1-link">
+    Merge Sort</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/15_hash_tables/" data-name="Hash Tables" class="tree-link has-icon subtree-link level-1-link">
+    Hash Tables</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/16_rabin_karp_algorithm/" data-name="Rabin-Karp Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Rabin-Karp Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/17_calculation/" data-name="Calculation" class="tree-link has-icon subtree-link level-1-link">
+    Calculation</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/18_knuth_morris_pratt_algorithm/" data-name="Knuth-Morris-Pratt Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Knuth-Morris-Pratt Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/19_adjacency_list_and_matrix/" data-name="Adjacency List and Matrix" class="tree-link has-icon subtree-link level-1-link">
+    Adjacency List and Matrix</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/20_edge_list/" data-name="Edge List" class="tree-link has-icon subtree-link level-1-link">
+    Edge List</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/21_breadth_first_search/" data-name="BFS (Breadth-First Search)" class="tree-link has-icon subtree-link level-1-link">
+    BFS (Breadth-First Search)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/22_depth_first_search/" data-name="DFS (Depth-First Search)" class="tree-link has-icon subtree-link level-1-link">
+    DFS (Depth-First Search)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/23_topological_sort/" data-name="Topological Sort" class="tree-link has-icon subtree-link level-1-link">
+    Topological Sort</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/24_spanning_tree_algorithms/" data-name="Spanning Tree Algorithms (Kruskal, Prim)" class="tree-link has-icon subtree-link level-1-link">
+    Spanning Tree Algorithms (Kruskal, Prim)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/25_dijkstra_s_algorithm/" data-name="Dijkstra&#39;s Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Dijkstra&#39;s Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/26_floyd_warshall_algorithm_guide/" data-name="Floyd-Warshall Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Floyd-Warshall Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/ads/27_bellman_ford_algorithm_guide/" data-name="Bellman-Ford Algorithm" class="tree-link has-icon subtree-link level-1-link">
+    Bellman-Ford Algorithm</a>
+
+          </div>
+        
+      </li>
+    
+  </ul>
+
+        
+      </li>
+    
+      <li class="tree-item level-0-item">
+        <input class="tree-toggle" type="checkbox" id="tree-0b2eba9c6a3996955934aa83e463235f" aria-label='Toggle section: Databases'>
+          <div class="tree-row tree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/" data-name="Databases" class="tree-link has-icon level-0-link">
+    <svg class="i i-bars" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M20 6H4m16 12H4m16-6H4"/>
+</svg>Databases</a>
+
+            <label for="tree-0b2eba9c6a3996955934aa83e463235f" class="tree-arrow-trigger" aria-hidden="true">
+              <svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+            </label>
+          </div>
+          
+  
+  
+  
+  
+  <ul class="tree-list subtree-list level-1">
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/1_introduction_to_databases/" data-name="Introduction to Databases" class="tree-link has-icon subtree-link level-1-link">
+    Introduction to Databases</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/2_normalization/" data-name="Normalization" class="tree-link has-icon subtree-link level-1-link">
+    Normalization</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/3_sql-ddl-dml/" data-name="Structured Query Language (DDL, DML)" class="tree-link has-icon subtree-link level-1-link">
+    Structured Query Language (DDL, DML)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/4_data_query_language/" data-name="Data Query Language" class="tree-link has-icon subtree-link level-1-link">
+    Data Query Language</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/5_functions_condexp/" data-name="Functions, Conditional Expressions and Operators" class="tree-link has-icon subtree-link level-1-link">
+    Functions, Conditional Expressions and Operators</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/6_constraints/" data-name="Constraints" class="tree-link has-icon subtree-link level-1-link">
+    Constraints</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/7_joins/" data-name="Joins" class="tree-link has-icon subtree-link level-1-link">
+    Joins</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/8_aggregate_functions/" data-name="Aggregate Functions, Window Functions and Indexes" class="tree-link has-icon subtree-link level-1-link">
+    Aggregate Functions, Window Functions and Indexes</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/9_views_roles/" data-name="Views and Roles" class="tree-link has-icon subtree-link level-1-link">
+    Views and Roles</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/10_transactions/" data-name="Transactions" class="tree-link has-icon subtree-link level-1-link">
+    Transactions</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/11_stored_procedures/" data-name="Stored Procedures and Functions" class="tree-link has-icon subtree-link level-1-link">
+    Stored Procedures and Functions</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/dbms/12_triggers/" data-name="Triggers" class="tree-link has-icon subtree-link level-1-link">
+    Triggers</a>
+
+          </div>
+        
+      </li>
+    
+  </ul>
+
+        
+      </li>
+    
+      <li class="tree-item level-0-item">
+        <input class="tree-toggle" type="checkbox" id="tree-cb0f06f03fbbe6ed8543808f3cd29c6a" aria-label='Toggle section: Differential Equations'>
+          <div class="tree-row tree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/" data-name="Differential Equations" class="tree-link has-icon level-0-link">
+    <svg class="i i-square-xmark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <rect height="18" rx="2" width="18" x="3" y="3"/>
+
+
+
+  
+
+
+  <path d="m15 9-6 6m0-6 6 6"/>
+</svg>Differential Equations</a>
+
+            <label for="tree-cb0f06f03fbbe6ed8543808f3cd29c6a" class="tree-arrow-trigger" aria-hidden="true">
+              <svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+            </label>
+          </div>
+          
+  
+  
+  
+  
+  <ul class="tree-list subtree-list level-1">
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/1_introduction/" data-name="Introduction" class="tree-link has-icon subtree-link level-1-link">
+    Introduction</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/2_firstorderequations/" data-name="First-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    First-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/3_numerical_methods/" data-name="Numerical Methods" class="tree-link has-icon subtree-link level-1-link">
+    Numerical Methods</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/4_applications_of_firstorder_equations/" data-name="Applications of First-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Applications of First-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/5_linear_secondorder_eq/" data-name="Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Linear Second-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/6_applications_of_linear_secondorder_eq/" data-name="Applications of Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Applications of Linear Second-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/7_series_solutions_for_linear_secondorder/" data-name="Series Solutions of Linear Second-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Series Solutions of Linear Second-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/8_laplace_transforms/" data-name="Laplace Transforms" class="tree-link has-icon subtree-link level-1-link">
+    Laplace Transforms</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/9_linear_higherorder/" data-name="Linear Higher-Order Equations" class="tree-link has-icon subtree-link level-1-link">
+    Linear Higher-Order Equations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/diffeq/10_linear_systems/" data-name="Linear Systems of Differential Equations" class="tree-link has-icon subtree-link level-1-link">
+    Linear Systems of Differential Equations</a>
+
+          </div>
+        
+      </li>
+    
+  </ul>
+
+        
+      </li>
+    
+      <li class="tree-item level-0-item is-current">
+        <input class="tree-toggle" type="checkbox" id="tree-2fa62272cd6b1357d928e11c54df708d" aria-label='Toggle section: Computer architecture' checked="">
+          <div class="tree-row tree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/" data-name="Computer architecture" class="tree-link has-icon level-0-link">
+    <svg class="i i-desktop" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+  <rect height="15" rx="2" width="22" x="1" y="3"/>
+
+
+
+  
+
+
+  <path d="M23 13H1m11 8v-3m5 3H7"/>
+</svg>Computer architecture</a>
+
+            <label for="tree-2fa62272cd6b1357d928e11c54df708d" class="tree-arrow-trigger" aria-hidden="true">
+              <svg class="i i-chevron-down tree-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+            </label>
+          </div>
+          
+  
+  
+  
+  
+  <ul class="tree-list subtree-list level-1">
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/1_fundamentals/" data-name="Fundamentals: Moore&#39;s Law, Quantitative Design and Performance" class="tree-link has-icon subtree-link level-1-link">
+    Fundamentals: Moore&#39;s Law, Quantitative Design and Performance</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/2_instruction_set_architecture/" data-name="Instruction Set Architecture (ISA): CISC, RISC, RISC-V" class="tree-link has-icon subtree-link level-1-link">
+    Instruction Set Architecture (ISA): CISC, RISC, RISC-V</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/3_types_of_parallelism/" data-name="Types of Parallelism (DLP, ILP, TLP) and Flynn&#39;s Taxonomy" class="tree-link has-icon subtree-link level-1-link">
+    Types of Parallelism (DLP, ILP, TLP) and Flynn&#39;s Taxonomy</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/4_power_energy_datacenter_energy/" data-name="Power, Energy and Data-Center Energy" class="tree-link has-icon subtree-link level-1-link">
+    Power, Energy and Data-Center Energy</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/5_memory_technologies/" data-name="Memory Technologies, Optimization and Dependability" class="tree-link has-icon subtree-link level-1-link">
+    Memory Technologies, Optimization and Dependability</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/6_memory_hierarchy/" data-name="Memory Technologies, Optimization and Dependability" class="tree-link has-icon subtree-link level-1-link">
+    Memory Technologies, Optimization and Dependability</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/7_ten_advanced_cache_optimizations/" data-name="Ten Advanced Cache Optimizations" class="tree-link has-icon subtree-link level-1-link">
+    Ten Advanced Cache Optimizations</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/8_virtual_memory/" data-name="Virtual Memory and Virtual Machines" class="tree-link has-icon subtree-link level-1-link">
+    Virtual Memory and Virtual Machines</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/9_pipelining_and_hazards/" data-name="Pipelining and Hazards" class="tree-link has-icon subtree-link level-1-link">
+    Pipelining and Hazards</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/10_dynamic_scheduling/" data-name="Dynamic Scheduling, Branch Prediction and Speculation" class="tree-link has-icon subtree-link level-1-link">
+    Dynamic Scheduling, Branch Prediction and Speculation</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/11_advanced_ilp/" data-name="Advanced ILP: Superscalar, VLIW, Loop Unrolling, Multithreading" class="tree-link has-icon subtree-link level-1-link">
+    Advanced ILP: Superscalar, VLIW, Loop Unrolling, Multithreading</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/12_data_level_parallelism/" data-name="Data-Level Parallelism: Vector, SIMD, GPUs and CUDA" class="tree-link has-icon subtree-link level-1-link">
+    Data-Level Parallelism: Vector, SIMD, GPUs and CUDA</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/13_thread_level_parallelism/" data-name="Thread-Level Parallelism: Multicore, Synchronization, Coherence, Consistency" class="tree-link has-icon subtree-link level-1-link">
+    Thread-Level Parallelism: Multicore, Synchronization, Coherence, Consistency</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/14_warehouse_scale_computers/" data-name="Warehouse-Scale Computers (WSC)" class="tree-link has-icon subtree-link level-1-link">
+    Warehouse-Scale Computers (WSC)</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item is-current">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/15_domain_specific_architectures/" data-name="Domain-Specific Architectures and AI Hardware" class="tree-link has-icon subtree-link level-1-link is-active" aria-current="page">
+    Domain-Specific Architectures and AI Hardware</a>
+
+          </div>
+        
+      </li>
+    
+      <li class="tree-item subtree-item level-1-item">
+        
+          <div class="tree-row tree-label subtree-label">
+            
+  
+  <a href="https://libylib.github.io/docs/comparch/16_fallacies_and_pitfalls/" data-name="Fallacies and Pitfalls" class="tree-link has-icon subtree-link level-1-link">
+    Fallacies and Pitfalls</a>
+
+          </div>
+        
+      </li>
+    
+  </ul>
+
+        
+      </li>
+    
+  </ul>
+
+    
+    <nav class="aside-nav" aria-label='Main menu'>
+    <ul class="menu-list"><li class="menu-item is-current">
+          <a class="menu-link has-icon is-active" aria-current="page" href="/docs/"><span>LibyLib</span></a>
+        </li></ul>
+  </nav>
+  </div>
+</div>
+
+
+
+
+  </aside><main class="main main-index has-toc" id="main-content" tabindex="-1"><article class="article" data-i18n='{&#34;copied&#34;:&#34;Copied!&#34;,&#34;copy&#34;:&#34;Copy&#34;,&#34;error&#34;:&#34;Failed to copy!&#34;}'>
+      <header class="article-header">
+  <div class="article-header-content">
+    <h1 class="article-title has-icon">Domain-Specific Architectures and AI Hardware</h1>
+  </div><div class="article-actions">
+          <a class="article-action tooltip tooltip-start" href="https://github.com/libylib/libylib.github.io/tree/main/content/docs/comparch/15_domain_specific_architectures.md" aria-label='Edit on GitHub' target="_blank" rel="noreferrer noopener">
+            <svg class="i i-pencil" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M16.95 2.81a1 1 0 014.24 4.24L7.76 20.49 2 22l1.51-5.76ZM13 21h8"/>
+</svg>
+          </a><div class="dropdown-wrapper">
+          <button class="article-action tooltip tooltip-start" data-outside="article-ai-dropdown" aria-label='Ask AI' aria-haspopup="true" aria-expanded="false" aria-controls="article-ai-dropdown">
+            <svg class="i i-sparkles" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M7 12q7 1 8 8 1-7 8-8-7-1-8-8-1 7-8 8zM4 2v6M1 5h6M4 16v6m-3-3h6"/>
+</svg>
+          </button>
+          <div class="dropdown" id="article-ai-dropdown" role="region" aria-label='Ask AI'>
+            <div class="list"><a class="list-link has-icon" href="https://chatgpt.com/?q=Read&#43;the&#43;following&#43;link&#43;and&#43;answer&#43;my&#43;questions%3A&#43;https%3A%2F%2Flibylib.github.io%2Fdocs%2Fcomparch%2F15_domain_specific_architectures%2F" target="_blank" rel="noreferrer noopener">
+                  <svg class="i i-openai" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m12 9.5 6 3.5v5a4 4 240 01-7.56 1.83m3.725-9.08-.031 6.946-4.33 2.5a4 4 240 01-5.365-5.632m9.726-1.314-6.031 3.446-4.33-2.5a4 4 240 012.195-7.462M12 14.5 6 11V6a4 4 240 017.56-1.83m-3.725 9.08.031-6.946 4.33-2.5a4 4 240 015.365 5.632M9.835 10.75l6.031-3.446 4.33 2.5a4 4 240 01-2.195 7.462"/>
+</svg>
+                  <span>Open in ChatGPT</span>
+                  <svg class="i i-arrow-up-right menu-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M7 17 17 7M7 7h10v10"/>
+</svg>
+                </a><a class="list-link has-icon" href="https://claude.ai/new?q=Read&#43;the&#43;following&#43;link&#43;and&#43;answer&#43;my&#43;questions%3A&#43;https%3A%2F%2Flibylib.github.io%2Fdocs%2Fcomparch%2F15_domain_specific_architectures%2F" target="_blank" rel="noreferrer noopener">
+                  <svg class="i i-claude" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m4 6 8 6M2 12h10m-8 6 8-6m-5 8 5-8m5 8-5-8m8 6-8-6m10 2-10-2m10-2-10 2m7-8-7 8M7 2l5 10m2-9-2 9m0 0-1 10"/>
+</svg>
+                  <span>Open in Claude</span>
+                  <svg class="i i-arrow-up-right menu-arrow" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M7 17 17 7M7 7h10v10"/>
+</svg>
+                </a></div>
+          </div>
+        </div></div></header>
+<div class="article-body markdown"><p>With Moore&rsquo;s Law slowing and Dennard scaling over, general-purpose cores improve slowly. <strong>Domain-Specific Architectures (DSAs)</strong> tailor hardware to one class of problems and win large factors in performance and energy efficiency (for example Google&rsquo;s TPU for machine learning).</p>
+<p><strong>Five design guidelines</strong> (Hennessy &amp; Patterson):</p>
+<ol>
+<li>Use <strong>dedicated memories</strong> to minimize data movement (software-managed scratchpads instead of big caches).</li>
+<li>Spend resources on <strong>more arithmetic units or bigger memories</strong> rather than on advanced microarchitecture (no big out-of-order machinery).</li>
+<li>Use the <strong>easiest form of parallelism</strong> that matches the domain (e.g. SIMD or systolic arrays).</li>
+<li>Use <strong>smaller data types</strong> (8-bit integers instead of 32-bit floats when accuracy allows).</li>
+<li>Use a <strong>domain-specific programming language</strong> (TensorFlow, Halide) so compilers can map software to the hardware.</li>
+</ol>
+<p><strong>AI background:</strong></p>
+<ul>
+<li><strong>Neural network:</strong> layers of neurons; each computes <code>y = f(Σ wᵢxᵢ + b)</code> with an activation f (ReLU, sigmoid). Training adjusts weights (forward pass, backpropagation, gradient descent); <strong>inference</strong> just runs the forward pass with fixed weights.</li>
+<li><strong>Convolutional neural networks (CNNs):</strong> small filters slide over images, sharing weights; used for image classification (e.g. photo search and classification in Google Photos).</li>
+<li><strong>Recurrent neural networks (RNNs, LSTMs):</strong> keep a hidden state across a sequence; used for text, speech and translation (e.g. next-word prediction). Transformers have largely replaced them in many language tasks.</li>
+<li>The core operation everywhere is <strong>matrix multiply / multiply-accumulate (MAC)</strong>, which is why DSAs focus on it.</li>
+</ul>
+<p><strong>Hardware examples:</strong></p>
+<div class="article-table">
+  <table>
+    <thead>
+        <tr>
+            <th scope="col">System</th>
+            <th scope="col">What it is</th>
+            <th scope="col">Key ideas</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>TPU v1</strong> (Google)</td>
+            <td>Inference accelerator in data centers</td>
+            <td>256 × 256 <strong>systolic array</strong> of 8-bit MACs (65,536 MACs, 700 MHz, ≈92 TOPS), large software-managed on-chip buffer, runs TensorFlow models</td>
+        </tr>
+        <tr>
+            <td><strong>TPU v2/v3 and later</strong></td>
+            <td>Training and inference; pods of many chips</td>
+            <td>Floating-point (bfloat16) support, HBM, fast chip-to-chip network</td>
+        </tr>
+        <tr>
+            <td><strong>Project Brainwave</strong> (Microsoft Azure)</td>
+            <td>FPGA-based real-time DNN serving</td>
+            <td>Very low latency at batch size 1; hardware microservices; serves requests in real time</td>
+        </tr>
+        <tr>
+            <td><strong>Catapult</strong> (Microsoft)</td>
+            <td>FPGAs attached to data-center servers</td>
+            <td>Accelerates tasks such as <strong>Bing search ranking</strong> with reconfigurable hardware</td>
+        </tr>
+        <tr>
+            <td><strong>Pixel Visual Core</strong> (Google Pixel phones)</td>
+            <td>Image-processing co-processor</td>
+            <td>Low-power image pipeline for <strong>HDR+</strong> photos, programmed with Halide/TensorFlow</td>
+        </tr>
+        <tr>
+            <td><strong>GPUs / tensor cores</strong></td>
+            <td>General massively parallel accelerators</td>
+            <td>High memory bandwidth plus dedicated matrix units</td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+<p><strong>Systolic array idea:</strong> data flow rhythmically through a grid of simple MAC units; each operand is reused many times as it moves, so very little memory traffic per operation.</p>
+<p><strong>FPGA vs ASIC:</strong> FPGAs are reconfigurable (flexible, slower, less efficient); ASICs (like TPU) are fixed-function (fastest and most efficient, but costly and inflexible).</p>
+<h2 id="key-formulas">
+  Key Formulas
+  <a class="article-anchor" aria-label='Anchor: Key Formulas' href="#key-formulas">#</a>
+</h2>
+<pre tabindex="0"><code>Dense layer MACs          = inputs × outputs           (FLOPs = 2 × MACs)
 Convolution layer MACs    = H_out × W_out × C_out × (K × K × C_in)
 Convolution parameters    = K × K × C_in × C_out  (+ C_out biases)
 
@@ -43,57 +1290,216 @@ Peak ops/s of an N × N MAC array = N² × 2 × f          (a MAC = 2 operations
 Arithmetic intensity of a fully connected layer with batch B, 1-byte weights:
    AI ≈ (2 × in × out × B) / (in × out) = 2B  ops per byte of weights
 Memory footprint = parameters × bytes per parameter
-</code></pre><h2 id=steps>Steps
-<a class=article-anchor aria-label='Anchor: Steps' href=#steps>#</a></h2><p><strong>Count the work of a CNN layer:</strong> (1) get output size H×W and channels, (2) multiply by kernel volume K×K×C_in, (3) double for FLOPs.</p><p><strong>Quantize weights to 8 bits:</strong> (1) find max |w|, (2) scale = max/127, (3) q = round(w / scale), (4) store q as int8, keep the scale for dequantization.</p><h2 id=worked-example>Worked Example
-<a class=article-anchor aria-label='Anchor: Worked Example' href=#worked-example>#</a></h2><p><strong>A. Dense layer.</strong> 1000 inputs × 1000 outputs = 1,000,000 MACs = <strong>2 MFLOP</strong> per input vector.</p><p><strong>B. Convolution layer.</strong> Output 56 × 56 × 64, kernel 3 × 3 over 64 input channels:
-MACs = 56 × 56 × 64 × (3 × 3 × 64) = 3136 × 64 × 576 = <strong>115,605,504 MACs</strong> (≈ 0.23 GFLOP); parameters = 3 × 3 × 64 × 64 = <strong>36,864</strong> (+64 biases). Few parameters but many operations, so convolutions reuse weights heavily and are compute-dense.</p><p><strong>C. TPU v1 peak.</strong> 65,536 MACs × 2 ops × 0.7 × 10⁹ Hz = <strong>91.75 × 10¹²</strong> ≈ <strong>92 TOPS</strong>.</p><p><strong>D. Memory footprint.</strong> 100 million parameters: 32-bit float = 400 MB; 8-bit = <strong>100 MB</strong> (4× smaller, 4× less memory traffic). Horowitz&rsquo;s 45 nm estimates put an 8-bit integer multiply at about 0.2 pJ versus 3.7 pJ for a 32-bit float multiply, so small data types also save energy.</p><p><strong>E. Batch size and the roofline.</strong> Fully connected layer with 8-bit weights: batch 1 → AI = 2 ops/byte (almost certainly <strong>memory-bound</strong>); batch 64 → AI = 128 ops/byte, which can approach the compute ceiling. Real-time services (Brainwave) need low latency at batch size 1, so they must solve the memory problem with on-chip weights.</p><p><strong>F. Quantization.</strong> Weights [0.5, −1.27, 0.03, 0.9]: max |w| = 1.27, scale = 0.01 → int8 values [50, −127, 3, 90], recovered exactly here.</p><p><strong>G. Why DSAs win.</strong> A CPU spends most of its energy on fetching, decoding, scheduling and cache access; a systolic MAC array spends it on arithmetic. Specialized, simple, parallel hardware with small data types is therefore far more efficient for fixed workloads like matrix multiply.</p><h2 id=python--assembly>Python / Assembly
-<a class=article-anchor aria-label='Anchor: Python / Assembly' href=#python--assembly>#</a></h2><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-python data-lang=python><span style=display:flex><span><span style=color:#f92672>import</span> numpy <span style=color:#66d9ef>as</span> np
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>dense_macs</span>(n_in, n_out):
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> n_in <span style=color:#f92672>*</span> n_out
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>conv_macs</span>(h, w, c_out, k, c_in):
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> h <span style=color:#f92672>*</span> w <span style=color:#f92672>*</span> c_out <span style=color:#f92672>*</span> k <span style=color:#f92672>*</span> k <span style=color:#f92672>*</span> c_in
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span>print(dense_macs(<span style=color:#ae81ff>1000</span>, <span style=color:#ae81ff>1000</span>))            <span style=color:#75715e># 1000000</span>
-</span></span><span style=display:flex><span>print(conv_macs(<span style=color:#ae81ff>56</span>, <span style=color:#ae81ff>56</span>, <span style=color:#ae81ff>64</span>, <span style=color:#ae81ff>3</span>, <span style=color:#ae81ff>64</span>))      <span style=color:#75715e># 115605504</span>
-</span></span><span style=display:flex><span>print(round(<span style=color:#ae81ff>65536</span> <span style=color:#f92672>*</span> <span style=color:#ae81ff>2</span> <span style=color:#f92672>*</span> <span style=color:#ae81ff>0.7e9</span> <span style=color:#f92672>/</span> <span style=color:#ae81ff>1e12</span>, <span style=color:#ae81ff>2</span>))   <span style=color:#75715e># 91.75  (TOPS)</span>
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#75715e># One fully connected layer + ReLU</span>
-</span></span><span style=display:flex><span><span style=color:#66d9ef>def</span> <span style=color:#a6e22e>forward</span>(x, W, b):
-</span></span><span style=display:flex><span>    <span style=color:#66d9ef>return</span> np<span style=color:#f92672>.</span>maximum(<span style=color:#ae81ff>0</span>, x <span style=color:#f92672>@</span> W <span style=color:#f92672>+</span> b)
-</span></span><span style=display:flex><span>
-</span></span><span style=display:flex><span><span style=color:#75715e># Symmetric int8 quantization</span>
-</span></span><span style=display:flex><span>w <span style=color:#f92672>=</span> np<span style=color:#f92672>.</span>array([<span style=color:#ae81ff>0.5</span>, <span style=color:#f92672>-</span><span style=color:#ae81ff>1.27</span>, <span style=color:#ae81ff>0.03</span>, <span style=color:#ae81ff>0.9</span>])
-</span></span><span style=display:flex><span>scale <span style=color:#f92672>=</span> np<span style=color:#f92672>.</span>abs(w)<span style=color:#f92672>.</span>max() <span style=color:#f92672>/</span> <span style=color:#ae81ff>127</span>
-</span></span><span style=display:flex><span>q <span style=color:#f92672>=</span> np<span style=color:#f92672>.</span>round(w <span style=color:#f92672>/</span> scale)<span style=color:#f92672>.</span>astype(np<span style=color:#f92672>.</span>int8)
-</span></span><span style=display:flex><span>print(scale, q, q <span style=color:#f92672>*</span> scale)               <span style=color:#75715e># 0.01 [  50 -127    3   90] [ 0.5 -1.27 0.03 0.9 ]</span>
-</span></span></code></pre></div><p>The multiply-accumulate loop that a DSA replicates tens of thousands of times in hardware:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-asm data-lang=asm><span style=display:flex><span><span style=color:#75715e># dot product of two double vectors: a0 = &amp;x, a1 = &amp;y, a2 = n, result in fa0
-</span></span></span><span style=display:flex><span>dot:
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>fmv.d.x</span> <span style=color:#66d9ef>fa0</span>, <span style=color:#66d9ef>zero</span>
-</span></span><span style=display:flex><span>loop:
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>fld</span>     <span style=color:#66d9ef>ft0</span>, <span style=color:#ae81ff>0</span>(<span style=color:#66d9ef>a0</span>)
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>fld</span>     <span style=color:#66d9ef>ft1</span>, <span style=color:#ae81ff>0</span>(<span style=color:#66d9ef>a1</span>)
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>fmadd.d</span> <span style=color:#66d9ef>fa0</span>, <span style=color:#66d9ef>ft0</span>, <span style=color:#66d9ef>ft1</span>, <span style=color:#66d9ef>fa0</span>     <span style=color:#75715e># fa0 += ft0 * ft1   (one MAC)
-</span></span></span><span style=display:flex><span>    <span style=color:#a6e22e>addi</span>    <span style=color:#66d9ef>a0</span>, <span style=color:#66d9ef>a0</span>, <span style=color:#ae81ff>8</span>
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>addi</span>    <span style=color:#66d9ef>a1</span>, <span style=color:#66d9ef>a1</span>, <span style=color:#ae81ff>8</span>
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>addi</span>    <span style=color:#66d9ef>a2</span>, <span style=color:#66d9ef>a2</span>, -<span style=color:#ae81ff>1</span>
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>bnez</span>    <span style=color:#66d9ef>a2</span>, <span style=color:#66d9ef>loop</span>
-</span></span><span style=display:flex><span>    <span style=color:#a6e22e>ret</span>
-</span></span></code></pre></div><h2 id=notes>Notes
-<a class=article-anchor aria-label='Anchor: Notes' href=#notes>#</a></h2><ul><li><strong>Common mistake:</strong> TPUs were not used &ldquo;to train ChatGPT.&rdquo; Google&rsquo;s TPUs train and serve Google&rsquo;s own models; OpenAI&rsquo;s public descriptions of ChatGPT training mention large NVIDIA GPU clusters. A safe statement is: &ldquo;TPUs are specialized processors for training and inference of neural networks.&rdquo;</li><li>AI raises productivity by automating tasks and learning from data, which is why it shapes hardware design.</li><li>FPGA accelerators (Catapult, Brainwave) trade peak efficiency for flexibility: the same chips can be reprogrammed as workloads change.</li><li>DSAs complement CPUs; they do not replace them. The CPU runs the OS and general code and offloads the hot kernels.</li><li>Quick facts: a DSA is hardware optimized for a specific task (e.g. Google TPU); CNNs process images; RNNs process sequences; TPUs speed up AI in data centers; Brainwave and Catapult use FPGAs; Pixel Visual Core accelerates image processing.</li></ul><p><strong>References:</strong> [HP6] Ch. 7 (7.1-7.9); Jouppi et al., &ldquo;In-Datacenter Performance Analysis of a Tensor Processing Unit,&rdquo; ISCA 2017; Putnam et al., &ldquo;A Reconfigurable Fabric for Accelerating Large-Scale Datacenter Services,&rdquo; ISCA 2014 (Catapult); Fowers et al., &ldquo;A Configurable Cloud-Scale DNN Processor for Real-Time AI,&rdquo; ISCA 2018 (Brainwave); Horowitz, &ldquo;Computing&rsquo;s Energy Problem (and what we can do about it),&rdquo; ISSCC 2014; Hennessy & Patterson, &ldquo;A New Golden Age for Computer Architecture,&rdquo; <em>CACM</em>, 2019;</p></div><nav class=pagination aria-label=Pagination><ul class=pagination-list><li class="pagination-item pagination-prev"><a class="pagelink has-icon" href=/llmlib/docs/comparch/14_warehouse_scale_computers/><span class="pagelink-icon i-md"><svg class="i i-arrow-left" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7m7 7H5"/></svg></span>
-<span class=pagelink-content><span class=pagelink-meta>Previous page</span>
-<span class=pagelink-title>Warehouse-Scale Computers (WSC)</span></span></a></li><li class="pagination-item pagination-next"><a class="pagelink has-icon" href=/llmlib/docs/comparch/16_fallacies_and_pitfalls/><span class=pagelink-content><span class=pagelink-meta>Next page</span>
-<span class=pagelink-title>Fallacies and Pitfalls</span>
-</span><span class="pagelink-icon i-md"><svg class="i i-arrow-right" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19 7-7-7-7m7 7H5"/></svg></span></a></li></ul></nav><footer class=footer><div class=footer-wrapper><div class=footer-item>Edited: 0001-01-01</div></div></footer></article><aside class=toc aria-label=Contents><div class="toc-content scrollable"><div class=toc-header><span class=toc-title><svg class="i i-align-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 18H7m14-6H11m10-6H3"/></svg>
-Contents
-</span><button class=toc-toggle data-outside=toc-navigation type=button aria-expanded=false aria-controls=toc-navigation aria-label=Contents>
-<span class=toc-current></span>
-<svg class="i i-chevron-down" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class=toc-navigation id=toc-navigation><nav id=TableOfContents><ul><li><a href=#key-formulas>Key Formulas</a></li><li><a href=#steps>Steps</a></li><li><a href=#worked-example>Worked Example</a></li><li><a href=#python--assembly>Python / Assembly</a></li><li><a href=#notes>Notes</a></li></ul></nav></div></div></aside></main></div></div><div class=search id=search-box role=dialog aria-modal=true aria-label=Search><div class="search-content scrollable" data-dialog><div class=search-form><label class=search-icon for=search-input><svg class="i i-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m21 21-6.05-6.05"/></svg></label>
-<input class=search-input id=search-input type=text autocomplete=off autocorrect=off autocapitalize=off spellcheck=false placeholder='Search in doc' maxlength=64 role=combobox aria-autocomplete=list aria-expanded=false aria-haspopup=listbox aria-controls=search-results>
-<button data-close aria-label=Close class=search-close>
-<svg class="i i-xmark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="search-results scrollable"><div class=search-list id=search-results role=listbox aria-label=Search aria-live=polite></div></div><div class=search-footer><div class=search-footer-item><kbd>↓</kbd>
-<kbd>↑</kbd>
-<span>Navigate</span></div><div class=search-footer-item><kbd>Enter</kbd>
-<span>Select</span></div><div class=search-footer-item><kbd>Esc</kbd>
-<span>Close</span></div></div></div></div><script id=search-config type=application/json>{"flexsearchUrl":"/llmlib/vendor/flexsearch.bundle.min.min.069fb003bd6aaec47d2b0d6f2a51418e579ffab868cfdc81c13568cb19e8a545.js","i18n":{"noResults":"No results","searchError":"Failed to load search index"},"indexUrl":"/llmlib/json/en.docs.index.min.a0d08f1d1b1a8c2843a71e4fac7a8a68b11e0b06e4cd72fa667d716cc22e945f.json","searchUrl":"/llmlib/js/search.min.ceb18002f1e6a601588ca118bb3f3f2bdd3311270fb23ab952fd2b4bf840beef.js"}</script></body></html>
+</code></pre><h2 id="steps">
+  Steps
+  <a class="article-anchor" aria-label='Anchor: Steps' href="#steps">#</a>
+</h2>
+<p><strong>Count the work of a CNN layer:</strong> (1) get output size H×W and channels, (2) multiply by kernel volume K×K×C_in, (3) double for FLOPs.</p>
+<p><strong>Quantize weights to 8 bits:</strong> (1) find max |w|, (2) scale = max/127, (3) q = round(w / scale), (4) store q as int8, keep the scale for dequantization.</p>
+<h2 id="worked-example">
+  Worked Example
+  <a class="article-anchor" aria-label='Anchor: Worked Example' href="#worked-example">#</a>
+</h2>
+<p><strong>A. Dense layer.</strong> 1000 inputs × 1000 outputs = 1,000,000 MACs = <strong>2 MFLOP</strong> per input vector.</p>
+<p><strong>B. Convolution layer.</strong> Output 56 × 56 × 64, kernel 3 × 3 over 64 input channels:
+MACs = 56 × 56 × 64 × (3 × 3 × 64) = 3136 × 64 × 576 = <strong>115,605,504 MACs</strong> (≈ 0.23 GFLOP); parameters = 3 × 3 × 64 × 64 = <strong>36,864</strong> (+64 biases). Few parameters but many operations, so convolutions reuse weights heavily and are compute-dense.</p>
+<p><strong>C. TPU v1 peak.</strong> 65,536 MACs × 2 ops × 0.7 × 10⁹ Hz = <strong>91.75 × 10¹²</strong> ≈ <strong>92 TOPS</strong>.</p>
+<p><strong>D. Memory footprint.</strong> 100 million parameters: 32-bit float = 400 MB; 8-bit = <strong>100 MB</strong> (4× smaller, 4× less memory traffic). Horowitz&rsquo;s 45 nm estimates put an 8-bit integer multiply at about 0.2 pJ versus 3.7 pJ for a 32-bit float multiply, so small data types also save energy.</p>
+<p><strong>E. Batch size and the roofline.</strong> Fully connected layer with 8-bit weights: batch 1 → AI = 2 ops/byte (almost certainly <strong>memory-bound</strong>); batch 64 → AI = 128 ops/byte, which can approach the compute ceiling. Real-time services (Brainwave) need low latency at batch size 1, so they must solve the memory problem with on-chip weights.</p>
+<p><strong>F. Quantization.</strong> Weights [0.5, −1.27, 0.03, 0.9]: max |w| = 1.27, scale = 0.01 → int8 values [50, −127, 3, 90], recovered exactly here.</p>
+<p><strong>G. Why DSAs win.</strong> A CPU spends most of its energy on fetching, decoding, scheduling and cache access; a systolic MAC array spends it on arithmetic. Specialized, simple, parallel hardware with small data types is therefore far more efficient for fixed workloads like matrix multiply.</p>
+<h2 id="python--assembly">
+  Python / Assembly
+  <a class="article-anchor" aria-label='Anchor: Python / Assembly' href="#python--assembly">#</a>
+</h2>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#f92672">import</span> numpy <span style="color:#66d9ef">as</span> np
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">dense_macs</span>(n_in, n_out):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> n_in <span style="color:#f92672">*</span> n_out
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">conv_macs</span>(h, w, c_out, k, c_in):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> h <span style="color:#f92672">*</span> w <span style="color:#f92672">*</span> c_out <span style="color:#f92672">*</span> k <span style="color:#f92672">*</span> k <span style="color:#f92672">*</span> c_in
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>print(dense_macs(<span style="color:#ae81ff">1000</span>, <span style="color:#ae81ff">1000</span>))            <span style="color:#75715e"># 1000000</span>
+</span></span><span style="display:flex;"><span>print(conv_macs(<span style="color:#ae81ff">56</span>, <span style="color:#ae81ff">56</span>, <span style="color:#ae81ff">64</span>, <span style="color:#ae81ff">3</span>, <span style="color:#ae81ff">64</span>))      <span style="color:#75715e"># 115605504</span>
+</span></span><span style="display:flex;"><span>print(round(<span style="color:#ae81ff">65536</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">2</span> <span style="color:#f92672">*</span> <span style="color:#ae81ff">0.7e9</span> <span style="color:#f92672">/</span> <span style="color:#ae81ff">1e12</span>, <span style="color:#ae81ff">2</span>))   <span style="color:#75715e"># 91.75  (TOPS)</span>
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># One fully connected layer + ReLU</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">forward</span>(x, W, b):
+</span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> np<span style="color:#f92672">.</span>maximum(<span style="color:#ae81ff">0</span>, x <span style="color:#f92672">@</span> W <span style="color:#f92672">+</span> b)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#75715e"># Symmetric int8 quantization</span>
+</span></span><span style="display:flex;"><span>w <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>array([<span style="color:#ae81ff">0.5</span>, <span style="color:#f92672">-</span><span style="color:#ae81ff">1.27</span>, <span style="color:#ae81ff">0.03</span>, <span style="color:#ae81ff">0.9</span>])
+</span></span><span style="display:flex;"><span>scale <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>abs(w)<span style="color:#f92672">.</span>max() <span style="color:#f92672">/</span> <span style="color:#ae81ff">127</span>
+</span></span><span style="display:flex;"><span>q <span style="color:#f92672">=</span> np<span style="color:#f92672">.</span>round(w <span style="color:#f92672">/</span> scale)<span style="color:#f92672">.</span>astype(np<span style="color:#f92672">.</span>int8)
+</span></span><span style="display:flex;"><span>print(scale, q, q <span style="color:#f92672">*</span> scale)               <span style="color:#75715e"># 0.01 [  50 -127    3   90] [ 0.5 -1.27 0.03 0.9 ]</span>
+</span></span></code></pre></div><p>The multiply-accumulate loop that a DSA replicates tens of thousands of times in hardware:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-asm" data-lang="asm"><span style="display:flex;"><span><span style="color:#75715e"># dot product of two double vectors: a0 = &amp;x, a1 = &amp;y, a2 = n, result in fa0
+</span></span></span><span style="display:flex;"><span>dot:
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">fmv.d.x</span> <span style="color:#66d9ef">fa0</span>, <span style="color:#66d9ef">zero</span>
+</span></span><span style="display:flex;"><span>loop:
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">fld</span>     <span style="color:#66d9ef">ft0</span>, <span style="color:#ae81ff">0</span>(<span style="color:#66d9ef">a0</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">fld</span>     <span style="color:#66d9ef">ft1</span>, <span style="color:#ae81ff">0</span>(<span style="color:#66d9ef">a1</span>)
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">fmadd.d</span> <span style="color:#66d9ef">fa0</span>, <span style="color:#66d9ef">ft0</span>, <span style="color:#66d9ef">ft1</span>, <span style="color:#66d9ef">fa0</span>     <span style="color:#75715e"># fa0 += ft0 * ft1   (one MAC)
+</span></span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">addi</span>    <span style="color:#66d9ef">a0</span>, <span style="color:#66d9ef">a0</span>, <span style="color:#ae81ff">8</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">addi</span>    <span style="color:#66d9ef">a1</span>, <span style="color:#66d9ef">a1</span>, <span style="color:#ae81ff">8</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">addi</span>    <span style="color:#66d9ef">a2</span>, <span style="color:#66d9ef">a2</span>, -<span style="color:#ae81ff">1</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">bnez</span>    <span style="color:#66d9ef">a2</span>, <span style="color:#66d9ef">loop</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">ret</span>
+</span></span></code></pre></div><h2 id="notes">
+  Notes
+  <a class="article-anchor" aria-label='Anchor: Notes' href="#notes">#</a>
+</h2>
+<ul>
+<li><strong>Common mistake:</strong> TPUs were not used &ldquo;to train ChatGPT.&rdquo; Google&rsquo;s TPUs train and serve Google&rsquo;s own models; OpenAI&rsquo;s public descriptions of ChatGPT training mention large NVIDIA GPU clusters. A safe statement is: &ldquo;TPUs are specialized processors for training and inference of neural networks.&rdquo;</li>
+<li>AI raises productivity by automating tasks and learning from data, which is why it shapes hardware design.</li>
+<li>FPGA accelerators (Catapult, Brainwave) trade peak efficiency for flexibility: the same chips can be reprogrammed as workloads change.</li>
+<li>DSAs complement CPUs; they do not replace them. The CPU runs the OS and general code and offloads the hot kernels.</li>
+<li>Quick facts: a DSA is hardware optimized for a specific task (e.g. Google TPU); CNNs process images; RNNs process sequences; TPUs speed up AI in data centers; Brainwave and Catapult use FPGAs; Pixel Visual Core accelerates image processing.</li>
+</ul>
+<p><strong>References:</strong> [HP6] Ch. 7 (7.1-7.9); Jouppi et al., &ldquo;In-Datacenter Performance Analysis of a Tensor Processing Unit,&rdquo; ISCA 2017; Putnam et al., &ldquo;A Reconfigurable Fabric for Accelerating Large-Scale Datacenter Services,&rdquo; ISCA 2014 (Catapult); Fowers et al., &ldquo;A Configurable Cloud-Scale DNN Processor for Real-Time AI,&rdquo; ISCA 2018 (Brainwave); Horowitz, &ldquo;Computing&rsquo;s Energy Problem (and what we can do about it),&rdquo; ISSCC 2014; Hennessy &amp; Patterson, &ldquo;A New Golden Age for Computer Architecture,&rdquo; <em>CACM</em>, 2019;</p>
+</div><nav class="pagination" aria-label='Pagination'>
+  <ul class="pagination-list">
+    
+    <li class="pagination-item pagination-prev">
+      <a class="pagelink has-icon" href="/docs/comparch/14_warehouse_scale_computers/">
+        <span class="pagelink-icon i-md"><svg class="i i-arrow-left" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m12 19-7-7 7-7m7 7H5"/>
+</svg></span>
+        <span class="pagelink-content">
+          <span class="pagelink-meta">Previous page</span>
+          <span class="pagelink-title">Warehouse-Scale Computers (WSC)</span>
+        </span>
+      </a>
+    </li>
+    
+    
+    <li class="pagination-item pagination-next">
+      <a class="pagelink has-icon" href="/docs/comparch/16_fallacies_and_pitfalls/">
+        <span class="pagelink-content">
+          <span class="pagelink-meta">Next page</span>
+          <span class="pagelink-title">Fallacies and Pitfalls</span>
+        </span>
+        <span class="pagelink-icon i-md"><svg class="i i-arrow-right" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m12 19 7-7-7-7m7 7H5"/>
+</svg></span>
+      </a>
+    </li>
+    
+  </ul>
+</nav>
+      <footer class="footer">
+  <div class="footer-wrapper">
+    <div class="footer-item">Edited: 0001-01-01</div>
+  </div>
+</footer>
+
+    </article><aside class="toc" aria-label='Contents'>
+        <div class="toc-content scrollable">
+  <div class="toc-header">
+    <span class="toc-title">
+      <svg class="i i-align-right" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M21 18H7m14-6H11m10-6H3"/>
+</svg>
+      Contents
+    </span>
+    <button class="toc-toggle" data-outside="toc-navigation" type="button" aria-expanded="false" aria-controls="toc-navigation" aria-label='Contents'>
+      <span class="toc-current"></span>
+      <svg class="i i-chevron-down" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="m6 9 6 6 6-6"/>
+</svg>
+    </button>
+  </div>
+  <div class="toc-navigation" id="toc-navigation">
+    <nav id="TableOfContents">
+  <ul>
+    <li><a href="#key-formulas">Key Formulas</a></li>
+    <li><a href="#steps">Steps</a></li>
+    <li><a href="#worked-example">Worked Example</a></li>
+    <li><a href="#python--assembly">Python / Assembly</a></li>
+    <li><a href="#notes">Notes</a></li>
+  </ul>
+</nav>
+  </div>
+</div>
+      </aside></main>
+</div>
+
+
+    </div><div class="search" id="search-box" role="dialog" aria-modal="true" aria-label='Search'>
+  <div class="search-content scrollable" data-dialog>
+    <div class="search-form">
+      <label class="search-icon" for="search-input"><svg class="i i-search" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+  
+
+  
+
+
+  <circle cx="10" cy="10" r="7"/>
+
+
+
+  
+
+
+  <path d="m21 21-6.05-6.05"/>
+</svg></label>
+      <input class="search-input" id="search-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder='Search in doc' maxlength="64" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-haspopup="listbox" aria-controls="search-results"/>
+      <button data-close="" aria-label='Close' class="search-close">
+        <svg class="i i-xmark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+
+
+  
+
+
+  <path d="M18 6 6 18M6 6l12 12"/>
+</svg>
+      </button>
+    </div>
+    <div class="search-results scrollable">
+      <div class="search-list" id="search-results" role="listbox" aria-label='Search' aria-live="polite"></div>
+    </div>
+    <div class="search-footer">
+      <div class="search-footer-item">
+        <kbd>↓</kbd>
+        <kbd>↑</kbd>
+        <span>Navigate</span>
+      </div>
+      <div class="search-footer-item">
+        <kbd>Enter</kbd>
+        <span>Select</span>
+      </div>
+      <div class="search-footer-item">
+        <kbd>Esc</kbd>
+        <span>Close</span>
+      </div>
+    </div>
+  </div>
+</div><script id="search-config" type="application/json">{"flexsearchUrl":"/vendor/flexsearch.bundle.min.min.069fb003bd6aaec47d2b0d6f2a51418e579ffab868cfdc81c13568cb19e8a545.js","i18n":{"noResults":"No results","searchError":"Failed to load search index"},"indexUrl":"/json/en.docs.index.min.1cc0de36f8a0c26240fe00f1d5652a48e40e31cd67a87f96848f7052a2aba82a.json","searchUrl":"/js/search.min.ceb18002f1e6a601588ca118bb3f3f2bdd3311270fb23ab952fd2b4bf840beef.js"}</script>
+
+</body>
+</html>
